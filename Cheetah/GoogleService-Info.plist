@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>AD_UNIT_ID_FOR_BANNER_TEST</key>
+	<string>ca-app-pub-3940256099942544/2934735716</string>
+	<key>AD_UNIT_ID_FOR_INTERSTITIAL_TEST</key>
+	<string>ca-app-pub-3940256099942544/4411468910</string>
+	<key>CLIENT_ID</key>
+	<string>200681350220-f4hl4ko3e8539eva5q6cetqcolmka3dc.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.200681350220-f4hl4ko3e8539eva5q6cetqcolmka3dc</string>
+	<key>API_KEY</key>
+	<string>AIzaSyAn0tvOmkt2y__9ntdBSKay3M-gxytf-qQ</string>
+	<key>GCM_SENDER_ID</key>
+	<string>200681350220</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.mamadshahib.Cheetah</string>
+	<key>PROJECT_ID</key>
+	<string>cheetah-da60a</string>
+	<key>STORAGE_BUCKET</key>
+	<string>cheetah-da60a.appspot.com</string>
+	<key>IS_ADS_ENABLED</key>
+	<true></true>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<false></false>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:200681350220:ios:f0bc695a7fb0962e</string>
+	<key>DATABASE_URL</key>
+	<string>https://cheetah-da60a.firebaseio.com</string>
+</dict>
+</plist>

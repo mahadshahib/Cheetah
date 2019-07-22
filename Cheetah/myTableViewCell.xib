@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="14113" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina4_7" orientation="portrait">
+        <adaptation id="fullscreen"/>
+    </device>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="14088"/>
+        <capability name="Aspect ratio constraints" minToolsVersion="5.1"/>
+        <capability name="Constraints to layout margins" minToolsVersion="6.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <customFonts key="customFonts">
+        <array key="DINPro-Regular_13937.ttf">
+            <string>DINPro-Regular</string>
+        </array>
+    </customFonts>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell alpha="0.0" contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" reuseIdentifier="cell" rowHeight="75" id="KGk-i7-Jjw" customClass="myTableViewCell" customModule="Cheetah" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="338" height="75"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
+                <rect key="frame" x="0.0" y="0.0" width="338" height="74.5"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <label opaque="NO" userInteractionEnabled="NO" alpha="0.5" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0.00 / 0.00" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Tha-lP-O5q">
+                        <rect key="frame" x="52.5" y="32" width="139.5" height="20"/>
+                        <fontDescription key="fontDescription" name="DINPro-Regular" family="DINPro" pointSize="15"/>
+                        <color key="textColor" red="0.99999600649999998" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Avengers 1080P" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="sbu-0K-ZrP">
+                        <rect key="frame" x="16" y="1" width="306" height="26"/>
+                        <fontDescription key="fontDescription" name="DINPro-Regular" family="DINPro" pointSize="19"/>
+                        <color key="textColor" red="0.99999600649999998" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <label hidden="YES" opaque="NO" userInteractionEnabled="NO" alpha="0.5" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0%" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="0KE-91-VCz">
+                        <rect key="frame" x="279" y="44" width="43" height="20"/>
+                        <constraints>
+                            <constraint firstAttribute="width" constant="43" id="Gvc-wn-s6j"/>
+                        </constraints>
+                        <fontDescription key="fontDescription" name="DINAlternate-Bold" family="DIN Alternate" pointSize="17"/>
+                        <color key="textColor" red="0.99999600649999998" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Oval Copy 3" translatesAutoresizingMaskIntoConstraints="NO" id="DdY-c1-Ja6">
+                        <rect key="frame" x="4.5" y="25" width="40" height="40"/>
+                        <constraints>
+                            <constraint firstAttribute="width" secondItem="DdY-c1-Ja6" secondAttribute="height" multiplier="1:1" id="7Ve-pB-KgO"/>
+                        </constraints>
+                    </imageView>
+                    <label hidden="YES" opaque="NO" userInteractionEnabled="NO" alpha="0.5" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0 Min Remaining" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="VDE-nu-vrl">
+                        <rect key="frame" x="52.5" y="51" width="176.5" height="17"/>
+                        <fontDescription key="fontDescription" name="DINPro-Regular" family="DINPro" pointSize="13"/>
+                        <color key="textColor" red="0.99999600649999998" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Icon MP3" translatesAutoresizingMaskIntoConstraints="NO" id="CBn-CO-mZZ">
+                        <rect key="frame" x="15" y="34" width="19" height="23"/>
+                        <constraints>
+                            <constraint firstAttribute="width" secondItem="CBn-CO-mZZ" secondAttribute="height" multiplier="19:26" constant="2.1923076923076934" id="jzU-qp-hCb"/>
+                        </constraints>
+                    </imageView>
+                </subviews>
+                <constraints>
+                    <constraint firstAttribute="bottomMargin" secondItem="CBn-CO-mZZ" secondAttribute="bottom" constant="7" id="0yT-FD-37H"/>
+                    <constraint firstItem="DdY-c1-Ja6" firstAttribute="centerY" secondItem="CBn-CO-mZZ" secondAttribute="centerY" constant="-0.5" id="3ho-wY-LNY"/>
+                    <constraint firstItem="CBn-CO-mZZ" firstAttribute="top" secondItem="sbu-0K-ZrP" secondAttribute="bottom" constant="7" id="B4h-ai-Pt1"/>
+                    <constraint firstItem="Tha-lP-O5q" firstAttribute="top" secondItem="sbu-0K-ZrP" secondAttribute="bottom" constant="5" id="Cbp-MV-kPQ"/>
+                    <constraint firstItem="0KE-91-VCz" firstAttribute="bottom" secondItem="H2p-sc-9uM" secondAttribute="bottomMargin" id="G2v-UE-Ig6"/>
+                    <constraint firstItem="sbu-0K-ZrP" firstAttribute="trailing" secondItem="H2p-sc-9uM" secondAttribute="trailingMargin" id="G7g-w6-ODP"/>
+                    <constraint firstItem="DdY-c1-Ja6" firstAttribute="centerX" secondItem="CBn-CO-mZZ" secondAttribute="centerX" id="H0t-wH-F5h"/>
+                    <constraint firstItem="0KE-91-VCz" firstAttribute="leading" secondItem="VDE-nu-vrl" secondAttribute="trailing" constant="50" id="IQD-rc-f5b"/>
+                    <constraint firstItem="CBn-CO-mZZ" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leadingMargin" constant="-1" id="Oir-rc-ts7"/>
+                    <constraint firstItem="sbu-0K-ZrP" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="topMargin" constant="-10" id="TC4-wH-sW2"/>
+                    <constraint firstItem="0KE-91-VCz" firstAttribute="leading" secondItem="Tha-lP-O5q" secondAttribute="trailing" constant="87" id="TKv-Cv-G9g"/>
+                    <constraint firstItem="Tha-lP-O5q" firstAttribute="leading" secondItem="DdY-c1-Ja6" secondAttribute="trailing" constant="8" id="YAg-Yt-t8s"/>
+                    <constraint firstItem="Tha-lP-O5q" firstAttribute="leading" secondItem="VDE-nu-vrl" secondAttribute="leading" id="dkX-zy-Ppy"/>
+                    <constraint firstItem="sbu-0K-ZrP" firstAttribute="trailing" secondItem="0KE-91-VCz" secondAttribute="trailing" id="g4o-DO-h2H"/>
+                    <constraint firstItem="sbu-0K-ZrP" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leadingMargin" id="j68-7y-NXL"/>
+                    <constraint firstItem="DdY-c1-Ja6" firstAttribute="bottom" secondItem="VDE-nu-vrl" secondAttribute="bottom" constant="-3" id="ogG-o4-f9E"/>
+                    <constraint firstItem="0KE-91-VCz" firstAttribute="top" secondItem="sbu-0K-ZrP" secondAttribute="bottom" constant="17" id="ppF-qp-dzr"/>
+                    <constraint firstItem="DdY-c1-Ja6" firstAttribute="top" secondItem="sbu-0K-ZrP" secondAttribute="bottom" constant="-2" id="tpJ-YG-Bys"/>
+                </constraints>
+            </tableViewCellContentView>
+            <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
+            <connections>
+                <outlet property="nameLabel" destination="sbu-0K-ZrP" id="aV7-Mq-6iK"/>
+                <outlet property="progressLabel" destination="0KE-91-VCz" id="ZCr-pU-3Oj"/>
+                <outlet property="remainLabel" destination="VDE-nu-vrl" id="78H-wa-huQ"/>
+                <outlet property="sizeLabel" destination="Tha-lP-O5q" id="xwV-cH-ZcL"/>
+                <outlet property="typeImage" destination="CBn-CO-mZZ" id="c2e-N4-soZ"/>
+            </connections>
+            <point key="canvasLocation" x="42" y="83.5"/>
+        </tableViewCell>
+    </objects>
+    <resources>
+        <image name="Icon MP3" width="17" height="21"/>
+        <image name="Oval Copy 3" width="33" height="33"/>
+    </resources>
+</document>
