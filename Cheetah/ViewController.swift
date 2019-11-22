@@ -13,7 +13,6 @@ import SCLAlertView
 import SwipeCellKit
 import UserNotifications
 import SystemConfiguration
-import FileBrowser
 import Alamofire
 import Kanna
 import FittedSheets
@@ -21,12 +20,15 @@ import Alamofire_SwiftyJSON
 import SwiftyJSON
 import Parse
 import FileExplorer
+import AVKit
 
 
 
 
 
 class ViewController : UIViewController , URLSessionTaskDelegate , URLSessionDelegate , URLSessionDownloadDelegate , UITableViewDelegate , UITableViewDataSource , SwipeTableViewCellDelegate , BWWalkthroughViewControllerDelegate  {
+    
+ 
     // URLSesssion Delegates
     ////////////////////////////////////////////////////////////////////////////////////////////
     var a : Data? = nil
@@ -51,9 +53,20 @@ class ViewController : UIViewController , URLSessionTaskDelegate , URLSessionDel
             a?.query = nil
             let bridgeURL = a?.url?.absoluteString
             let finalUrl = bridgeURL! as NSString
-            try self.fileManager.moveItem(at: location, to: documentsURL.appendingPathComponent((finalUrl.lastPathComponent)) )
-            print("movedd")
+            
+            if finalUrl.pathExtension == "mp3" || finalUrl.pathExtension == "m4a" {
+                let song = changeToAV(url: (a?.url)!)
+                let pathWithNoPathExtension = documentsURL.appendingPathComponent((song.metadata!.title!)).absoluteString.replacingOccurrences(of: " ", with: "-")
+                let pathWithPathExtension = "\(pathWithNoPathExtension).\(finalUrl.pathExtension)"
+                try self.fileManager.moveItem(at:location,to:pathWithPathExtension.asURL() )
+            }
+            else {
+            try self.fileManager.moveItem(at:location,to:documentsURL.appendingPathComponent((finalUrl.lastPathComponent)) )
+            }
+            
+            
             do {
+                
              try  fileManager.removeItem(at: location)
             } catch {print("no item")}
         }
@@ -177,7 +190,7 @@ class ViewController : UIViewController , URLSessionTaskDelegate , URLSessionDel
     }
     //////////////////////////////////////////////////////////////////////////////////////////////
   
-     // Variables
+     //  Variables
    
     let defualts = UserDefaults.standard
     var downloadState = false
@@ -221,9 +234,16 @@ class ViewController : UIViewController , URLSessionTaskDelegate , URLSessionDel
     
    
     override func viewDidAppear(_ animated: Bool) {
-
+        print("1")
+        
         if defualts.bool(forKey: "licenseState") != true && defualts.bool(forKey: "firstTime") != true {
-            present(UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "license"), animated: true, completion: nil)
+            print("2")
+            let vc = UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "license")
+            if #available(iOS 13.0, *) {
+                vc.isModalInPresentation = true
+                  
+            }
+             present(vc, animated: true, completion: nil)
         }
         else if defualts.bool(forKey: "firstTime") == true   {
             showWalkThrough()
@@ -236,6 +256,7 @@ class ViewController : UIViewController , URLSessionTaskDelegate , URLSessionDel
         if let link = defualts.string(forKey: "link") {
             addLink(txt: link)
         }
+            
         else {
             return
         }
@@ -254,27 +275,19 @@ class ViewController : UIViewController , URLSessionTaskDelegate , URLSessionDel
     @objc func mlinkCame(notification: NSNotification){
         addLink(txt: defualts.string(forKey: "mLink")!)
     }
-    
+    @objc func rjAddLink(notification: NSNotification){
+        let link = notification.userInfo?["0"] as! URL
+        addLink(txt: link.absoluteString)
+    }
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        let b = "https://www.youtube.com/watch?v=McTTbbaHjhI"
-        print("http://cheetateam.ir/insta/youtube.php?url=\(b)")
-     //   getYoutubeLink(url: "https://www.youtube.com/watch?v=CQtpiBqVQyY")
+    
         
   NotificationCenter.default.addObserver(self, selector: #selector(loadList), name: NSNotification.Name(rawValue: "load"), object: nil)
   NotificationCenter.default.addObserver(self, selector: #selector(youtubeList), name: NSNotification.Name(rawValue: "youtube"), object: nil)
-        
-        
-        
-        
-        
-        NotificationCenter.default.addObserver(
-            self,
-            selector: #selector(self.mlinkCame),
-            name: NSNotification.Name(rawValue: "reload"),
-            object: nil)
-        
+  NotificationCenter.default.addObserver(self,selector: #selector(self.mlinkCame),name: NSNotification.Name(rawValue: "reload"),object: nil)
+  NotificationCenter.default.addObserver(self,selector: #selector(self.rjAddLink(notification:)),name: NSNotification.Name(rawValue: "rjWebReload"),object: nil)
   
         
         secondView.addSubview(progressCircle)
@@ -801,6 +814,7 @@ class ViewController : UIViewController , URLSessionTaskDelegate , URLSessionDel
         walkthrough.add(viewController:page_two)
         walkthrough.add(viewController:page_three)
         walkthrough.add(viewController:page_four)
+        walkthrough.modalPresentationStyle = .fullScreen
         self.present(walkthrough, animated: true, completion: nil)
     }
     
@@ -811,6 +825,16 @@ class ViewController : UIViewController , URLSessionTaskDelegate , URLSessionDel
         }else{
             defualts.set(true, forKey: "isAppAlreadyLaunchedOnce")
             print("App launched first time")
+            let documentsPath1 = NSURL(fileURLWithPath: NSSearchPathForDirectoriesInDomains(.documentDirectory, .userDomainMask, true)[0])
+            let logsPath = documentsPath1.appendingPathComponent("data")
+            do
+            {
+                try FileManager.default.createDirectory(atPath: logsPath!.path, withIntermediateDirectories: true, attributes: nil)
+            }
+            catch let error as NSError
+            {
+                NSLog("Unable to create directory \(error.debugDescription)")
+            }
             return false
         }
     }
@@ -818,6 +842,7 @@ class ViewController : UIViewController , URLSessionTaskDelegate , URLSessionDel
     
     
     func addLink(txt : String) {
+        ProgressHUD.show()
         if  self.Data.isEmpty {
             self.startButton.isHidden = false
             self.pauseButton.isHidden = true
@@ -826,7 +851,7 @@ class ViewController : UIViewController , URLSessionTaskDelegate , URLSessionDel
             
             self.SaveData()
             self.downloadTableView.reloadSections([0], with: UITableView.RowAnimation.fade)
-            
+            ProgressHUD.dismiss()
             ProgressHUD.showSuccess()
             
         }
@@ -874,6 +899,11 @@ class ViewController : UIViewController , URLSessionTaskDelegate , URLSessionDel
     }
     
     
+    func RadioJavanWebKit() {
+        
+    }
+    
+    
     func parseHTML(html: String) -> Void {
         var rjArray : Array = [String]()
         if let doc = try? HTML(html: html, encoding: .utf8) {
@@ -906,20 +936,23 @@ class ViewController : UIViewController , URLSessionTaskDelegate , URLSessionDel
     }
     
     func addRJLink() {
+        /*
         let alert = SCLAlertView()
         
         let txt = alert.addTextField("URL")
         
         
         alert.addButton("Add RadioJavan Link") {
-            self.scrapeRJ(url: txt.text!)
-           ProgressHUD.show()
+              self.scrapeRJ(url: txt.text!)
+            ProgressHUD.show()
              self.view.isUserInteractionEnabled = false
-            
+       
         }
         
         alert.showEdit("Add RadioJavan Link", subTitle: "Copy and paste link and press Add Link", closeButtonTitle: "Dismiss", colorStyle: 0xb73535)
-        
+        */
+        let vc = UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "rjw")
+               present(vc, animated: true, completion: nil)
     }
     
     func getInstagramLink(url : String , int : Int) {
@@ -1045,6 +1078,13 @@ class ViewController : UIViewController , URLSessionTaskDelegate , URLSessionDel
         
         alert.showEdit("Add Youtube Link", subTitle: "Copy and paste link and press Add Link", closeButtonTitle: "Dismiss", colorStyle: 0xcc181e)
         
+    }
+    
+    func changeToAV(url : URL) -> Song {
+        let asset = AVAsset(url: url)
+        let item = AVPlayerItem(asset: asset)
+        let song = Song.init(withAVPlayerItem: item)
+        return song!
     }
     
     

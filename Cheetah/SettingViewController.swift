@@ -225,7 +225,13 @@ class SettingViewController: VVBlurViewController , MFMailComposeViewControllerD
                 object["state"] = "DeActive"
                 object.saveInBackground()
                         self.defualts.set(false, forKey: "licenseState")
-                        self.present(UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "license"), animated: true, completion: nil)
+                let vc = UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "license")
+                if #available(iOS 13.0, *) {
+                             
+                                vc.isModalInPresentation = true
+                                  
+                            }
+                        self.present(vc, animated: true, completion: nil)
 
             }
             else {

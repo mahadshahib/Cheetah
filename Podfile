@@ -12,14 +12,14 @@ pod 'MKRingProgressView'
 pod 'SCLAlertView'
 pod 'SwipeCellKit'
 pod 'VVBlurPresentation'
-pod 'ZarinPalSDKPayment'
 pod 'Parse'
-pod 'FileBrowser'
 pod 'Alamofire'
 pod 'Kanna'
 pod 'FittedSheets'
 pod 'Alamofire-SwiftyJSON'
 pod 'FileExplorer'
+pod 'SibcheStoreKit', '~> 3.0'
+
 
 
 

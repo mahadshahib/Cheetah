@@ -7,7 +7,7 @@
 //
 
 import UIKit
-
+import SibcheStoreKit
 import AVFoundation
 
 import Parse
@@ -24,6 +24,7 @@ let defualts = UserDefaults.standard
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         
+        SibcheStoreKit.initWithApiKey("VEvNjAzpY1Qm3vQGElBPMrdnqaZ5OK", withScheme: "cheetah")
         
         let configuration = ParseClientConfiguration {
             $0.applicationId = "hUjFreJhFgNxhTxj0qlAyfn5poM3dyzPSUR82dLi"
@@ -97,13 +98,24 @@ let defualts = UserDefaults.standard
       
     }
     func application(_ app: UIApplication, open url: URL, options: [UIApplication.OpenURLOptionsKey : Any] = [:]) -> Bool {
-      
+          
+        
+        if url.lastPathComponent == "ok" {
+            let link = url.absoluteString.replacingOccurrences(of: "/ok", with: "") as String
+            let link2 = link.replacingOccurrences(of: "cheetah://", with: "") as String
+           // self.defualts.set(link2, forKey: "userEmail")
+             NotificationCenter.default.post(name: NSNotification.Name(rawValue: "load"), object: nil)
+        }
+        else {
         let link = url.absoluteString.replacingOccurrences(of: "cheetah://", with: "") as String
         print(link)
         defualts.set(link, forKey: "mLink")
         NotificationCenter.default.post(name: Notification.Name("reload"), object: nil)
 
-        return true
+            
+    }
+        SibcheStoreKit.open(url, options: options)
+         return true
     }
     
     func application(_ application: UIApplication, handleEventsForBackgroundURLSession identifier: String, completionHandler: @escaping () -> Void) {

@@ -7,55 +7,43 @@
 //
 
 import UIKit
-import ZarinPalSDKPayment
 import SCLAlertView
 import ProgressHUD
 import Parse
+import SibcheStoreKit
 
 
-class PurchaseViewController: UIViewController , ZarinPalPaymentDelegate , UITextFieldDelegate {
+class PurchaseViewController: UIViewController  , UITextFieldDelegate {
+    var sibcheVar = false
     let me = PFQuery(className: "Cheetah")
+    let me2 = PFQuery(className: "Sibche")
     let defualts = UserDefaults.standard
     
     
     
     @IBOutlet weak var scrollView: UIView!
     
-    func didSuccess(refID: String, authority: String, builder: ZarinPal.Builder) {
-        
-        
-        self.defualts.set(true, forKey: "licenseState")
-        print(defualts.bool(forKey: "licenseState"))
-        let appUser = PFObject(className:"Cheetah")
-        appUser["Email"] = defualts.string(forKey: "userEmail")
-        appUser["state"] = "Active"
-        appUser.saveInBackground()
-        defualts.set(true, forKey: "buy")
-        DispatchQueue.main.async {
-            let appearance = SCLAlertView.SCLAppearance(
-                showCloseButton: false
-            )
-            let alertView = SCLAlertView(appearance: appearance)
-            
-            alertView.addButton("ٍٍEnter") {
-                self.dismiss(animated: true, completion: nil)
-            }
-            alertView.showSuccess("تراکنش موفق", subTitle: "خرید با موفقیت انجام شد شماره ‌تراکنش \(refID) ")
-            
-        }
-    }
-    func didFailure(code: Int, authority: String?) {
-        
-        SCLAlertView().showError("خرید ناموفق", subTitle:  "تراکنش انجام نشد . اگر از قیمت رضایت ندارید برای دریافت کد های تخفیف جذاب به کانال ما مراجعه کنید!")
+    @objc func payment(notification: NSNotification){
+        //load data here
+      sucessfulPayment()
         
     }
+
     
     
     @IBOutlet weak var emailTextField: UITextField!
     
     override func viewDidLoad() {
         super.viewDidLoad()
+         me2.whereKey("sibcheVar", contains: "sibcheVar")
+          me2.findObjectsInBackground { (object, error) in
+              let objectt = object![0] as PFObject
+            self.sibcheVar = objectt["statebool"] as! Bool
+            print(self.sibcheVar)
+        }
+       
         
+          NotificationCenter.default.addObserver(self, selector: #selector(payment(notification:)), name: NSNotification.Name(rawValue: "load"), object: nil)
         self.hideKeyboardWhenTappedAround()
         
         
@@ -104,24 +92,43 @@ class PurchaseViewController: UIViewController , ZarinPalPaymentDelegate , UITex
                     
                 }
                 else {
-                    if self.isValidEmail(testStr: self.emailTextField.text!) == true {
-                        self.defualts.set(self.emailTextField.text!, forKey: "userEmail")
-                        let zarinpal =   ZarinPal.Builder(vc: self, merchantID: "8c789116-a9bf-11e8-9cc0-005056a205be", amount: 9900, description: "لایسنس دانلود منیجر چیتا ");
+                    let alert = SCLAlertView()
+                
+                    if self.isValidEmail(testStr: self.emailTextField.text!) == true  {
                         
-                        zarinpal.indicatorColor = UIColor.black;  //this set indicator color *optional
-                        zarinpal.title = "صفحه پرداخت";  //this set title of payment page *optional
-                        zarinpal.pageBackgroundColor = UIColor.lightGray; // this set background payment color *optional
-                        zarinpal.email = "mahadshahib@gmail.com"; //this set email *optional
-                        zarinpal
-                            .build()
-                            .start(delegate: self);
+                        self.defualts.set(self.emailTextField.text!, forKey: "userEmail")
+                         let alert = SCLAlertView()
+                        if self.sibcheVar == false {
+                        alert.addButton("پرداخت با زرین پال") {
+                              let cheetaurl = URL.init(string: "https://cheetateam.ir/cheeta.php?Code=\(self.emailTextField.text!)")
+                                                       
+                                                       if UIApplication.shared.canOpenURL(cheetaurl!) {
+                                                           UIApplication.shared.open(cheetaurl!)
+                                                           
+                                                       } else {
+                                                           // Telegram is not installed.
+                                                           UIApplication.shared.open(cheetaurl!)
+                                                       }
+                            }
+                            
+                        }
+                        
+                      
+                        if self.sibcheVar == true {
+                        alert.addButton("پرداخت با سیبجه") {
+                            
+                            self.sibchePurchase()
+                                          }
+                        
+                        }
+                         alert.showNotice("خرید", subTitle: "خرید لایسنس دانلود منیجر چیتا")
+                        
+ 
                         
                     }
-                        /*
-                         else if self.isValidEmail(testStr: self.emailTextField.text!) == true && self.resetTextField.text == "" {
-                         SCLAlertView().showError("ناموفق", subTitle: "یک کد دلخواه برای ریست لایسنس وارد کرده و بخاطر بسپارید اگر بدون جداسازی لایسنس اپلیکشن را حذف کردید با این کد میتوانید لایسنس را ریست کرده و از دکمه ری اکتیو استفاده کنید")
-                         }
-                         */
+                   
+                        
+                        
                     else {
                         ProgressHUD.dismiss()
                         self.view.isUserInteractionEnabled = true
@@ -198,7 +205,18 @@ class PurchaseViewController: UIViewController , ZarinPalPaymentDelegate , UITex
     }
     
     
-    
+    func sibchePurchase() {
+        SibcheStoreKit.purchasePackage("cheetahxx") { (isSuccessful, error, purchasePackage) in
+          // Your block code for handling of purchase callback
+            if isSuccessful == true {
+                   self.sucessfulPayment()
+               }
+               else {
+                    SCLAlertView().showError("خرید ناموفق", subTitle:  "تراکنش انجام نشد . اگر از قیمت رضایت ندارید برای دریافت کد های تخفیف جذاب به کانال ما مراجعه کنید!")
+               }
+        }
+
+    }
     
     
     
@@ -268,6 +286,28 @@ class PurchaseViewController: UIViewController , ZarinPalPaymentDelegate , UITex
             object.saveInBackground()
         }
         
+    }
+    func sucessfulPayment() {
+        self.defualts.set(true, forKey: "licenseState")
+        print(defualts.bool(forKey: "licenseState"))
+        let appUser = PFObject(className:"Cheetah")
+        appUser["Email"] = defualts.string(forKey: "userEmail")
+        appUser["state"] = "Active"
+        appUser.saveInBackground()
+        defualts.set(true, forKey: "buy")
+        DispatchQueue.main.async {
+            let appearance = SCLAlertView.SCLAppearance(
+                showCloseButton: false
+            )
+            let alertView = SCLAlertView(appearance: appearance)
+            
+            alertView.addButton("Enter") {
+                self.dismiss(animated: true, completion: nil)
+            }
+            alertView.showSuccess("تراکنش موفق", subTitle: "خرید با موفقیت انجام شد ‌")
+            
+        }
+
     }
     override func motionEnded(_ motion: UIEvent.EventSubtype, with event: UIEvent?) {
         let alert = SCLAlertView()
