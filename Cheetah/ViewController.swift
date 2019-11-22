@@ -619,6 +619,7 @@ class ViewController : UIViewController , URLSessionTaskDelegate , URLSessionDel
     }
     
     @IBAction func tapPauseButton(_ sender: Any) {
+        print("hello world")
         
         Timeer?.invalidate()
         pauseButton.isHidden = true
