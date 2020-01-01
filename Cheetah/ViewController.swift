@@ -36,8 +36,11 @@ class ViewController : UIViewController , URLSessionTaskDelegate , URLSessionDel
     let fileManager = FileManager.default
     let documentsURL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
     var task = URLSessionDownloadTask()
+    
     lazy var downloadsSession: URLSession = {
         let configuration = URLSessionConfiguration.background(withIdentifier: "com.mahadshahib.cheetah.background")
+        configuration.isDiscretionary = true
+        configuration.sessionSendsLaunchEvents = true
         return URLSession(configuration: configuration, delegate: self, delegateQueue: nil)
     }()
     
@@ -826,16 +829,6 @@ class ViewController : UIViewController , URLSessionTaskDelegate , URLSessionDel
         }else{
             defualts.set(true, forKey: "isAppAlreadyLaunchedOnce")
             print("App launched first time")
-            let documentsPath1 = NSURL(fileURLWithPath: NSSearchPathForDirectoriesInDomains(.documentDirectory, .userDomainMask, true)[0])
-            let logsPath = documentsPath1.appendingPathComponent("data")
-            do
-            {
-                try FileManager.default.createDirectory(atPath: logsPath!.path, withIntermediateDirectories: true, attributes: nil)
-            }
-            catch let error as NSError
-            {
-                NSLog("Unable to create directory \(error.debugDescription)")
-            }
             return false
         }
     }
@@ -897,11 +890,6 @@ class ViewController : UIViewController , URLSessionTaskDelegate , URLSessionDel
                  self.view.isUserInteractionEnabled = true
             }
         }
-    }
-    
-    
-    func RadioJavanWebKit() {
-        
     }
     
     
@@ -977,10 +965,16 @@ class ViewController : UIViewController , URLSessionTaskDelegate , URLSessionDel
                             }
                         
                             }
-                            self.addLink(txt: mp4Array[1])
+                            if mp4Array.isEmpty {
+                                ProgressHUD.showError()
+                               }
+                            
+                            else {
+                                 self.addLink(txt: mp4Array[1])
+                            
                             ProgressHUD.dismiss()
                             self.view.isUserInteractionEnabled = true
-                            
+                            }
                         }
                     })
                 }

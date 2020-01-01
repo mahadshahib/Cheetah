@@ -13,11 +13,12 @@ import AVFoundation
 import Parse
 
 @UIApplicationMain
-class AppDelegate: UIResponder, UIApplicationDelegate {
+class AppDelegate: UIResponder, UIApplicationDelegate  {
      
 let defualts = UserDefaults.standard
     var window: UIWindow?
     var audioPlayer : AVAudioPlayer?
+    var backgroundCompletionHandler: (() -> Void)?
     
 
 
@@ -120,7 +121,19 @@ let defualts = UserDefaults.standard
     
     func application(_ application: UIApplication, handleEventsForBackgroundURLSession identifier: String, completionHandler: @escaping () -> Void) {
         debugPrint("handleEventsForBackgroundURLSession: \(identifier)")
-        completionHandler()
+        backgroundCompletionHandler = completionHandler
+    }
+    
+    
+    func urlSessionDidFinishEvents(forBackgroundURLSession session: URLSession) {
+        DispatchQueue.main.async {
+            guard let appDelegate = UIApplication.shared.delegate as? AppDelegate,
+                let backgroundCompletionHandler =
+                appDelegate.backgroundCompletionHandler else {
+                    return
+            }
+            backgroundCompletionHandler()
+        }
     }
 
     func playUsingAVPlayer(url: URL) {
