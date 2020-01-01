@@ -26,6 +26,7 @@ import AVKit
 
 
 
+
 class ViewController : UIViewController , URLSessionTaskDelegate , URLSessionDelegate , URLSessionDownloadDelegate , UITableViewDelegate , UITableViewDataSource , SwipeTableViewCellDelegate , BWWalkthroughViewControllerDelegate  {
     
  
@@ -36,6 +37,8 @@ class ViewController : UIViewController , URLSessionTaskDelegate , URLSessionDel
     let fileManager = FileManager.default
     let documentsURL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
     var task = URLSessionDownloadTask()
+    var taskName = ""
+    
     
     lazy var downloadsSession: URLSession = {
         let configuration = URLSessionConfiguration.background(withIdentifier: "com.mahadshahib.cheetah.background")
@@ -49,9 +52,16 @@ class ViewController : UIViewController , URLSessionTaskDelegate , URLSessionDel
     func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {
          downloadState = false
        Timeer?.invalidate()
-
+ 
         do {
-            let str = URL(string: self.Data.first! as String )
+            let dUrl = try
+            FileManager.default.url(for: .documentDirectory,
+                                    in: .userDomainMask,
+                                    appropriateFor: nil,
+                                    create: false)
+            
+     //       let str = URL(string: self.Data.first! as String )
+            let str = downloadTask.currentRequest?.url
             var a = URLComponents(string: (str?.absoluteString)!)
             a?.query = nil
             let bridgeURL = a?.url?.absoluteString
@@ -59,19 +69,19 @@ class ViewController : UIViewController , URLSessionTaskDelegate , URLSessionDel
             
             if finalUrl.pathExtension == "mp3" || finalUrl.pathExtension == "m4a" {
                 let song = changeToAV(url: (a?.url)!)
-                let pathWithNoPathExtension = documentsURL.appendingPathComponent((song.metadata!.title!)).absoluteString.replacingOccurrences(of: " ", with: "-")
+                let pathWithNoPathExtension = dUrl.appendingPathComponent((song.metadata!.title!)).absoluteString.replacingOccurrences(of: " ", with: "-")
                 let pathWithPathExtension = "\(pathWithNoPathExtension).\(finalUrl.pathExtension)"
                 try self.fileManager.moveItem(at:location,to:pathWithPathExtension.asURL() )
             }
             else {
-            try self.fileManager.moveItem(at:location,to:documentsURL.appendingPathComponent((finalUrl.lastPathComponent)) )
+             let stringUrl = Data[0] as String
+             let filePath = stringUrl.fileName()+stringUrl.fileExtension()
+                let savedURL = documentsURL.appendingPathComponent(finalUrl.lastPathComponent)
+                try self.fileManager.moveItem(at:location,to:savedURL )
+                
             }
             
-            
-            do {
-                
-             try  fileManager.removeItem(at: location)
-            } catch {print("no item")}
+         
         }
      
          
@@ -130,15 +140,18 @@ class ViewController : UIViewController , URLSessionTaskDelegate , URLSessionDel
         
         }
         a = nil
-    fileManager.clearTmpDirectory()
+
     }
     func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didWriteData bytesWritten: Int64, totalBytesWritten: Int64, totalBytesExpectedToWrite: Int64) {
+           DispatchQueue.main.async {
+        let cell = self.downloadTableView.cellForRow(at: self.index) as! myTableViewCell
+        cell.nameLabel.text = downloadTask.currentRequest?.url?.lastPathComponent
         if totalBytesExpectedToWrite > 0 {
             let progress = Float(totalBytesWritten) / Float(totalBytesExpectedToWrite)
-            DispatchQueue.main.async {
+         
                 self.progressLabel.text = String(Double(Int(progress*1000))/10) + "%"
                 self.progressCircle.progress = Double(progress)
-                let cell = self.downloadTableView.cellForRow(at: self.index) as! myTableViewCell
+               
                     cell.progressLabel.isHidden = false
                 cell.progressLabel.text = String(Double(Int(progress*1000))/10) + "%"
                 
@@ -169,6 +182,7 @@ class ViewController : UIViewController , URLSessionTaskDelegate , URLSessionDel
                 }
                 
             }
+            
         }
         
     }
@@ -186,7 +200,7 @@ class ViewController : UIViewController , URLSessionTaskDelegate , URLSessionDel
         else {
             
             print("hichi")
-            fileManager.clearTmpDirectory()
+           // fileManager.clearTmpDirectory()
         }
         
         
@@ -628,6 +642,7 @@ class ViewController : UIViewController , URLSessionTaskDelegate , URLSessionDel
         pauseButton.isHidden = true
         startButton.isHidden = false
         self.stateLabel.text = "Download Paused"
+    
         task.cancel { (data) in
             self.a = data
         }
@@ -829,6 +844,16 @@ class ViewController : UIViewController , URLSessionTaskDelegate , URLSessionDel
         }else{
             defualts.set(true, forKey: "isAppAlreadyLaunchedOnce")
             print("App launched first time")
+            let documentsPath1 = NSURL(fileURLWithPath: NSSearchPathForDirectoriesInDomains(.documentDirectory, .userDomainMask, true)[0])
+              let logsPath = documentsPath1.appendingPathComponent("data")
+              do
+              {
+                  try FileManager.default.createDirectory(atPath: logsPath!.path, withIntermediateDirectories: true, attributes: nil)
+              }
+              catch let error as NSError
+              {
+                  NSLog("Unable to create directory \(error.debugDescription)")
+              }
             return false
         }
     }
@@ -1082,6 +1107,8 @@ class ViewController : UIViewController , URLSessionTaskDelegate , URLSessionDel
         return song!
     }
     
+   
+    
     
 
     
@@ -1102,6 +1129,17 @@ extension String {
         }
         return mutableString
     }
+    
+  
+
+        func fileName() -> String {
+            return NSURL(fileURLWithPath: self).deletingPathExtension?.lastPathComponent ?? ""
+        }
+
+        func fileExtension() -> String {
+            return NSURL(fileURLWithPath: self).pathExtension ?? ""
+        }
+    
 }
 
 extension FileManager {
