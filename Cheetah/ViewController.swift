@@ -281,14 +281,16 @@ class ViewController : UIViewController , URLSessionTaskDelegate , URLSessionDel
     }
     @objc func youtubeList(notification: NSNotification){
         //load data here
-        if let link = defualts.string(forKey: "youtubeLink") {
-            addLink(txt: link)
-        }
-        else {
-            return
-        }
+        if let dict = notification.userInfo as NSDictionary? {
+               if let id = dict["link"] as? String{
+                if id != "" {
+                  addLink(txt: id)
+                }
+               }
+           }
         
     }
+    
     @objc func mlinkCame(notification: NSNotification){
         addLink(txt: defualts.string(forKey: "mLink")!)
     }
@@ -1056,33 +1058,33 @@ class ViewController : UIViewController , URLSessionTaskDelegate , URLSessionDel
     
     
     func getYoutubeLink (url : String) {
-        var clipQualitys : Array = [String]()
-        var clipLinks : Array = [String]()
+        
         ProgressHUD.show()
         self.view.isUserInteractionEnabled = false
-        let link = "http://cheetateam.ir/insta/youtube.php?url=\(url)"
-        print(link)
+        let link = "https://alltubedownload.net/json?url=\(url)"
+    
         Alamofire.request(link).responseSwiftyJSON { (jsonData) in
-            let jsonArray : JSON = JSON(jsonData.result.value!)
-             for i in 0...jsonArray.count-1 {
-                
-             clipQualitys.append(jsonArray[i]["quality"].stringValue)
-             clipLinks.append(jsonArray[i]["url"].stringValue)
-                self.defualts.set(clipLinks, forKey: "clipLinks")
-                self.defualts.set(clipQualitys, forKey: "clipQualitys")
-                print(clipQualitys)
-           
             
-            
-            }
+            let jsonArray : JSON = JSON(jsonData.result.value ?? [])
             ProgressHUD.dismiss()
             self.view.isUserInteractionEnabled = true
-            let controller = SheetViewController(controller: UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "youtube"), sizes: [.halfScreen, .fullScreen, .fixed(250)])
-            
+            let youtubeVC = UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "youtube") as! TableViewController
+            youtubeVC.jsonArray = jsonArray["formats"]
+            let controller = SheetViewController( controller: youtubeVC , sizes: [.halfScreen, .fullScreen, .fixed(250)])
             self.present(controller, animated: true , completion: nil)
+        
+          
+            
         }
      
     }
+    
+    
+    
+    
+    
+    
+    
     func addYoutubeLink() {
         let alert = SCLAlertView()
         

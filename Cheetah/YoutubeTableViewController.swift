@@ -7,29 +7,29 @@
 //
 
 import UIKit
+import SwiftyJSON
 
 class TableViewController: UITableViewController {
 
-    var clipLinks : [String] = UserDefaults.standard.array(forKey: "clipLinks") as! [String]
-    var clipQualitys : [String] = UserDefaults.standard.array(forKey: "clipQualitys") as! [String]
+  //  var clipLinks : [String] = UserDefaults.standard.array(forKey: "clipLinks") as! [String]
+  //  var clipQualitys : [String] = UserDefaults.standard.array(forKey: "clipQualitys") as! [String]
+    var jsonArray = JSON()
     
+    
+  
     
     override func viewDidLoad() {
         super.viewDidLoad()
         tableView.reloadData()
-    
+        print(jsonArray)
+       
         // Uncomment the following line to preserve selection between presentations
         // self.clearsSelectionOnViewWillAppear = false
         
         // Uncomment the following line to display an Edit button in the navigation bar for this view controller.
         // self.navigationItem.rightBarButtonItem = self.editButtonItem
     }
-    override func viewDidDisappear(_ animated: Bool) {
-        let emptyArray : Array = [String]()
-        print("raftttt")
-        UserDefaults.standard.set(emptyArray, forKey: "clipLinks")
-         UserDefaults.standard.set(emptyArray, forKey: "clipQualitys")
-    }
+
     
     // MARK: - Table view data source
     
@@ -40,26 +40,31 @@ class TableViewController: UITableViewController {
     
     override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         // #warning Incomplete implementation, return the number of rows
-        return clipLinks.count
+        return jsonArray.count
     }
     
     
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: "cell2", for: indexPath)
-        cell.textLabel?.text = "دانلود با کیفیت \(clipQualitys[indexPath.row])"
+        let fileSize = Units(bytes: jsonArray[indexPath.row]["filesize"].int64 ?? 0).getReadableUnit()
+        cell.textLabel?.text =  (jsonArray[indexPath.row]["format"].string ?? "null") + "  -  " + (fileSize)
         cell.textLabel?.textAlignment = .center
         // Configure the cell...
         return cell
     }
     
-    
+
+
     
     override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        UserDefaults.standard.set(clipLinks[indexPath.row], forKey: "youtubeLink")
-        NotificationCenter.default.post(name: NSNotification.Name(rawValue: "youtube"), object: nil)
+        let link:[String: String] = ["link": jsonArray[indexPath.row]["url"].string ?? ""]
+        NotificationCenter.default.post(name: NSNotification.Name(rawValue: "youtube"), object: nil, userInfo: link)
   
         
     }
+    
+
+    
     /*
      // Override to support conditional editing of the table view.
      override func tableView(_ tableView: UITableView, canEditRowAt indexPath: IndexPath) -> Bool {
@@ -107,3 +112,4 @@ class TableViewController: UITableViewController {
 
 
 }
+
