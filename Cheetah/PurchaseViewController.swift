@@ -35,13 +35,14 @@ class PurchaseViewController: UIViewController  , UITextFieldDelegate {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        /*
          me2.whereKey("sibcheVar", contains: "sibcheVar")
           me2.findObjectsInBackground { (object, error) in
               let objectt = object![0] as PFObject
             self.sibcheVar = objectt["statebool"] as! Bool
             print(self.sibcheVar)
         }
-       
+       */
         
           NotificationCenter.default.addObserver(self, selector: #selector(payment(notification:)), name: NSNotification.Name(rawValue: "load"), object: nil)
         self.hideKeyboardWhenTappedAround()

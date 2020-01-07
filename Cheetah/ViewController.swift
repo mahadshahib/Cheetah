@@ -60,7 +60,6 @@ class ViewController : UIViewController , URLSessionTaskDelegate , URLSessionDel
                                     appropriateFor: nil,
                                     create: false)
             
-     //       let str = URL(string: self.Data.first! as String )
             let str = downloadTask.currentRequest?.url
             var a = URLComponents(string: (str?.absoluteString)!)
             a?.query = nil
@@ -75,10 +74,20 @@ class ViewController : UIViewController , URLSessionTaskDelegate , URLSessionDel
             }
             else {
              let stringUrl = Data[0] as String
-             let filePath = stringUrl.fileName()+stringUrl.fileExtension()
+             let urlComps = URLComponents(string: stringUrl)
+                if urlComps?.queryItems?.first(where: { $0.name == "mime" })?.value != nil {
+                    let fileExtension = urlComps?.queryItems?.first(where: { $0.name == "mime" })?.value! as! NSString
+                     print(fileExtension.lastPathComponent)
+                    
+                    let filePath = "\(finalUrl.lastPathComponent).\(fileExtension.lastPathComponent)"
+                        let savedURL = documentsURL.appendingPathComponent(filePath)
+                        try self.fileManager.moveItem(at:location,to:savedURL )
+                }
+                
+                else {
                 let savedURL = documentsURL.appendingPathComponent(finalUrl.lastPathComponent)
                 try self.fileManager.moveItem(at:location,to:savedURL )
-                
+                }
             }
             
          
@@ -146,6 +155,7 @@ class ViewController : UIViewController , URLSessionTaskDelegate , URLSessionDel
            DispatchQueue.main.async {
         let cell = self.downloadTableView.cellForRow(at: self.index) as! myTableViewCell
         cell.nameLabel.text = downloadTask.currentRequest?.url?.lastPathComponent
+            print(downloadTask.currentRequest?.url)
         if totalBytesExpectedToWrite > 0 {
             let progress = Float(totalBytesWritten) / Float(totalBytesExpectedToWrite)
          
