@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="14868" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="15702" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
     <device id="retina5_9" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="14824"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="15704"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
@@ -124,7 +124,7 @@
                                 <rect key="frame" x="122.66666666666669" y="65" width="130" height="130"/>
                                 <subviews>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0%" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="hFV-cf-kcG">
-                                        <rect key="frame" x="48.333333333333329" y="52.666666666666664" width="33" height="24.666666666666664"/>
+                                        <rect key="frame" x="50.333333333333329" y="51.666666666666671" width="29" height="27"/>
                                         <fontDescription key="fontDescription" name="DINPro-Medium" family="DINPro" pointSize="21"/>
                                         <color key="textColor" red="0.99999600649999998" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                         <nil key="highlightedColor"/>
@@ -415,7 +415,7 @@
                                 </constraints>
                             </imageView>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" minimumScaleFactor="0.5" translatesAutoresizingMaskIntoConstraints="NO" id="20r-l8-Qlk">
-                                <rect key="frame" x="16" y="412" width="343" height="167.66666666666663"/>
+                                <rect key="frame" x="16" y="412" width="343" height="149.33333333333337"/>
                                 <string key="text"> چیتا نام سریعترین و منحصر به فردترین دانلود منیجر سیستم عامل iOS است  که در خلل وجود دانلود منیجر قدرتمند وظیفه دانلود هر مدل فایلی رو به عهده میگیره چیتا میتونه به راحتی با خیال راحت تمامی فایل های شمارو دانلود کنه با قابلیت resume  اون به راحتی فایل های حجیم را دانلود کرده و لذت ببرید                                                                                                                                                                                                                                                               پس از دانلود فیلم و عکس و بازی و ... و دخیره اونا توی یه محیط امن لذت ببرید!</string>
                                 <fontDescription key="fontDescription" name="IranianSans" family="Iranian Sans" pointSize="16"/>
                                 <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
@@ -708,7 +708,7 @@
                                 </constraints>
                             </view>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="infoLight" showsTouchWhenHighlighted="YES" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="OHx-Df-51Q">
-                                <rect key="frame" x="334.33333333333331" y="64" width="24.666666666666686" height="22"/>
+                                <rect key="frame" x="334.66666666666669" y="64" width="24.333333333333314" height="22"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="22" id="aA0-E0-aS6"/>
                                 </constraints>

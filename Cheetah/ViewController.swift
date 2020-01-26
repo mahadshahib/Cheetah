@@ -22,13 +22,11 @@ import Parse
 import FileExplorer
 import AVKit
 
+class ViewController : UIViewController , URLSessionDownloadDelegate , UITableViewDelegate , UITableViewDataSource , SwipeTableViewCellDelegate , BWWalkthroughViewControllerDelegate  {
 
-
-
-
-
-class ViewController : UIViewController , URLSessionTaskDelegate , URLSessionDelegate , URLSessionDownloadDelegate , UITableViewDelegate , UITableViewDataSource , SwipeTableViewCellDelegate , BWWalkthroughViewControllerDelegate  {
+ 
     
+
  
     // URLSesssion Delegates
     ////////////////////////////////////////////////////////////////////////////////////////////
@@ -48,69 +46,42 @@ class ViewController : UIViewController , URLSessionTaskDelegate , URLSessionDel
     }()
     
     
-
+    
     func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {
          downloadState = false
        Timeer?.invalidate()
  
         do {
-            let dUrl = try
-            FileManager.default.url(for: .documentDirectory,
-                                    in: .userDomainMask,
-                                    appropriateFor: nil,
-                                    create: false)
             
-            let str = downloadTask.currentRequest?.url
-            var a = URLComponents(string: (str?.absoluteString)!)
-            a?.query = nil
-            let bridgeURL = a?.url?.absoluteString
-            let finalUrl = bridgeURL! as NSString
-            
-            if finalUrl.pathExtension == "mp3" || finalUrl.pathExtension == "m4a" {
-                let song = changeToAV(url: (a?.url)!)
-                let pathWithNoPathExtension = dUrl.appendingPathComponent((song.metadata!.title!)).absoluteString.replacingOccurrences(of: " ", with: "-")
-                let pathWithPathExtension = "\(pathWithNoPathExtension).\(finalUrl.pathExtension)"
-                try self.fileManager.moveItem(at:location,to:pathWithPathExtension.asURL() )
-            }
-            else {
-             let stringUrl = Data[0] as String
-             let urlComps = URLComponents(string: stringUrl)
-                if urlComps?.queryItems?.first(where: { $0.name == "mime" })?.value != nil {
-                    let fileExtension = urlComps?.queryItems?.first(where: { $0.name == "mime" })?.value! as! NSString
-                     print(fileExtension.lastPathComponent)
-                    
-                    let filePath = "\(finalUrl.lastPathComponent).\(fileExtension.lastPathComponent)"
-                        let savedURL = documentsURL.appendingPathComponent(filePath)
-                        try self.fileManager.moveItem(at:location,to:savedURL )
-                }
-                
-                else {
-                let savedURL = documentsURL.appendingPathComponent(finalUrl.lastPathComponent)
-                try self.fileManager.moveItem(at:location,to:savedURL )
-                }
-            }
-            
+                    let savedURL = documentsURL.appendingPathComponent(downloadTask.response?.suggestedFilename ?? "0")
+                    try self.fileManager.moveItem(atPath: location.path, toPath: savedURL.path)
          
         }
      
          
             catch let error as NSError {
+                
                 print("Ooops! Something went wrong: \(error)")
                 if error.code == 514 {
-                    print("codeeeeee")
                     do {
-                        try  self.fileManager.moveItem(at: location, to: documentsURL.appendingPathComponent("VideoPlayback\(arc4random()).mp4"))
+                       
+                        let savedURL = documentsURL.appendingPathComponent("\(arc4random())\(String(describing: downloadTask.response?.suggestedFilename))" )
+                                        try self.fileManager.moveItem(atPath: location.path, toPath: savedURL.path)
                     }
                     catch {
                         print("Youtube Item moving fail")
                     }
                 }
+                else {
+                    
              
                 do {
+                    SCLAlertView().showError("File Not Saved", subTitle: "Error Code \(error.code) : \(error.localizedDescription)")
                     try  fileManager.removeItem(at: location)
                 }
                 catch {
                     print(error.localizedDescription)
+                }
                 }
         }
         
@@ -151,11 +122,15 @@ class ViewController : UIViewController , URLSessionTaskDelegate , URLSessionDel
         a = nil
 
     }
+   
+    
+    
+    
     func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didWriteData bytesWritten: Int64, totalBytesWritten: Int64, totalBytesExpectedToWrite: Int64) {
            DispatchQueue.main.async {
         let cell = self.downloadTableView.cellForRow(at: self.index) as! myTableViewCell
-        cell.nameLabel.text = downloadTask.currentRequest?.url?.lastPathComponent
-            print(downloadTask.currentRequest?.url)
+            cell.nameLabel.text = downloadTask.response?.suggestedFilename
+            
         if totalBytesExpectedToWrite > 0 {
             let progress = Float(totalBytesWritten) / Float(totalBytesExpectedToWrite)
          
@@ -207,13 +182,7 @@ class ViewController : UIViewController , URLSessionTaskDelegate , URLSessionDel
             a = resumeData
             
         }
-        else {
-            
-            print("hichi")
-           // fileManager.clearTmpDirectory()
-        }
-        
-        
+
     }
     //////////////////////////////////////////////////////////////////////////////////////////////
   

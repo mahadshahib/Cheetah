@@ -32,6 +32,7 @@ class RJWebKitViewController: UIViewController , WKUIDelegate , WKNavigationDele
                         object: nil,
                         userInfo:["0": webView.url])
                   webView.stopLoading()
+        dismiss(animated: true, completion: nil)
       default :
         print("nothing")
 
