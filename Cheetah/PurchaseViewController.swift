@@ -93,7 +93,6 @@ class PurchaseViewController: UIViewController  , UITextFieldDelegate {
                     
                 }
                 else {
-                    let alert = SCLAlertView()
                 
                     if self.isValidEmail(testStr: self.emailTextField.text!) == true  {
                         
@@ -230,16 +229,20 @@ class PurchaseViewController: UIViewController  , UITextFieldDelegate {
                 ProgressHUD.dismiss()
                 self.view.isUserInteractionEnabled = true
                 if error == nil && object?.isEmpty == false {
+                    self.defualts.set(true, forKey: "buy")
+                                                self.defualts.set(true, forKey: "licenseState")
+                                                self.defualts.set(self.emailTextField.text!, forKey: "userEmail")
+                                                self.dismiss(animated: true, completion: nil)
                     let object = object![0] as PFObject
                     if object["state"] as! String == "DeActive" {
                         
                         object["state"] = "Active"
                         object.saveInBackground(block: { (state, error) in
                             if state == true {
-                                self.defualts.set(true, forKey: "buy")
-                                self.defualts.set(true, forKey: "licenseState")
-                                self.defualts.set(self.emailTextField.text!, forKey: "userEmail")
-                                self.dismiss(animated: true, completion: nil)
+                             //   self.defualts.set(true, forKey: "buy")
+                            //  self.defualts.set(true, forKey: "licenseState")
+                              //  self.defualts.set(self.emailTextField.text!, forKey: "userEmail")
+                             //   self.dismiss(animated: true, completion: nil)
                             }
                             else {
                                 SCLAlertView().showError("ناموفق", subTitle: "از اتصال اینترنت خود اطمینان حاصل کنید و دوباره امتحان کنید")

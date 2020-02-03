@@ -11,7 +11,7 @@ import WebKit
 
 class RJWebKitViewController: UIViewController , WKUIDelegate , WKNavigationDelegate {
     var link : URL?
-    @IBOutlet weak var webkit: WKWebView!
+    @IBOutlet  var webkit: WKWebView!
     func setWebView() {
            let webConfiguration = WKWebViewConfiguration()
            webkit = WKWebView(frame: .zero, configuration: webConfiguration)
@@ -30,7 +30,7 @@ class RJWebKitViewController: UIViewController , WKUIDelegate , WKNavigationDele
          case "audio/mpeg" , "audio/ogg" , "audio/x-m4a" , "video/mp4":
                     NotificationCenter.default.post(name: Notification.Name("rjWebReload"),
                         object: nil,
-                        userInfo:["0": webView.url])
+                        userInfo:["0": webView.url as Any])
                   webView.stopLoading()
         dismiss(animated: true, completion: nil)
       default :

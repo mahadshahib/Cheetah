@@ -49,42 +49,85 @@ class ViewController : UIViewController , URLSessionDownloadDelegate , UITableVi
     
     func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {
          downloadState = false
-       Timeer?.invalidate()
- 
-        do {
-            
-                    let savedURL = documentsURL.appendingPathComponent(downloadTask.response?.suggestedFilename ?? "0")
-                    try self.fileManager.moveItem(atPath: location.path, toPath: savedURL.path)
-         
-        }
-     
-         
-            catch let error as NSError {
-                
-                print("Ooops! Something went wrong: \(error)")
-                if error.code == 514 {
-                    do {
-                       
-                        let savedURL = documentsURL.appendingPathComponent("\(arc4random())\(String(describing: downloadTask.response?.suggestedFilename))" )
-                                        try self.fileManager.moveItem(atPath: location.path, toPath: savedURL.path)
-                    }
-                    catch {
-                        print("Youtube Item moving fail")
-                    }
-                }
-                else {
-                    
-             
-                do {
-                    SCLAlertView().showError("File Not Saved", subTitle: "Error Code \(error.code) : \(error.localizedDescription)")
-                    try  fileManager.removeItem(at: location)
-                }
-                catch {
-                    print(error.localizedDescription)
-                }
-                }
-        }
+         Timeer?.invalidate()
+               let fileName = downloadTask.response?.suggestedFilename
+               let documentsPath = NSURL(fileURLWithPath: NSSearchPathForDirectoriesInDomains(.documentDirectory, .userDomainMask, true).first!)
+               let savedURL = documentsPath.appendingPathComponent(fileName ?? "0")
+               let savedURL2 = documentsPath.appendingPathComponent("Downloads")
+               let savedURL3 = savedURL2?.appendingPathComponent(fileName!)
+               let tmpsave = NSTemporaryDirectory() + fileName!
         
+        
+
+            
+                
+                 do {
+                        
+                    try self.fileManager.copyItem(atPath: location.relativePath, toPath: savedURL!.relativePath)
+                    }
+             
+                catch let error as NSError {
+                    if developerMode == true {
+                         SCLAlertView().showError("File Not Saved", subTitle: "Error Code \(error.code) : \(error.localizedDescription)")
+                    }
+                          print("Ooops! Something went wrong: \(error)")
+                              if error.code == 514 {
+                                 do {
+                               
+                              
+                                       
+                                    try self.fileManager.moveItem(atPath: location.path, toPath: savedURL!.path)
+                                         }
+                                   
+                                catch {
+                                    print("Youtube Item moving fail")
+                                   }
+                              }
+                            else {
+        
+                                do {
+        
+                                    try fileManager.moveItem(atPath: location.relativePath, toPath: savedURL!.relativePath)
+                        
+                                   }
+                                catch let error as NSError {
+                                                       if developerMode == true {
+                                         SCLAlertView().showError("File Not Saved", subTitle: "Error Code \(error.code) : \(error.localizedDescription)")
+                                    }
+
+                                      
+                                        fileManager.createFile(atPath: savedURL3!.relativePath, contents: NSData(contentsOfFile: location.relativePath) as Data? , attributes: nil)
+                                                                
+                                                                if fileManager.fileExists(atPath: savedURL3!.relativePath) == false {
+                                                                    do {
+                                                                 try fileManager.moveItem(atPath: location.relativePath, toPath: tmpsave)
+                                                                                                                                  let documentPickerVc = UIDocumentPickerViewController(url: URL(fileURLWithPath: tmpsave), in: .moveToService)
+                                                                                                                                               
+                                                                                                                                       
+                                                                                                                                               DispatchQueue.main.async {
+                                                                                                                                                        
+                                                                                                                                                                                self.present(documentPickerVc
+                                                                                                                                                                                   , animated: true, completion: nil)
+                                                                                                                                               }
+                                                                    
+                                                                    }
+                                                                    catch let error as NSError {
+                                                                          SCLAlertView().showError("File Not Saved", subTitle: "Error Code \(error.code) : \(error.localizedDescription)")
+                                                                       try! fileManager.removeItem(at: location)
+                                                                    }
+                                                                    
+                                                                }
+                                    
+                                    
+                                                            
+                                                                    
+                                                                    
+                                     
+                                        
+                                   }
+                             }
+                 }
+         
         DispatchQueue.main.async {
            
         
@@ -119,6 +162,7 @@ class ViewController : UIViewController , URLSessionDownloadDelegate , UITableVi
         
         
         }
+ 
         a = nil
 
     }
@@ -196,6 +240,7 @@ class ViewController : UIViewController , URLSessionDownloadDelegate , UITableVi
     var prevDownloadedBytes: Int = 0
     var totalDownloadedBytes: Int = 0
     var remainingSize: Int = 0
+    var developerMode = false
     
     let index = IndexPath(row: 0, section: 0)
     let settingVC = UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "setting")
@@ -230,10 +275,10 @@ class ViewController : UIViewController , URLSessionDownloadDelegate , UITableVi
     
    
     override func viewDidAppear(_ animated: Bool) {
-        print("1")
+      
         
         if defualts.bool(forKey: "licenseState") != true && defualts.bool(forKey: "firstTime") != true {
-            print("2")
+          
             let vc = UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "license")
             if #available(iOS 13.0, *) {
                 vc.isModalInPresentation = true
@@ -467,6 +512,7 @@ class ViewController : UIViewController , URLSessionDownloadDelegate , UITableVi
     
     //Below Button Actions
     func ChangeTheme()  {
+        fileManager.clearTmpDirectory()
         
         if state == false {
             
@@ -547,10 +593,7 @@ class ViewController : UIViewController , URLSessionDownloadDelegate , UITableVi
     @IBAction func changeThemeButton(_ sender: Any) {
 
         
-        
-        
-        
-        
+       
         
         
          ChangeTheme()
@@ -635,7 +678,7 @@ class ViewController : UIViewController , URLSessionDownloadDelegate , UITableVi
     // Main Function
     
     internal func BeingDownload() {
-        nextState = defualts.bool(forKey: "nextstate") ?? false
+        nextState = defualts.bool(forKey: "nextstate")
         startButton.isHidden = true
         pauseButton.isHidden = false
         
@@ -826,7 +869,7 @@ class ViewController : UIViewController , URLSessionDownloadDelegate , UITableVi
             defualts.set(true, forKey: "isAppAlreadyLaunchedOnce")
             print("App launched first time")
             let documentsPath1 = NSURL(fileURLWithPath: NSSearchPathForDirectoriesInDomains(.documentDirectory, .userDomainMask, true)[0])
-              let logsPath = documentsPath1.appendingPathComponent("data")
+              let logsPath = documentsPath1.appendingPathComponent("Downloads")
               do
               {
                   try FileManager.default.createDirectory(atPath: logsPath!.path, withIntermediateDirectories: true, attributes: nil)
@@ -838,7 +881,6 @@ class ViewController : UIViewController , URLSessionDownloadDelegate , UITableVi
             return false
         }
     }
-    
     
     
     func addLink(txt : String) {

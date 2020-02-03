@@ -31,35 +31,35 @@
                                 <rect key="frame" x="0.0" y="710" width="375" height="68"/>
                                 <subviews>
                                     <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="249" horizontalCompressionResistancePriority="749" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="8mz-hw-E7j">
-                                        <rect key="frame" x="0.0" y="0.0" width="62.666666666666664" height="68"/>
+                                        <rect key="frame" x="0.0" y="0.0" width="31.666666666666668" height="68"/>
                                         <state key="normal" image="add"/>
                                         <connections>
                                             <action selector="addButton:" destination="BYZ-38-t0r" eventType="touchUpInside" id="oHW-NB-xfc"/>
                                         </connections>
                                     </button>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Jb7-R0-TON">
-                                        <rect key="frame" x="62.666666666666657" y="0.0" width="63" height="68"/>
+                                        <rect key="frame" x="31.666666666666671" y="0.0" width="32" height="68"/>
                                         <state key="normal" image="theme2"/>
                                         <connections>
                                             <action selector="changeThemeButton:" destination="BYZ-38-t0r" eventType="touchUpInside" id="VgE-gN-icW"/>
                                         </connections>
                                     </button>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="7Cs-4L-Fic">
-                                        <rect key="frame" x="125.66666666666667" y="0.0" width="62.666666666666671" height="68"/>
+                                        <rect key="frame" x="63.666666666666664" y="0.0" width="31.666666666666664" height="68"/>
                                         <state key="normal" image="RJ"/>
                                         <connections>
                                             <action selector="extractButton:" destination="BYZ-38-t0r" eventType="touchUpInside" id="esa-w9-Mby"/>
                                         </connections>
                                     </button>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="W1S-Se-i9G">
-                                        <rect key="frame" x="188.33333333333334" y="0.0" width="62.666666666666657" height="68"/>
+                                        <rect key="frame" x="95.333333333333329" y="0.0" width="31.666666666666671" height="68"/>
                                         <state key="normal" image="NewFilesRed"/>
                                         <connections>
                                             <action selector="filesButton:" destination="BYZ-38-t0r" eventType="touchUpInside" id="mGU-x3-Ciy"/>
                                         </connections>
                                     </button>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="QTf-z7-OOW">
-                                        <rect key="frame" x="251" y="0.0" width="124" height="68"/>
+                                        <rect key="frame" x="127" y="0.0" width="248" height="68"/>
                                         <state key="normal" image="settings2"/>
                                         <connections>
                                             <action selector="settingButton:" destination="BYZ-38-t0r" eventType="touchUpInside" id="8bB-cT-hnP"/>
@@ -109,7 +109,7 @@
                                 </constraints>
                             </stackView>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="bpV-Pz-1ax">
-                                <rect key="frame" x="25" y="209" width="21" height="22"/>
+                                <rect key="frame" x="25" y="209" width="42" height="22"/>
                                 <state key="normal" image="triangle"/>
                                 <connections>
                                     <action selector="tapStartButton:" destination="BYZ-38-t0r" eventType="touchUpInside" id="axP-XM-LP5"/>
@@ -138,7 +138,7 @@
                                 </constraints>
                             </view>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="0cs-lt-4ah">
-                                <rect key="frame" x="328" y="209" width="22" height="22"/>
+                                <rect key="frame" x="306" y="209" width="44" height="22"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="22" id="Qsp-hT-1bL"/>
                                 </constraints>
@@ -415,7 +415,7 @@
                                 </constraints>
                             </imageView>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" minimumScaleFactor="0.5" translatesAutoresizingMaskIntoConstraints="NO" id="20r-l8-Qlk">
-                                <rect key="frame" x="16" y="412" width="343" height="149.33333333333337"/>
+                                <rect key="frame" x="16" y="412" width="343" height="167.66666666666663"/>
                                 <string key="text"> چیتا نام سریعترین و منحصر به فردترین دانلود منیجر سیستم عامل iOS است  که در خلل وجود دانلود منیجر قدرتمند وظیفه دانلود هر مدل فایلی رو به عهده میگیره چیتا میتونه به راحتی با خیال راحت تمامی فایل های شمارو دانلود کنه با قابلیت resume  اون به راحتی فایل های حجیم را دانلود کرده و لذت ببرید                                                                                                                                                                                                                                                               پس از دانلود فیلم و عکس و بازی و ... و دخیره اونا توی یه محیط امن لذت ببرید!</string>
                                 <fontDescription key="fontDescription" name="IranianSans" family="Iranian Sans" pointSize="16"/>
                                 <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>

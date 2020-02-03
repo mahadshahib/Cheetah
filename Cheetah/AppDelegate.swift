@@ -102,8 +102,8 @@ let defualts = UserDefaults.standard
           
         
         if url.lastPathComponent == "ok" {
-            let link = url.absoluteString.replacingOccurrences(of: "/ok", with: "") as String
-            let link2 = link.replacingOccurrences(of: "cheetah://", with: "") as String
+        //    let link = url.absoluteString.replacingOccurrences(of: "/ok", with: "") as String
+          //  let link2 = link.replacingOccurrences(of: "cheetah://", with: "") as String
            // self.defualts.set(link2, forKey: "userEmail")
              NotificationCenter.default.post(name: NSNotification.Name(rawValue: "load"), object: nil)
         }
