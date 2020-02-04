@@ -178,7 +178,7 @@
 				TargetAttributes = {
 					0C1E2AB521110AD000A54CCA = {
 						CreatedOnToolsVersion = 9.4.1;
-						LastSwiftMigration = 1000;
+						LastSwiftMigration = 1130;
 						SystemCapabilities = {
 							com.apple.ApplicationGroups.iOS = {
 								enabled = 0;
@@ -443,7 +443,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.mamadshahib.Cheetah;
 				PRODUCT_NAME = "Cheetah Download Manager";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				SWIFT_VERSION = 4.2;
+				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
@@ -468,7 +468,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.mamadshahib.Cheetah;
 				PRODUCT_NAME = "Cheetah Download Manager";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				SWIFT_VERSION = 4.2;
+				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;

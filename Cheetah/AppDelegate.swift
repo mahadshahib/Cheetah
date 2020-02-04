@@ -19,7 +19,7 @@ let defualts = UserDefaults.standard
     var window: UIWindow?
     var audioPlayer : AVAudioPlayer?
     var backgroundCompletionHandler: (() -> Void)?
-    
+
 
 
 
@@ -120,21 +120,12 @@ let defualts = UserDefaults.standard
     }
     
     func application(_ application: UIApplication, handleEventsForBackgroundURLSession identifier: String, completionHandler: @escaping () -> Void) {
-        debugPrint("handleEventsForBackgroundURLSession: \(identifier)")
+        print("handleEventsForBackgroundURLSession: \(identifier)")
         backgroundCompletionHandler = completionHandler
     }
     
     
-    func urlSessionDidFinishEvents(forBackgroundURLSession session: URLSession) {
-        DispatchQueue.main.async {
-            guard let appDelegate = UIApplication.shared.delegate as? AppDelegate,
-                let backgroundCompletionHandler =
-                appDelegate.backgroundCompletionHandler else {
-                    return
-            }
-            backgroundCompletionHandler()
-        }
-    }
+
 
     func playUsingAVPlayer(url: URL) {
         do {

@@ -22,7 +22,7 @@ import Parse
 import FileExplorer
 import AVKit
 
-class ViewController : UIViewController , URLSessionDownloadDelegate , UITableViewDelegate , UITableViewDataSource , SwipeTableViewCellDelegate , BWWalkthroughViewControllerDelegate  {
+class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDelegate, URLSessionDownloadDelegate , UITableViewDelegate , UITableViewDataSource , SwipeTableViewCellDelegate , BWWalkthroughViewControllerDelegate  {
 
  
     
@@ -31,21 +31,31 @@ class ViewController : UIViewController , URLSessionDownloadDelegate , UITableVi
     // URLSesssion Delegates
     ////////////////////////////////////////////////////////////////////////////////////////////
     var a : Data? = nil
+    var onPause = false
     var intagramUrl : String = "http://www.cheetateam.ir/instagram/instagram.php?url="
     let fileManager = FileManager.default
     let documentsURL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
-    var task = URLSessionDownloadTask()
     var taskName = ""
-    
-    
-    lazy var downloadsSession: URLSession = {
-        let configuration = URLSessionConfiguration.background(withIdentifier: "com.mahadshahib.cheetah.background")
-        configuration.isDiscretionary = true
-        configuration.sessionSendsLaunchEvents = true
-        return URLSession(configuration: configuration, delegate: self, delegateQueue: nil)
+    private lazy var downloadsSession: URLSession = {
+        let config = URLSessionConfiguration.background(withIdentifier: "cheetaback")
+        config.isDiscretionary = true
+        config.sessionSendsLaunchEvents = true
+        return URLSession(configuration: config, delegate: self, delegateQueue: nil)
     }()
+    var task: URLSessionDownloadTask?
     
     
+    
+    func urlSessionDidFinishEvents(forBackgroundURLSession session: URLSession) {
+        DispatchQueue.main.async {
+            guard let appDelegate = UIApplication.shared.delegate as? AppDelegate,
+                let backgroundCompletionHandler =
+                appDelegate.backgroundCompletionHandler else {
+                    return
+            }
+            backgroundCompletionHandler()
+        }
+    }
     
     func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {
          downloadState = false
@@ -68,7 +78,10 @@ class ViewController : UIViewController , URLSessionDownloadDelegate , UITableVi
              
                 catch let error as NSError {
                     if developerMode == true {
+                        DispatchQueue.main.async {
+                                 
                          SCLAlertView().showError("File Not Saved", subTitle: "Error Code \(error.code) : \(error.localizedDescription)")
+                        }
                     }
                           print("Ooops! Something went wrong: \(error)")
                               if error.code == 514 {
@@ -92,8 +105,9 @@ class ViewController : UIViewController , URLSessionDownloadDelegate , UITableVi
                                    }
                                 catch let error as NSError {
                                                        if developerMode == true {
+                                                        DispatchQueue.main.async {
                                          SCLAlertView().showError("File Not Saved", subTitle: "Error Code \(error.code) : \(error.localizedDescription)")
-                                    }
+                                                        }}
 
                                       
                                         fileManager.createFile(atPath: savedURL3!.relativePath, contents: NSData(contentsOfFile: location.relativePath) as Data? , attributes: nil)
@@ -112,7 +126,9 @@ class ViewController : UIViewController , URLSessionDownloadDelegate , UITableVi
                                                                     
                                                                     }
                                                                     catch let error as NSError {
+                                                                        DispatchQueue.main.async{
                                                                           SCLAlertView().showError("File Not Saved", subTitle: "Error Code \(error.code) : \(error.localizedDescription)")
+                                                                    }
                                                                        try! fileManager.removeItem(at: location)
                                                                     }
                                                                     
@@ -216,6 +232,7 @@ class ViewController : UIViewController , URLSessionDownloadDelegate , UITableVi
         
     }
     func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
+        print("xxxxxxxxxxxxxxxxxxxxxxx")
 
         Timeer?.invalidate()
          downloadState = false
@@ -450,7 +467,7 @@ class ViewController : UIViewController , URLSessionDownloadDelegate , UITableVi
             
             if self.Data.count <= 1 && indexPath.row == 0 {
                 if self.downloadState == true {
-                self.task.cancel()
+                    self.task?.cancel()
                 }
                 self.fileManager.clearTmpDirectory()
                 self.a = nil
@@ -468,7 +485,7 @@ class ViewController : UIViewController , URLSessionDownloadDelegate , UITableVi
             }
             else if self.Data.count > 1  && indexPath.row == 0 {
                 if self.downloadState == true {
-                self.task.cancel()
+                    self.task?.cancel()
                 }
                 self.a = nil
                 self.fileManager.clearTmpDirectory()
@@ -513,7 +530,8 @@ class ViewController : UIViewController , URLSessionDownloadDelegate , UITableVi
     //Below Button Actions
     func ChangeTheme()  {
         fileManager.clearTmpDirectory()
-        
+    
+       
         if state == false {
             
             topRectangle.image = #imageLiteral(resourceName: "r2")
@@ -651,6 +669,7 @@ class ViewController : UIViewController , URLSessionDownloadDelegate , UITableVi
        
     
         if isNetworkReachable() == true {
+            print("1")
             BeingDownload()
         }
         else {
@@ -666,11 +685,8 @@ class ViewController : UIViewController , URLSessionDownloadDelegate , UITableVi
         pauseButton.isHidden = true
         startButton.isHidden = false
         self.stateLabel.text = "Download Paused"
-    
-        task.cancel { (data) in
-            self.a = data
-        }
-        
+        task?.suspend()
+        onPause = true
         
 
         
@@ -678,6 +694,8 @@ class ViewController : UIViewController , URLSessionDownloadDelegate , UITableVi
     // Main Function
     
     internal func BeingDownload() {
+        
+        
         nextState = defualts.bool(forKey: "nextstate")
         startButton.isHidden = true
         pauseButton.isHidden = false
@@ -688,21 +706,27 @@ class ViewController : UIViewController , URLSessionDownloadDelegate , UITableVi
         self.calculateDownloadSpeed()
         
         startButton.isHidden = true
-        if a == nil {
-            
+        if a == nil && onPause == false {
+            task?.cancel()
             task = downloadsSession.downloadTask(with: URL(string: Data[0] as String)!)
-            task.resume()
+            task?.resume()
             downloadState = true
             pauseButton.isHidden = false
             
         }
+        else if onPause == true {
+            task?.resume()
+            onPause = false
+        }
         else {
+            task?.cancel()
             task = downloadsSession.downloadTask(withResumeData: a!)
-            task.resume()
-             downloadState = true
+            task?.resume()
+            downloadState = true
             pauseButton.isHidden = false
         }
         ////////////////////////////////////////////////////////////////////////////////////////////
+        
         
     }
     
@@ -1134,7 +1158,10 @@ class ViewController : UIViewController , URLSessionDownloadDelegate , UITableVi
     
     
 
-    
+    override func motionEnded(_ motion: UIEvent.EventSubtype, with event: UIEvent?) {
+        developerMode = true
+    }
+
     
     
     
