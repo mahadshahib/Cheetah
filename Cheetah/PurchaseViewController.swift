@@ -234,6 +234,7 @@ class PurchaseViewController: UIViewController  , UITextFieldDelegate {
                                                 self.defualts.set(self.emailTextField.text!, forKey: "userEmail")
                                                 self.dismiss(animated: true, completion: nil)
                     let object = object![0] as PFObject
+                    /*
                     if object["state"] as! String == "DeActive" {
                         
                         object["state"] = "Active"
@@ -254,7 +255,7 @@ class PurchaseViewController: UIViewController  , UITextFieldDelegate {
                     else {
                         SCLAlertView().showError("ناموفق", subTitle: "لایسنس روی دستگاه دیگری فعال است")
                     }
-                    
+                    */
                     
                     
                     

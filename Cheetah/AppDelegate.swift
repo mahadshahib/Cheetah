@@ -18,7 +18,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate  {
 let defualts = UserDefaults.standard
     var window: UIWindow?
     var audioPlayer : AVAudioPlayer?
-    var backgroundCompletionHandler: (() -> Void)?
+ 
+   // var backgroundCompletionHandler: (() -> Void)?
 
 
 
@@ -95,7 +96,8 @@ let defualts = UserDefaults.standard
 
     func applicationWillTerminate(_ application: UIApplication) {
         // Called when the application is about to terminate. Save data if appropriate. See also applicationDidEnterBackground:.
-        
+ 
+             NotificationCenter.default.post(name: NSNotification.Name(rawValue: "resumeData"), object: nil)
       
     }
     func application(_ app: UIApplication, open url: URL, options: [UIApplication.OpenURLOptionsKey : Any] = [:]) -> Bool {
@@ -118,12 +120,7 @@ let defualts = UserDefaults.standard
         SibcheStoreKit.open(url, options: options)
          return true
     }
-    
-    func application(_ application: UIApplication, handleEventsForBackgroundURLSession identifier: String, completionHandler: @escaping () -> Void) {
-        print("handleEventsForBackgroundURLSession: \(identifier)")
-        backgroundCompletionHandler = completionHandler
-    }
-    
+
     
 
 

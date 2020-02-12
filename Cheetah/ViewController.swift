@@ -16,13 +16,11 @@ import SystemConfiguration
 import Alamofire
 import Kanna
 import FittedSheets
-import Alamofire_SwiftyJSON
 import SwiftyJSON
 import Parse
 import FileExplorer
-import AVKit
 
-class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDelegate, URLSessionDownloadDelegate , UITableViewDelegate , UITableViewDataSource , SwipeTableViewCellDelegate , BWWalkthroughViewControllerDelegate  {
+class ViewController : UIViewController , UITableViewDelegate , UITableViewDataSource , SwipeTableViewCellDelegate , BWWalkthroughViewControllerDelegate  {
 
  
     
@@ -30,223 +28,14 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
  
     // URLSesssion Delegates
     ////////////////////////////////////////////////////////////////////////////////////////////
-    var a : Data? = nil
+    var a : Data?
     var onPause = false
     var intagramUrl : String = "http://www.cheetateam.ir/instagram/instagram.php?url="
     let fileManager = FileManager.default
     let documentsURL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
     var taskName = ""
-    private lazy var downloadsSession: URLSession = {
-        let config = URLSessionConfiguration.background(withIdentifier: "cheetaback")
-        config.isDiscretionary = true
-        config.sessionSendsLaunchEvents = true
-        return URLSession(configuration: config, delegate: self, delegateQueue: nil)
-    }()
-    var task: URLSessionDownloadTask?
-    
-    
-    
-    func urlSessionDidFinishEvents(forBackgroundURLSession session: URLSession) {
-        DispatchQueue.main.async {
-            guard let appDelegate = UIApplication.shared.delegate as? AppDelegate,
-                let backgroundCompletionHandler =
-                appDelegate.backgroundCompletionHandler else {
-                    return
-            }
-            backgroundCompletionHandler()
-        }
-    }
-    
-    func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {
-         downloadState = false
-         Timeer?.invalidate()
-               let fileName = downloadTask.response?.suggestedFilename
-               let documentsPath = NSURL(fileURLWithPath: NSSearchPathForDirectoriesInDomains(.documentDirectory, .userDomainMask, true).first!)
-               let savedURL = documentsPath.appendingPathComponent(fileName ?? "0")
-               let savedURL2 = documentsPath.appendingPathComponent("Downloads")
-               let savedURL3 = savedURL2?.appendingPathComponent(fileName!)
-               let tmpsave = NSTemporaryDirectory() + fileName!
-        
-        
-
-            
-                
-                 do {
-                        
-                    try self.fileManager.copyItem(atPath: location.relativePath, toPath: savedURL!.relativePath)
-                    }
-             
-                catch let error as NSError {
-                    if developerMode == true {
-                        DispatchQueue.main.async {
-                                 
-                         SCLAlertView().showError("File Not Saved", subTitle: "Error Code \(error.code) : \(error.localizedDescription)")
-                        }
-                    }
-                          print("Ooops! Something went wrong: \(error)")
-                              if error.code == 514 {
-                                 do {
-                               
-                              
-                                       
-                                    try self.fileManager.moveItem(atPath: location.path, toPath: savedURL!.path)
-                                         }
-                                   
-                                catch {
-                                    print("Youtube Item moving fail")
-                                   }
-                              }
-                            else {
-        
-                                do {
-        
-                                    try fileManager.moveItem(atPath: location.relativePath, toPath: savedURL!.relativePath)
-                        
-                                   }
-                                catch let error as NSError {
-                                                       if developerMode == true {
-                                                        DispatchQueue.main.async {
-                                         SCLAlertView().showError("File Not Saved", subTitle: "Error Code \(error.code) : \(error.localizedDescription)")
-                                                        }}
-
-                                      
-                                        fileManager.createFile(atPath: savedURL3!.relativePath, contents: NSData(contentsOfFile: location.relativePath) as Data? , attributes: nil)
-                                                                
-                                                                if fileManager.fileExists(atPath: savedURL3!.relativePath) == false {
-                                                                    do {
-                                                                 try fileManager.moveItem(atPath: location.relativePath, toPath: tmpsave)
-                                                                                                                                  let documentPickerVc = UIDocumentPickerViewController(url: URL(fileURLWithPath: tmpsave), in: .moveToService)
-                                                                                                                                               
-                                                                                                                                       
-                                                                                                                                               DispatchQueue.main.async {
-                                                                                                                                                        
-                                                                                                                                                                                self.present(documentPickerVc
-                                                                                                                                                                                   , animated: true, completion: nil)
-                                                                                                                                               }
-                                                                    
-                                                                    }
-                                                                    catch let error as NSError {
-                                                                        DispatchQueue.main.async{
-                                                                          SCLAlertView().showError("File Not Saved", subTitle: "Error Code \(error.code) : \(error.localizedDescription)")
-                                                                    }
-                                                                       try! fileManager.removeItem(at: location)
-                                                                    }
-                                                                    
-                                                                }
-                                    
-                                    
-                                                            
-                                                                    
-                                                                    
-                                     
-                                        
-                                   }
-                             }
-                 }
-         
-        DispatchQueue.main.async {
-           
-        
-            if self.Data.count >= 2 {
-                self.Data.removeFirst()
-                self.startButton.isHidden = false
-                self.pauseButton.isHidden = true
-                
-            }
-            else if self.Data.isEmpty == true {
-                self.stateLabel.text = "No Active Downloads"
-                return
-            }
-            else {
-                self.sendNotif(state: true)
-                self.Data.removeLast()
-                self.startButton.isHidden = true
-                self.pauseButton.isHidden = true
-                self.stateLabel.text = "No Active Downloads"
-                
-            }
-            if !self.Data.isEmpty && self.nextState == true  {
-                self.BeingDownload()
-            }
-            
-            self.progressCircle.progress = 0
-            self.progressLabel.text = "0%"
-            self.stateLabel.text = "Downloaded"
-            self.downloadTableView.reloadSections([0], with: UITableView.RowAnimation.fade)
-            self.SaveData()
-            
-        
-        
-        }
+    var AFTask: DownloadRequest?
  
-        a = nil
-
-    }
-   
-    
-    
-    
-    func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didWriteData bytesWritten: Int64, totalBytesWritten: Int64, totalBytesExpectedToWrite: Int64) {
-           DispatchQueue.main.async {
-        let cell = self.downloadTableView.cellForRow(at: self.index) as! myTableViewCell
-            cell.nameLabel.text = downloadTask.response?.suggestedFilename
-            
-        if totalBytesExpectedToWrite > 0 {
-            let progress = Float(totalBytesWritten) / Float(totalBytesExpectedToWrite)
-         
-                self.progressLabel.text = String(Double(Int(progress*1000))/10) + "%"
-                self.progressCircle.progress = Double(progress)
-               
-                    cell.progressLabel.isHidden = false
-                cell.progressLabel.text = String(Double(Int(progress*1000))/10) + "%"
-                
-                let size = Double(totalBytesExpectedToWrite/100000)/10
-                let totalDownloaded = Double(totalBytesWritten/100000)/10
-                
-                self.totalDownloadedBytes = Int(totalBytesWritten/1000)
-                self.remainingSize = (Int(totalBytesExpectedToWrite) - Int(totalBytesWritten)) / 1000
-            
-                
-                
-                if size >= 1000  {
-                    if Double(self.totalDownloadedBytes/100)/10 < 1000 {
-                        
-                    cell.sizeLabel.text = "\(totalDownloaded) MB / \(Double(Int(size))/1000) GB"
-                    }
-                    else {
-                    cell.sizeLabel.text = "\(Double(Int(totalDownloaded))/1000) GB / \(Double(Int(size))/1000) GB"
-                    }
-                    
-                
-                }
-                    
-                    
-                    
-                else  {
-                    cell.sizeLabel.text = "\(Double(self.totalDownloadedBytes/100)/10) MB / \(size) MB"
-                }
-                
-            }
-            
-        }
-        
-    }
-    func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
-        print("xxxxxxxxxxxxxxxxxxxxxxx")
-
-        Timeer?.invalidate()
-         downloadState = false
-        if error != nil {
-       
-            let err = error as NSError?
-            let resumeData = err?.userInfo[NSURLSessionDownloadTaskResumeData] as? Data
-            a = resumeData
-            
-        }
-
-    }
-    //////////////////////////////////////////////////////////////////////////////////////////////
-  
      //  Variables
    
     let defualts = UserDefaults.standard
@@ -273,6 +62,7 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
     fileprivate var deleteColor = UIColor(red: 39/255 , green: 37/255, blue: 56/255, alpha: 1)
     var state = false
     var nextState = false
+    var resumeFeature = false
     var firstTime : Bool?
     let filemanager = FileManager.default
     
@@ -340,20 +130,26 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
         addLink(txt: link.absoluteString)
     }
     
+    @objc func saveResumeData(notification: NSNotification){
+     print("shir")
+        if resumeFeature == true {
+        AFTask?.cancel()
+        }
+      }
+    
+    
     override func viewDidLoad() {
         super.viewDidLoad()
     
-        
+        a = UserDefaults.standard.data(forKey: "resumeData") ?? nil
   NotificationCenter.default.addObserver(self, selector: #selector(loadList), name: NSNotification.Name(rawValue: "load"), object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(saveResumeData(notification:)), name: NSNotification.Name(rawValue: "resumeData"), object: nil)
   NotificationCenter.default.addObserver(self, selector: #selector(youtubeList), name: NSNotification.Name(rawValue: "youtube"), object: nil)
   NotificationCenter.default.addObserver(self,selector: #selector(self.mlinkCame),name: NSNotification.Name(rawValue: "reload"),object: nil)
   NotificationCenter.default.addObserver(self,selector: #selector(self.rjAddLink(notification:)),name: NSNotification.Name(rawValue: "rjWebReload"),object: nil)
   
         
         secondView.addSubview(progressCircle)
-        //
-        let configuration = URLSessionConfiguration.background(withIdentifier: "com.mahadshahib.cheetah.background")
-        downloadsSession  = URLSession(configuration: configuration, delegate: self, delegateQueue: nil)
         //
         
         if isAppAlreadyLaunchedOnce() == false {
@@ -467,10 +263,12 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
             
             if self.Data.count <= 1 && indexPath.row == 0 {
                 if self.downloadState == true {
-                    self.task?.cancel()
+                    self.AFTask?.cancel()
+                    self.onPause = false
                 }
                 self.fileManager.clearTmpDirectory()
                 self.a = nil
+                UserDefaults.standard.set(nil, forKey: "resumeData")
                 self.Timeer?.invalidate()
                 self.Data.remove(at: indexPath.row)
                 self.SaveData()
@@ -485,9 +283,10 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
             }
             else if self.Data.count > 1  && indexPath.row == 0 {
                 if self.downloadState == true {
-                    self.task?.cancel()
+                    self.AFTask?.cancel()
                 }
                 self.a = nil
+                 UserDefaults.standard.set(nil, forKey: "resumeData")
                 self.fileManager.clearTmpDirectory()
                 self.Timeer?.invalidate()
                 self.Data.remove(at: indexPath.row)
@@ -529,8 +328,6 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
     
     //Below Button Actions
     func ChangeTheme()  {
-        fileManager.clearTmpDirectory()
-    
        
         if state == false {
             
@@ -608,12 +405,13 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
         
     }
     
+    
+    
+    
+    
     @IBAction func changeThemeButton(_ sender: Any) {
 
-        
-       
-        
-        
+     
          ChangeTheme()
         
     }
@@ -679,14 +477,20 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
     }
     
     @IBAction func tapPauseButton(_ sender: Any) {
-        print("hello world")
-        
+        resumeFeature = defualts.bool(forKey: "resumeFeature")
         Timeer?.invalidate()
         pauseButton.isHidden = true
         startButton.isHidden = false
+        
         self.stateLabel.text = "Download Paused"
-        task?.suspend()
-        onPause = true
+        if resumeFeature == true {
+        AFTask?.cancel()
+        } else {
+            print("here")
+            AFTask?.suspend()
+            onPause = true
+        }
+      
         
 
         
@@ -695,40 +499,146 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
     
     internal func BeingDownload() {
         
-        
+      
         nextState = defualts.bool(forKey: "nextstate")
         startButton.isHidden = true
         pauseButton.isHidden = false
+        let destination = DownloadRequest.suggestedDownloadDestination(for: .documentDirectory)
         
-        
-        ////////////////////////////////////////////////////////////////////////////////////////////
+        //////////////////////////////////////////////////////////////////////ن/////////        /////////////
         self.stateLabel.text = "Waiting..."
         self.calculateDownloadSpeed()
         
         startButton.isHidden = true
         if a == nil && onPause == false {
-            task?.cancel()
-            task = downloadsSession.downloadTask(with: URL(string: Data[0] as String)!)
-            task?.resume()
+             print("2")
+            AFTask?.cancel()
+              print("2")
+          AFTask = Alamofire.download(Data[0] as String, to: destination)
+              print("2")
             downloadState = true
             pauseButton.isHidden = false
             
         }
         else if onPause == true {
-            task?.resume()
+             print("here2")
+            AFTask?.resume()
             onPause = false
         }
         else {
-            task?.cancel()
-            task = downloadsSession.downloadTask(withResumeData: a!)
-            task?.resume()
+            
+            AFTask?.cancel()
+            AFTask = Alamofire.download(resumingWith: a! , to: destination)
             downloadState = true
             pauseButton.isHidden = false
         }
         ////////////////////////////////////////////////////////////////////////////////////////////
+     
+        AFTask?.downloadProgress(closure: { (progress) in
+           
+                DispatchQueue.main.async {
+                let cell = self.downloadTableView.cellForRow(at: self.index) as! myTableViewCell
+                cell.nameLabel.text = self.AFTask?.response?.suggestedFilename
+                    print(progress.fractionCompleted)
+                    if progress.totalUnitCount > 0 {
+                    self.progressLabel.text = String(Double(Int(progress.fractionCompleted*1000))/10) + "%"
+                    self.progressCircle.progress = Double(progress.fractionCompleted)
+                       
+                            cell.progressLabel.isHidden = false
+                        cell.progressLabel.text = String(Double(Int(progress.fractionCompleted*1000))/10) + "%"
+                        
+                        let size = Double(progress.totalUnitCount/100000)/10
+                       let totalDownloaded = Double(progress.completedUnitCount/100000)/10
+                        
+                        self.totalDownloadedBytes = Int(progress.completedUnitCount/1000)
+                        self.remainingSize = (Int(progress.totalUnitCount) - Int(progress.completedUnitCount)) / 1000
+                    
+                        
+                        
+                        if size >= 1000  {
+                            if Double(self.totalDownloadedBytes/100)/10 < 1000 {
+                                
+                            cell.sizeLabel.text = "\(totalDownloaded) MB / \(Double(Int(size))/1000) GB"
+                            }
+                            else {
+                            cell.sizeLabel.text = "\(Double(Int(totalDownloaded))/1000) GB / \(Double(Int(size))/1000) GB"
+                            }
+                            
+                        
+                        }
+                            
+                            
+                            
+                        else  {
+                            cell.sizeLabel.text = "\(Double(self.totalDownloadedBytes/100)/10) MB / \(size) MB"
+                        }
+                        
+                    }
+                    
+                }
+            
+            
+        })
+     AFTask?.responseData(completionHandler: { (DefaultDownloadResponse) in
+     
+        print(DefaultDownloadResponse.destinationURL)
+              self.downloadState = false
+                 self.Timeer?.invalidate()
+              if DefaultDownloadResponse.resumeData != nil {
+                print("hiitt")
+                UserDefaults.standard.set(DefaultDownloadResponse.resumeData, forKey: "resumeData")
+                  let resumeData = DefaultDownloadResponse.resumeData
+                                self.a = resumeData
+              
+              }
+              else {
+                  self.a = nil
+                 UserDefaults.standard.set(nil, forKey: "resumeData")
+                DispatchQueue.main.async {
+                          if self.Data.count >= 2 {
+                              self.Data.removeFirst()
+                              self.startButton.isHidden = false
+                              self.pauseButton.isHidden = true
+                              
+                          }
+                          else if self.Data.isEmpty == true {
+                              self.stateLabel.text = "No Active Downloads"
+                              return
+                          }
+                          else {
+                              self.sendNotif(state: true)
+                              self.Data.removeLast()
+                              self.startButton.isHidden = true
+                              self.pauseButton.isHidden = true
+                              self.stateLabel.text = "No Active Downloads"
+                              
+                          }
+                          if !self.Data.isEmpty && self.nextState == true  {
+                              self.BeingDownload()
+                          }
+                          
+                          self.progressCircle.progress = 0
+                          self.progressLabel.text = "0%"
+                          self.stateLabel.text = "Downloaded"
+                          self.downloadTableView.reloadSections([0], with: UITableView.RowAnimation.fade)
+                   self.SaveData()
+                          
+                      
+                      
+                    
+                  }
+              }
+         
+              
+     })
+        
+        
         
         
     }
+    
+    
+    
     
     
     //Local Notifications
@@ -891,17 +801,7 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
             return true
         }else{
             defualts.set(true, forKey: "isAppAlreadyLaunchedOnce")
-            print("App launched first time")
-            let documentsPath1 = NSURL(fileURLWithPath: NSSearchPathForDirectoriesInDomains(.documentDirectory, .userDomainMask, true)[0])
-              let logsPath = documentsPath1.appendingPathComponent("Downloads")
-              do
-              {
-                  try FileManager.default.createDirectory(atPath: logsPath!.path, withIntermediateDirectories: true, attributes: nil)
-              }
-              catch let error as NSError
-              {
-                  NSLog("Unable to create directory \(error.debugDescription)")
-              }
+            defualts.set(true, forKey: "backState")
             return false
         }
     }
@@ -1108,9 +1008,9 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
         self.view.isUserInteractionEnabled = false
         let link = "https://alltubedownload.net/json?url=\(url)"
     
-        Alamofire.request(link).responseSwiftyJSON { (jsonData) in
+        Alamofire.request(link).responseJSON { (jsonData) in
             
-            let jsonArray : JSON = JSON(jsonData.result.value ?? [])
+            let jsonArray = JSON(jsonData.result.value ?? [])
             ProgressHUD.dismiss()
             self.view.isUserInteractionEnabled = true
             let youtubeVC = UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "youtube") as! TableViewController
@@ -1146,13 +1046,7 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
         alert.showEdit("Add Youtube Link", subTitle: "Copy and paste link and press Add Link", closeButtonTitle: "Dismiss", colorStyle: 0xcc181e)
         
     }
-    
-    func changeToAV(url : URL) -> Song {
-        let asset = AVAsset(url: url)
-        let item = AVPlayerItem(asset: asset)
-        let song = Song.init(withAVPlayerItem: item)
-        return song!
-    }
+
     
    
     

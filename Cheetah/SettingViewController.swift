@@ -11,14 +11,14 @@ import VVBlurPresentation
 import UserNotifications
 import MessageUI
 import AVFoundation
-
-
+import Alamofire
 
 import SCLAlertView
 import ProgressHUD
 import Parse
 
-class SettingViewController: VVBlurViewController , MFMailComposeViewControllerDelegate , BWWalkthroughViewControllerDelegate {
+class SettingViewController:  VVBlurViewController , MFMailComposeViewControllerDelegate , BWWalkthroughViewControllerDelegate {
+    
      let defualts = UserDefaults.standard
      var audioPlayer : AVAudioPlayer?
     @IBOutlet weak var backSwitch: UISwitch!
@@ -27,27 +27,40 @@ class SettingViewController: VVBlurViewController , MFMailComposeViewControllerD
     @IBOutlet weak var nextSwitch: UISwitch!
     var nextState : Bool = false
     var background : Bool = false
+    var resumeFeature : Bool = false
     var notif : Bool = false
     let center = UNUserNotificationCenter.current()
     let options: UNAuthorizationOptions = [.alert, .sound];
     let me = PFQuery(className: "Cheetah")
 
-
+    
     
 
     @IBOutlet weak var settingTableView: UITableView!
     @IBOutlet weak var cardView: UIView!
     override func viewDidLoad() {
         super.viewDidLoad()
+   
     
+   
+      
         
+         
+     
+    
         cardView.layer.cornerRadius = 25
         cardView.layer.masksToBounds = false
         backSwitch.isOn = defualts.bool(forKey: "backState")
         notifSwitch.isOn = defualts.bool(forKey: "notifState")
         nextSwitch.isOn = defualts.bool(forKey: "nextstate")
+        addSwitch.isOn = defualts.bool(forKey: "resumeFeature")
         // Do any additional setup after loading the view.
         
+        
+
+    
+    
+      
     }
 
     override func didReceiveMemoryWarning() {
@@ -131,6 +144,22 @@ class SettingViewController: VVBlurViewController , MFMailComposeViewControllerD
         defualts.set(background, forKey: "backState")
     }
     
+    
+    @IBAction func tapAddSwitch(_ sender: Any) {
+        SCLAlertView().showNotice("قابلیت Resume", subTitle: "با فعال کردن این ویژگی قابلیت متوقف کردن دانلود ها به دانلود های شما اضافه می شود . در نظر داشته باشید با فعال کردن این گزینه امکان خرابی در فایل های دانلود شده وجود دارد حدامکان قبل از بستن اپلیکیشن اقدام به متوقف کردن دانلود و اندکی بعد اقدام به بستن اپلیکیشن کنید. پیشنهاد ما خاموش نگه داشتن این گزینه می باشد")
+        if ((sender as AnyObject).isOn == true){
+      
+            resumeFeature = true
+            
+        }
+        else{
+            resumeFeature = false
+        }
+        defualts.set(resumeFeature, forKey: "resumeFeature")
+        
+    }
+    
+    
     @IBAction func startSwitch(_ sender: Any) {
         // Get view controllers and build the walkthrough
         let stb = UIStoryboard(name: "Main", bundle: nil)
@@ -188,6 +217,9 @@ class SettingViewController: VVBlurViewController , MFMailComposeViewControllerD
         print(nextState)
         defualts.set(nextState, forKey: "nextstate")
     }
+    
+    
+    
     
     func playUsingAVPlayer(url: URL) {
         do {
