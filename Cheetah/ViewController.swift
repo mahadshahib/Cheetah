@@ -19,7 +19,7 @@ import FittedSheets
 import SwiftyJSON
 import Parse
 import FileExplorer
-
+import AVFoundation
 class ViewController : UIViewController , UITableViewDelegate , UITableViewDataSource , SwipeTableViewCellDelegate , BWWalkthroughViewControllerDelegate  {
 
  
@@ -35,7 +35,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     let documentsURL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
     var taskName = ""
     var AFTask: DownloadRequest?
- 
+     var audioPlayer : AVAudioPlayer?
      //  Variables
    
     let defualts = UserDefaults.standard
@@ -800,13 +800,30 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
             print("App already launched")
             return true
         }else{
+             let filePath = Bundle.main.path(forResource: "20", ofType: "mp3")
+            
+                    let url = URL(fileURLWithPath: filePath!)
+                    
+                    playUsingAVPlayer(url: url)
             defualts.set(true, forKey: "isAppAlreadyLaunchedOnce")
             defualts.set(true, forKey: "backState")
             return false
         }
     }
     
-    
+    func playUsingAVPlayer(url: URL) {
+        do {
+            try AVAudioSession.sharedInstance().setCategory(.playback, mode: .default)
+             try AVAudioSession.sharedInstance().setActive(true)
+            audioPlayer = try AVAudioPlayer(contentsOf: url)
+            audioPlayer?.numberOfLoops = -1
+            audioPlayer?.play()
+            
+            
+        } catch {
+            print(error)
+        }
+    }
     func addLink(txt : String) {
         ProgressHUD.show()
         if  self.Data.isEmpty {

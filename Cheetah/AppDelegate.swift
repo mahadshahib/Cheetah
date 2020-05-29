@@ -47,6 +47,7 @@ let defualts = UserDefaults.standard
         
         
         let state = defualts.bool(forKey: "backState")
+        print(state)
         if state == true {
      let filePath = Bundle.main.path(forResource: "20", ofType: "mp3")
     
@@ -96,7 +97,7 @@ let defualts = UserDefaults.standard
 
     func applicationWillTerminate(_ application: UIApplication) {
         // Called when the application is about to terminate. Save data if appropriate. See also applicationDidEnterBackground:.
- 
+ print("")
              NotificationCenter.default.post(name: NSNotification.Name(rawValue: "resumeData"), object: nil)
       
     }
