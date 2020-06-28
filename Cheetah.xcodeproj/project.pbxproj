@@ -30,6 +30,10 @@
 		0CBBD09F217C8B8700D969F7 /* ExtractTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CBBD09E217C8B8700D969F7 /* ExtractTableViewController.swift */; };
 		0CBBD0A1217CE6D500D969F7 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0CBBD0A0217CE6D400D969F7 /* Assets.xcassets */; };
 		0CC5079B2130250A00593656 /* PurchaseViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CC5079A2130250A00593656 /* PurchaseViewController.swift */; };
+		0CD41E7B24A2A10A0023F12B /* InstaService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CD41E7A24A2A10A0023F12B /* InstaService.swift */; };
+		0CD41E7D24A2A38E0023F12B /* Post.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CD41E7C24A2A38D0023F12B /* Post.swift */; };
+		0CD41E7F24A2A3A40023F12B /* User.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CD41E7E24A2A3A40023F12B /* User.swift */; };
+		0CD41E8124A2A5A70023F12B /* Helper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CD41E8024A2A5A70023F12B /* Helper.swift */; };
 		B053B02CCD46ADE8F6F9C5AE /* Pods_Cheetah.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5DBF0B096F7ABED8D6265197 /* Pods_Cheetah.framework */; };
 /* End PBXBuildFile section */
 
@@ -59,6 +63,10 @@
 		0CBBD09E217C8B8700D969F7 /* ExtractTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtractTableViewController.swift; sourceTree = "<group>"; };
 		0CBBD0A0217CE6D400D969F7 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		0CC5079A2130250A00593656 /* PurchaseViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurchaseViewController.swift; sourceTree = "<group>"; };
+		0CD41E7A24A2A10A0023F12B /* InstaService.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = InstaService.swift; sourceTree = "<group>"; };
+		0CD41E7C24A2A38D0023F12B /* Post.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Post.swift; sourceTree = "<group>"; };
+		0CD41E7E24A2A3A40023F12B /* User.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = User.swift; sourceTree = "<group>"; };
+		0CD41E8024A2A5A70023F12B /* Helper.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Helper.swift; sourceTree = "<group>"; };
 		0CF72E6E212C5A33008AFC6B /* irsans_p30download.com.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = irsans_p30download.com.ttf; sourceTree = "<group>"; };
 		3E9AA6E313981EA8110D1408 /* Pods-Cheetah.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Cheetah.debug.xcconfig"; path = "Pods/Target Support Files/Pods-Cheetah/Pods-Cheetah.debug.xcconfig"; sourceTree = "<group>"; };
 		5DBF0B096F7ABED8D6265197 /* Pods_Cheetah.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Cheetah.framework; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -101,12 +109,16 @@
 				0C16986F212B503F0080DF90 /* Cheetah.entitlements */,
 				0C1E2AB921110AD000A54CCA /* AppDelegate.swift */,
 				0C1E2ABB21110AD000A54CCA /* ViewController.swift */,
+				0CD41E7C24A2A38D0023F12B /* Post.swift */,
+				0CD41E7E24A2A3A40023F12B /* User.swift */,
 				0C01625F212348BD00927724 /* SettingViewController.swift */,
 				0CC5079A2130250A00593656 /* PurchaseViewController.swift */,
+				0CD41E8024A2A5A70023F12B /* Helper.swift */,
 				0CBBD09E217C8B8700D969F7 /* ExtractTableViewController.swift */,
 				0C154D7C236EFF2A0027E623 /* RJWebKitViewController.swift */,
 				0CB13AA921A4A4F0000CE94B /* YoutubeTableViewController.swift */,
 				0C1B020D213A286600C7628C /* BWWalkthroughPageViewController.swift */,
+				0CD41E7A24A2A10A0023F12B /* InstaService.swift */,
 				0C8A27E823BCED0300D72407 /* Units.swift */,
 				0C1B020E213A286600C7628C /* BWWalkthroughViewController.swift */,
 				0C154D7F236F10060027E623 /* MetaData.swift */,
@@ -275,11 +287,15 @@
 				0C1E2ABC21110AD000A54CCA /* ViewController.swift in Sources */,
 				0C8A27E923BCED0300D72407 /* Units.swift in Sources */,
 				0CBBD09F217C8B8700D969F7 /* ExtractTableViewController.swift in Sources */,
+				0CD41E8124A2A5A70023F12B /* Helper.swift in Sources */,
 				0C1E2ABA21110AD000A54CCA /* AppDelegate.swift in Sources */,
+				0CD41E7B24A2A10A0023F12B /* InstaService.swift in Sources */,
+				0CD41E7F24A2A3A40023F12B /* User.swift in Sources */,
 				0C154D7D236EFF2A0027E623 /* RJWebKitViewController.swift in Sources */,
 				0C9E47532111ED9F002CECF8 /* myTableViewCell.swift in Sources */,
 				0C1B0210213A286600C7628C /* BWWalkthroughViewController.swift in Sources */,
 				0C1B020F213A286600C7628C /* BWWalkthroughPageViewController.swift in Sources */,
+				0CD41E7D24A2A38E0023F12B /* Post.swift in Sources */,
 				0CB13AAA21A4A4F0000CE94B /* YoutubeTableViewController.swift in Sources */,
 				0C56150622C3A78000325449 /* ProgressBar.swift in Sources */,
 				0C154D81236F10060027E623 /* MetaData.swift in Sources */,
@@ -430,7 +446,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = sibche;
 				DEVELOPMENT_TEAM = 7NP3Y7VEZ3;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = Cheetah/Info.plist;
@@ -439,7 +455,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 2.8;
+				MARKETING_VERSION = 2.9.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.mamadshahib.Cheetah;
 				PRODUCT_NAME = "Cheetah Download Manager";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -455,7 +471,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = sibche;
 				DEVELOPMENT_TEAM = 7NP3Y7VEZ3;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = Cheetah/Info.plist;
@@ -464,7 +480,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 2.8;
+				MARKETING_VERSION = 2.9.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.mamadshahib.Cheetah;
 				PRODUCT_NAME = "Cheetah Download Manager";
 				PROVISIONING_PROFILE_SPECIFIER = "";

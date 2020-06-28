@@ -20,13 +20,20 @@ import SwiftyJSON
 import Parse
 import FileExplorer
 import AVFoundation
-class ViewController : UIViewController , UITableViewDelegate , UITableViewDataSource , SwipeTableViewCellDelegate , BWWalkthroughViewControllerDelegate  {
+class ViewController : UIViewController , UITableViewDelegate , UITableViewDataSource , SwipeTableViewCellDelegate , BWWalkthroughViewControllerDelegate , URLSessionDownloadDelegate  {
+    func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {
+        print("hiefowqiwfwefwe")
+    }
+    
 
  
     
 
  
     // URLSesssion Delegates
+    
+    var session = URLSession.shared
+    
     ////////////////////////////////////////////////////////////////////////////////////////////
     var a : Data?
     var onPause = false
@@ -218,7 +225,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     }
     
     
-    // TableView Stubs
+    // MARK: -  TableView Stubs
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         return Data.count
     }
@@ -308,6 +315,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
             
         }
         
+        
         // customize the action appearance
         
         deleteAction.backgroundColor = deleteColor
@@ -324,7 +332,13 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         return options
     }
     
-    
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        
+  
+        UIPasteboard.general.string = Data[indexPath.row] as String
+        SCLAlertView().showSuccess("Link Copied", subTitle: Data[indexPath.row].lastPathComponent)
+        tableView.deselectRow(at: indexPath, animated: true)
+    }
     
     //Below Button Actions
     func ChangeTheme()  {
@@ -410,9 +424,9 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     
     
     @IBAction func changeThemeButton(_ sender: Any) {
-
+          URLSession.shared.downloadTask(with: URL(string: "http://67.223.107.133:8080/swift/v1/849721b5d220a33eef818ef856032d98b8c35cf0/8756054b45d5c12bca9bc7524f74982ced8ee2d8706f80ba5315344855493b13.jpg")!).resume()
      
-         ChangeTheme()
+        // ChangeTheme()
         
     }
     
@@ -435,28 +449,49 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     @IBAction func extractButton(_ sender: Any) {
         //TODO RJ And Instagram Link Adder(
         let alert = SCLAlertView()
+        alert.addButton("Browser") {
+            self.dismiss(animated: true, completion: nil)
+           let vc = UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "rjw") as! RJWebKitViewController
+                 let alert = SCLAlertView()
+                 let txt = alert.addTextField("enter website name")
+                 txt.autocapitalizationType = .none
+                 txt.autocorrectionType = .no
+                 txt.text = UIPasteboard.general.string
+            
+                     alert.addButton("Go") {
+                        var text = txt.text?.lowercased()
+                        if text!.contains("https://") || text!.contains("http://")  {
+                            print("yes")
+                        }
+                        else {
+                            text = "https://\(text!)"
+                            print(text)
+                        }
+                        
+                        let url = try! text!.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed)?.asURL()
+                       
+                        vc.browserLink = url
+                        self.present(vc, animated: true, completion: nil)
+                }
+            
+                DispatchQueue.main.async {
+                    alert.showWait("Search", subTitle: "enter website url")
+                }
+          }
         alert.addButton("RadioJavan") {
+            
             self.addRJLink()
         }
         alert.addButton("Instagram") {
-            self.instagramType()
+            self.addInstaLink()
         }
         alert.addButton("Youtube") {
             self.addYoutubeLink()
         }
+        
         alert.showInfo("Extract", subTitle: "Select your prefer Service")
         //////////////////////
         
-    }
-    func instagramType() {
-        let alert = SCLAlertView()
-        alert.addButton("Photo") {
-            self.addInstaLink(int: 1)
-        }
-        alert.addButton("Video") {
-            self.addInstaLink(int: 2)
-        }
-        alert.showInfo("Type", subTitle: "Select your content type")
     }
     
     
@@ -914,105 +949,51 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     }
     
     func addRJLink() {
-        /*
-        let alert = SCLAlertView()
-        
-        let txt = alert.addTextField("URL")
-        
-        
-        alert.addButton("Add RadioJavan Link") {
-              self.scrapeRJ(url: txt.text!)
-            ProgressHUD.show()
-             self.view.isUserInteractionEnabled = false
-       
-        }
-        
-        alert.showEdit("Add RadioJavan Link", subTitle: "Copy and paste link and press Add Link", closeButtonTitle: "Dismiss", colorStyle: 0xb73535)
-        */
-        let vc = UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "rjw")
+        let vc = UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "rjw") as! RJWebKitViewController
+        vc.rj = true
                present(vc, animated: true, completion: nil)
+        
     }
-    
-    func getInstagramLink(url : String , int : Int) {
-        ProgressHUD.show()
-        self.view.isUserInteractionEnabled = false
-        Alamofire.request("http://cheetateam.ir/insta/instagram.php?url=\(url)").responseString { (html) in
-            let fullHtml = html.result.value
-            if let doc = try? HTML(html: fullHtml!, encoding: .utf8) {
-                let link = doc.body?.content?.dropFirst(2)
-               
-                if int == 2 {
-                    Alamofire.request("http://cheetateam.ir/insta/instagram2.php?url=\(url)").responseString(completionHandler: { (html) in
-                        let mp4HTML = html.result.value
-                        
-                        if let doc = try? HTML(html: mp4HTML!, encoding: .utf8) {
-                            var mp4Array = [String]()
-                            for link in doc.css("a, embed") {
-                                if link["href"] != nil {
-                                mp4Array.append(link["href"]!)
-                                print(mp4Array)
-                            }
-                        
-                            }
-                            if mp4Array.isEmpty {
-                                ProgressHUD.showError()
-                               }
-                            
-                            else {
-                                 self.addLink(txt: mp4Array[1])
-                            
-                            ProgressHUD.dismiss()
-                            self.view.isUserInteractionEnabled = true
-                            }
-                        }
-                    })
-                }
-                else {
-                self.addLink(txt: String(link!))
-                ProgressHUD.dismiss()
-                self.view.isUserInteractionEnabled = true
-                }
-            }
-         
-        }
-    }
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
     
 
-    func addInstaLink(int : Int) {
+    func addInstaLink() {
         let alert = SCLAlertView()
         
         let txt = alert.addTextField("URL")
         if UIPasteboard.general.string != nil {
             txt.insertText(UIPasteboard.general.string!)
         }
-        if int == 1 {
             alert.addButton("Add Instagram Link") {
-                self.getInstagramLink(url: txt.text!, int: 1)
+                     ProgressHUD.show()
+                  self.view.isUserInteractionEnabled = false
+                self.checkLink(txt.text!)
                 
             }
-        }
-        else {
-            alert.addButton("Add Instagram Link") {
-                self.getInstagramLink(url: txt.text!, int: 2)
-                
-            }
-            
-        }
-        
-      
-        
+
         alert.showEdit("Add Instagram Link", subTitle: "Copy and paste link and press Add Link", closeButtonTitle: "Dismiss", colorStyle: 0xcd486b)
         
+    }
+    
+    
+    private func checkLink(_ link: String) {
+        guard let activeLink = InstaService.checkLink(link) else {
+            SCLAlertView().showError("invalid Link", subTitle: "please check your url")
+            return
+        }
+        InstaService.getMediaPost(with: activeLink) { post in
+            guard let post = post else {
+                 SCLAlertView().showError("Connection Error", subTitle: "please check your connection")
+                return
+            }
+            print(post.videoUrl)
+            print(post.imageUrl)
+            if post.isVideo == true {
+                self.addLink(txt: post.videoUrl!.absoluteString)
+            } else {
+                self.addLink(txt: post.imageUrl.absoluteString)
+            }
+        }
+         self.view.isUserInteractionEnabled = true
     }
     
     
@@ -1023,7 +1004,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         
         ProgressHUD.show()
         self.view.isUserInteractionEnabled = false
-        let link = "https://alltubedownload.net/json?url=\(url)"
+        let link = "https://cheetateam.herokuapp.com/json?url=\(url)"
     
         Alamofire.request(link).responseJSON { (jsonData) in
             

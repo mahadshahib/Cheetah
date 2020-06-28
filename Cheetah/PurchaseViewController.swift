@@ -36,12 +36,7 @@ class PurchaseViewController: UIViewController  , UITextFieldDelegate {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-         me2.whereKey("sibcheVar", contains: "sibcheVar")
-          me2.findObjectsInBackground { (object, error) in
-              let objectt = object![0] as PFObject
-            self.sibcheVar = objectt["statebool"] as! Bool
-            print(self.sibcheVar)
-        }
+  
        
         
           NotificationCenter.default.addObserver(self, selector: #selector(payment(notification:)), name: NSNotification.Name(rawValue: "load"), object: nil)
@@ -95,9 +90,13 @@ class PurchaseViewController: UIViewController  , UITextFieldDelegate {
                 else {
                 
                     if self.isValidEmail(testStr: self.emailTextField.text!) == true  {
-                        
                         self.defualts.set(self.emailTextField.text!, forKey: "userEmail")
                          let alert = SCLAlertView()
+                        self.me2.whereKey("sibcheVar", contains: "sibcheVar")
+                        self.me2.findObjectsInBackground { (object, error) in
+                               let objectt = object![0] as PFObject
+                            self.sibcheVar = objectt["statebool"] as! Bool
+                       
                         if self.sibcheVar == false {
                         alert.addButton("پرداخت با زرین پال") {
                               let cheetaurl = URL.init(string: "https://cheetateam.ir/cheeta.php?Code=\(self.emailTextField.text!)")
@@ -125,7 +124,10 @@ class PurchaseViewController: UIViewController  , UITextFieldDelegate {
                         
  
                         
+                        }
+                        
                     }
+                        
                    
                         
                         

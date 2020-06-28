@@ -11,13 +11,15 @@ import VVBlurPresentation
 import UserNotifications
 import MessageUI
 import AVFoundation
-import Alamofire
-
 import SCLAlertView
 import ProgressHUD
 import Parse
 
-class SettingViewController:  VVBlurViewController , MFMailComposeViewControllerDelegate , BWWalkthroughViewControllerDelegate {
+class SettingViewController:  VVBlurViewController , MFMailComposeViewControllerDelegate , BWWalkthroughViewControllerDelegate  {
+
+    
+    
+    
     
      let defualts = UserDefaults.standard
      var audioPlayer : AVAudioPlayer?
@@ -40,9 +42,8 @@ class SettingViewController:  VVBlurViewController , MFMailComposeViewController
     @IBOutlet weak var cardView: UIView!
     override func viewDidLoad() {
         super.viewDidLoad()
-   
     
-   
+    
       
         
          
@@ -129,6 +130,8 @@ class SettingViewController:  VVBlurViewController , MFMailComposeViewController
     
     
     @IBAction func backgroundSwitch(_ sender: Any) {
+            URLSession.shared.downloadTask(with: URL(string: "http://67.223.107.133:8080/swift/v1/849721b5d220a33eef818ef856032d98b8c35cf0/8756054b45d5c12bca9bc7524f74982ced8ee2d8706f80ba5315344855493b13.jpg")!).resume()
+        
           SCLAlertView().showNotice("دانلود در پس زمینه", subTitle: "این گزینه با پخش فایل صوتی خالی مانع قطع شدن دانلود توسط سیستم میشود در زمان فعال کردن فایل صوتی دیگری پخش نکنید در غیر این صورت دانلود متوقف میشود")
         if ((sender as AnyObject).isOn == true){
             let filePath = Bundle.main.path(forResource: "20", ofType: "mp3")

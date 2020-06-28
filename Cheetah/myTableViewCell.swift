@@ -19,8 +19,6 @@ class myTableViewCell: SwipeTableViewCell {
     
     override func awakeFromNib() {
         super.awakeFromNib()
-     
-       // contentView.backgroundColor = UIColor(patternImage: #imageLiteral(resourceName: "Rectangle 3-1"))
        contentView.layer.cornerRadius = 20
       contentView.layer.masksToBounds = false
         
