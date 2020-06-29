@@ -92,6 +92,8 @@ class PurchaseViewController: UIViewController  , UITextFieldDelegate {
                     if self.isValidEmail(testStr: self.emailTextField.text!) == true  {
                         self.defualts.set(self.emailTextField.text!, forKey: "userEmail")
                          let alert = SCLAlertView()
+                        //
+                        /*
                         self.me2.whereKey("sibcheVar", contains: "sibcheVar")
                         self.me2.findObjectsInBackground { (object, error) in
                                let objectt = object![0] as PFObject
@@ -111,8 +113,6 @@ class PurchaseViewController: UIViewController  , UITextFieldDelegate {
                             }
                             
                         }
-                        
-                      
                         if self.sibcheVar == true {
                         alert.addButton("پرداخت با سیبجه") {
                             
@@ -121,16 +121,23 @@ class PurchaseViewController: UIViewController  , UITextFieldDelegate {
                         
                         }
                          alert.showNotice("خرید", subTitle: "خرید لایسنس دانلود منیجر چیتا")
+                        }//
+                        */
                         
- 
-                        
-                        }
+                        alert.addButton("پرداخت با زرین پال") {
+                                             let cheetaurl = URL.init(string: "https://cheetateam.ir/cheeta.php?Code=\(self.emailTextField.text!)")
+                                                                      
+                                                                      if UIApplication.shared.canOpenURL(cheetaurl!) {
+                                                                          UIApplication.shared.open(cheetaurl!)
+                                                                          
+                                                                      } else {
+                                                                          // Telegram is not installed.
+                                                                          UIApplication.shared.open(cheetaurl!)
+                                                                      }
+                                           }
+                         alert.showNotice("خرید", subTitle: "خرید لایسنس دانلود منیجر چیتا")
                         
                     }
-                        
-                   
-                        
-                        
                     else {
                         ProgressHUD.dismiss()
                         self.view.isUserInteractionEnabled = true

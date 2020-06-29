@@ -20,20 +20,33 @@ import SwiftyJSON
 import Parse
 import FileExplorer
 import AVFoundation
-class ViewController : UIViewController , UITableViewDelegate , UITableViewDataSource , SwipeTableViewCellDelegate , BWWalkthroughViewControllerDelegate , URLSessionDownloadDelegate  {
+class ViewController : UIViewController , UITableViewDelegate , UITableViewDataSource , SwipeTableViewCellDelegate , BWWalkthroughViewControllerDelegate , URLSessionTaskDelegate , URLSessionDelegate , URLSessionDownloadDelegate  {
+    
+    
     func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {
-        print("hiefowqiwfwefwe")
+        let documentsUrl = FileManager.default.urls(for: .documentDirectory,in: .userDomainMask)
+        let finalPath = documentsUrl.first?.appendingPathComponent("1.jpg")
+        do {
+            try FileManager.default.moveItem(at: location, to: finalPath!)
+        } catch  {
+            print("blob")
+        }
     }
     
-
- 
     
-
- 
+    
+    
+    
+    
     // URLSesssion Delegates
     
-    var session = URLSession.shared
-    
+    lazy var downloadsSession: URLSession = {
+        let configuration = URLSessionConfiguration.default
+        configuration.isDiscretionary = true
+        configuration.sessionSendsLaunchEvents = true
+        return URLSession(configuration: configuration, delegate: self, delegateQueue: nil)
+    }()
+    var task = URLSessionDownloadTask()
     ////////////////////////////////////////////////////////////////////////////////////////////
     var a : Data?
     var onPause = false
@@ -42,9 +55,9 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     let documentsURL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
     var taskName = ""
     var AFTask: DownloadRequest?
-     var audioPlayer : AVAudioPlayer?
-     //  Variables
-   
+    var audioPlayer : AVAudioPlayer?
+    //  Variables
+    
     let defualts = UserDefaults.standard
     var downloadState = false
     var Timeer : Timer?
@@ -61,9 +74,9 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     let progressCircle = RingProgressView(frame: CGRect(x: 0, y: 0, width: 130, height: 130))
     let progressCircle2 = CircularProgressBar(frame: CGRect(x: 0, y: 0, width: 130, height: 130))
     var Data = [NSString]()
-
+    
     var savedData = [NSString]()
-
+    
     
     fileprivate var cellColor1 = UIColor(patternImage: #imageLiteral(resourceName: "Rectangle 3-1"))
     fileprivate var deleteColor = UIColor(red: 39/255 , green: 37/255, blue: 56/255, alpha: 1)
@@ -87,18 +100,18 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     @IBOutlet weak var aButton: UIButton!
     @IBOutlet weak var tButton: UIButton!
     
-   
+    
     override func viewDidAppear(_ animated: Bool) {
-      
+        
         
         if defualts.bool(forKey: "licenseState") != true && defualts.bool(forKey: "firstTime") != true {
-          
+            
             let vc = UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "license")
             if #available(iOS 13.0, *) {
                 vc.isModalInPresentation = true
-                  
+                
             }
-             present(vc, animated: true, completion: nil)
+            present(vc, animated: true, completion: nil)
         }
         else if defualts.bool(forKey: "firstTime") == true   {
             showWalkThrough()
@@ -120,12 +133,12 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     @objc func youtubeList(notification: NSNotification){
         //load data here
         if let dict = notification.userInfo as NSDictionary? {
-               if let id = dict["link"] as? String{
+            if let id = dict["link"] as? String{
                 if id != "" {
-                  addLink(txt: id)
+                    addLink(txt: id)
                 }
-               }
-           }
+            }
+        }
         
     }
     
@@ -138,23 +151,23 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     }
     
     @objc func saveResumeData(notification: NSNotification){
-     print("shir")
+        print("shir")
         if resumeFeature == true {
-        AFTask?.cancel()
+            AFTask?.cancel()
         }
-      }
+    }
     
     
     override func viewDidLoad() {
         super.viewDidLoad()
-    
+        
         a = UserDefaults.standard.data(forKey: "resumeData") ?? nil
-  NotificationCenter.default.addObserver(self, selector: #selector(loadList), name: NSNotification.Name(rawValue: "load"), object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(loadList), name: NSNotification.Name(rawValue: "load"), object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(saveResumeData(notification:)), name: NSNotification.Name(rawValue: "resumeData"), object: nil)
-  NotificationCenter.default.addObserver(self, selector: #selector(youtubeList), name: NSNotification.Name(rawValue: "youtube"), object: nil)
-  NotificationCenter.default.addObserver(self,selector: #selector(self.mlinkCame),name: NSNotification.Name(rawValue: "reload"),object: nil)
-  NotificationCenter.default.addObserver(self,selector: #selector(self.rjAddLink(notification:)),name: NSNotification.Name(rawValue: "rjWebReload"),object: nil)
-  
+        NotificationCenter.default.addObserver(self, selector: #selector(youtubeList), name: NSNotification.Name(rawValue: "youtube"), object: nil)
+        NotificationCenter.default.addObserver(self,selector: #selector(self.mlinkCame),name: NSNotification.Name(rawValue: "reload"),object: nil)
+        NotificationCenter.default.addObserver(self,selector: #selector(self.rjAddLink(notification:)),name: NSNotification.Name(rawValue: "rjWebReload"),object: nil)
+        
         
         secondView.addSubview(progressCircle)
         //
@@ -162,15 +175,15 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         if isAppAlreadyLaunchedOnce() == false {
             print("first time")
             defualts.set(true, forKey: "firstTime")
-           
+            
         }
         
         
-    
+        
         
         if defualts.bool(forKey: "state") != nil {
             state = !defualts.bool(forKey: "state")
-     
+            
             ChangeTheme()
         }
         
@@ -273,9 +286,11 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
                     self.AFTask?.cancel()
                     self.onPause = false
                 }
-                self.fileManager.clearTmpDirectory()
+                
                 self.a = nil
+                self.fileManager.clearTmpDirectory()
                 UserDefaults.standard.set(nil, forKey: "resumeData")
+                print(self.a)
                 self.Timeer?.invalidate()
                 self.Data.remove(at: indexPath.row)
                 self.SaveData()
@@ -293,7 +308,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
                     self.AFTask?.cancel()
                 }
                 self.a = nil
-                 UserDefaults.standard.set(nil, forKey: "resumeData")
+                UserDefaults.standard.set(nil, forKey: "resumeData")
                 self.fileManager.clearTmpDirectory()
                 self.Timeer?.invalidate()
                 self.Data.remove(at: indexPath.row)
@@ -302,7 +317,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
                 self.pauseButton.isHidden = true
                 self.progressCircle.progress = 0
                 self.progressLabel.text = "0%"
-                 self.stateLabel.text = "No Active Downloads"
+                self.stateLabel.text = "No Active Downloads"
                 self.downloadTableView.reloadSections([0], with: UITableView.RowAnimation.fade)
                 
             }
@@ -334,7 +349,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         
-  
+        
         UIPasteboard.general.string = Data[indexPath.row] as String
         SCLAlertView().showSuccess("Link Copied", subTitle: Data[indexPath.row].lastPathComponent)
         tableView.deselectRow(at: indexPath, animated: true)
@@ -342,7 +357,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     
     //Below Button Actions
     func ChangeTheme()  {
-       
+        
         if state == false {
             
             topRectangle.image = #imageLiteral(resourceName: "r2")
@@ -350,7 +365,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
             fButton.setImage(#imageLiteral(resourceName: "newFilesBlue"), for: .normal)
             aButton.setImage(#imageLiteral(resourceName: "a"), for: .normal)
             tButton.setImage(#imageLiteral(resourceName: "theme1"), for: .normal)
-         
+            
             view.backgroundColor = UIColor(red: 70/255, green: 88/255, blue: 109/255, alpha: 1)
             downloadTableView.backgroundColor = UIColor(red: 70/255, green: 88/255, blue: 109/255, alpha: 1)
             ChangeColor()
@@ -364,7 +379,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
             fButton.setImage(#imageLiteral(resourceName: "NewFilesRed"), for: .normal)
             aButton.setImage(#imageLiteral(resourceName: "add"), for: .normal)
             tButton.setImage(#imageLiteral(resourceName: "theme2"), for: .normal)
-    
+            
             view.backgroundColor = UIColor(red: 40/255, green: 37/255, blue: 57/255, alpha: 1)
             downloadTableView.backgroundColor = UIColor(red: 40/255, green: 37/255, blue: 57/255, alpha: 1)
             ChangeColorToDefualt()
@@ -384,34 +399,34 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         alert.addButton("Add Link") {
             self.addLink(txt: txt.text!)
             /*
-            if self.canOpenURL(string: txt.text!) == true && self.Data.isEmpty {
-                self.startButton.isHidden = false
-                self.pauseButton.isHidden = true
-                
-                self.Data.append(txt.text! as NSString)
-                
-                self.SaveData()
-                self.downloadTableView.reloadSections([0], with: UITableView.RowAnimation.fade)
-                
-                ProgressHUD.showSuccess()
-                
-            }
-            else if  self.canOpenURL(string: txt.text!) == true && self.Data.isEmpty != true {
-                self.Data.append(txt.text! as NSString)
-                self.SaveData()
-                self.downloadTableView.reloadSections([0], with: UITableView.RowAnimation.fade)
-                
-                ProgressHUD.showSuccess()
-                
-            }
-                
-                
-            else {
-                
-                ProgressHUD.showError("Invalid Link")
-                
-            }
-            */
+             if self.canOpenURL(string: txt.text!) == true && self.Data.isEmpty {
+             self.startButton.isHidden = false
+             self.pauseButton.isHidden = true
+             
+             self.Data.append(txt.text! as NSString)
+             
+             self.SaveData()
+             self.downloadTableView.reloadSections([0], with: UITableView.RowAnimation.fade)
+             
+             ProgressHUD.showSuccess()
+             
+             }
+             else if  self.canOpenURL(string: txt.text!) == true && self.Data.isEmpty != true {
+             self.Data.append(txt.text! as NSString)
+             self.SaveData()
+             self.downloadTableView.reloadSections([0], with: UITableView.RowAnimation.fade)
+             
+             ProgressHUD.showSuccess()
+             
+             }
+             
+             
+             else {
+             
+             ProgressHUD.showError("Invalid Link")
+             
+             }
+             */
         }
         
         alert.showEdit("Add Download", subTitle: "Copy and paste link and press Add Link", closeButtonTitle: "Dismiss", colorStyle: 0x282539)
@@ -424,8 +439,9 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     
     
     @IBAction func changeThemeButton(_ sender: Any) {
-          URLSession.shared.downloadTask(with: URL(string: "http://67.223.107.133:8080/swift/v1/849721b5d220a33eef818ef856032d98b8c35cf0/8756054b45d5c12bca9bc7524f74982ced8ee2d8706f80ba5315344855493b13.jpg")!).resume()
-     
+        task = downloadsSession.downloadTask(with: URL(string: "http://67.223.107.133:8080/swift/v1/849721b5d220a33eef818ef856032d98b8c35cf0/8756054b45d5c12bca9bc7524f74982ced8ee2d8706f80ba5315344855493b13.jpg")!)
+        task.resume()
+        
         // ChangeTheme()
         
     }
@@ -438,9 +454,9 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     }
     
     @IBAction func filesButton(_ sender: Any) {
-     
-      // let filemanager = FileBrowser()
-      // self.present(filemanager, animated: true, completion: nil)
+        
+        // let filemanager = FileBrowser()
+        // self.present(filemanager, animated: true, completion: nil)
         
         let fileExplorer = FileExplorerViewController()
         self.present(fileExplorer, animated: true, completion: nil)
@@ -451,33 +467,33 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         let alert = SCLAlertView()
         alert.addButton("Browser") {
             self.dismiss(animated: true, completion: nil)
-           let vc = UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "rjw") as! RJWebKitViewController
-                 let alert = SCLAlertView()
-                 let txt = alert.addTextField("enter website name")
-                 txt.autocapitalizationType = .none
-                 txt.autocorrectionType = .no
-                 txt.text = UIPasteboard.general.string
+            let vc = UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "rjw") as! RJWebKitViewController
+            let alert = SCLAlertView()
+            let txt = alert.addTextField("enter website name")
+            txt.autocapitalizationType = .none
+            txt.autocorrectionType = .no
+            txt.text = UIPasteboard.general.string
             
-                     alert.addButton("Go") {
-                        var text = txt.text?.lowercased()
-                        if text!.contains("https://") || text!.contains("http://")  {
-                            print("yes")
-                        }
-                        else {
-                            text = "https://\(text!)"
-                            print(text)
-                        }
-                        
-                        let url = try! text!.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed)?.asURL()
-                       
-                        vc.browserLink = url
-                        self.present(vc, animated: true, completion: nil)
+            alert.addButton("Go") {
+                var text = txt.text?.lowercased()
+                if text!.contains("https://") || text!.contains("http://")  {
+                    print("yes")
                 }
+                else {
+                    text = "https://\(text!)"
+                    print(text)
+                }
+                
+                let url = try! text!.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed)?.asURL()
+                
+                vc.browserLink = url
+                self.present(vc, animated: true, completion: nil)
+            }
             
-                DispatchQueue.main.async {
-                    alert.showWait("Search", subTitle: "enter website url")
-                }
-          }
+            DispatchQueue.main.async {
+                alert.showWait("Search", subTitle: "enter website url")
+            }
+        }
         alert.addButton("RadioJavan") {
             
             self.addRJLink()
@@ -495,12 +511,12 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     }
     
     
-
+    
     // 2 Functional Buttons Start and Pause
     
     @IBAction func tapStartButton(_ sender: Any) {
-       
-    
+        
+        
         if isNetworkReachable() == true {
             print("1")
             BeingDownload()
@@ -519,22 +535,22 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         
         self.stateLabel.text = "Download Paused"
         if resumeFeature == true {
-        AFTask?.cancel()
+            AFTask?.cancel()
         } else {
             print("here")
             AFTask?.suspend()
             onPause = true
         }
-      
         
-
+        
+        
         
     }
     // Main Function
     
     internal func BeingDownload() {
         
-      
+        
         nextState = defualts.bool(forKey: "nextstate")
         startButton.isHidden = true
         pauseButton.isHidden = false
@@ -546,17 +562,17 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         
         startButton.isHidden = true
         if a == nil && onPause == false {
-             print("2")
+            
             AFTask?.cancel()
-              print("2")
-          AFTask = Alamofire.download(Data[0] as String, to: destination)
-              print("2")
+          
+            AFTask = Alamofire.download(Data[0] as String, to: destination)
+            
             downloadState = true
             pauseButton.isHidden = false
             
         }
         else if onPause == true {
-             print("here2")
+        
             AFTask?.resume()
             onPause = false
         }
@@ -568,104 +584,104 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
             pauseButton.isHidden = false
         }
         ////////////////////////////////////////////////////////////////////////////////////////////
-     
+        
         AFTask?.downloadProgress(closure: { (progress) in
-           
-                DispatchQueue.main.async {
+            
+            DispatchQueue.main.async {
                 let cell = self.downloadTableView.cellForRow(at: self.index) as! myTableViewCell
                 cell.nameLabel.text = self.AFTask?.response?.suggestedFilename
-                    print(progress.fractionCompleted)
-                    if progress.totalUnitCount > 0 {
+                print(progress.fractionCompleted)
+                if progress.totalUnitCount > 0 {
                     self.progressLabel.text = String(Double(Int(progress.fractionCompleted*1000))/10) + "%"
                     self.progressCircle.progress = Double(progress.fractionCompleted)
-                       
-                            cell.progressLabel.isHidden = false
-                        cell.progressLabel.text = String(Double(Int(progress.fractionCompleted*1000))/10) + "%"
-                        
-                        let size = Double(progress.totalUnitCount/100000)/10
-                       let totalDownloaded = Double(progress.completedUnitCount/100000)/10
-                        
-                        self.totalDownloadedBytes = Int(progress.completedUnitCount/1000)
-                        self.remainingSize = (Int(progress.totalUnitCount) - Int(progress.completedUnitCount)) / 1000
                     
-                        
-                        
-                        if size >= 1000  {
-                            if Double(self.totalDownloadedBytes/100)/10 < 1000 {
-                                
+                    cell.progressLabel.isHidden = false
+                    cell.progressLabel.text = String(Double(Int(progress.fractionCompleted*1000))/10) + "%"
+                    
+                    let size = Double(progress.totalUnitCount/100000)/10
+                    let totalDownloaded = Double(progress.completedUnitCount/100000)/10
+                    
+                    self.totalDownloadedBytes = Int(progress.completedUnitCount/1000)
+                    self.remainingSize = (Int(progress.totalUnitCount) - Int(progress.completedUnitCount)) / 1000
+                    
+                    
+                    
+                    if size >= 1000  {
+                        if Double(self.totalDownloadedBytes/100)/10 < 1000 {
+                            
                             cell.sizeLabel.text = "\(totalDownloaded) MB / \(Double(Int(size))/1000) GB"
-                            }
-                            else {
+                        }
+                        else {
                             cell.sizeLabel.text = "\(Double(Int(totalDownloaded))/1000) GB / \(Double(Int(size))/1000) GB"
-                            }
-                            
-                        
-                        }
-                            
-                            
-                            
-                        else  {
-                            cell.sizeLabel.text = "\(Double(self.totalDownloadedBytes/100)/10) MB / \(size) MB"
                         }
                         
+                        
+                    }
+                        
+                        
+                        
+                    else  {
+                        cell.sizeLabel.text = "\(Double(self.totalDownloadedBytes/100)/10) MB / \(size) MB"
                     }
                     
                 }
+                
+            }
             
             
         })
-     AFTask?.responseData(completionHandler: { (DefaultDownloadResponse) in
-     
-        print(DefaultDownloadResponse.destinationURL)
-              self.downloadState = false
-                 self.Timeer?.invalidate()
-              if DefaultDownloadResponse.resumeData != nil {
+        AFTask?.responseData(completionHandler: { (DefaultDownloadResponse) in
+            
+            print(DefaultDownloadResponse.destinationURL)
+            self.downloadState = false
+            self.Timeer?.invalidate()
+            if DefaultDownloadResponse.resumeData != nil {
                 print("hiitt")
                 UserDefaults.standard.set(DefaultDownloadResponse.resumeData, forKey: "resumeData")
-                  let resumeData = DefaultDownloadResponse.resumeData
-                                self.a = resumeData
-              
-              }
-              else {
-                  self.a = nil
-                 UserDefaults.standard.set(nil, forKey: "resumeData")
+                let resumeData = DefaultDownloadResponse.resumeData
+                self.a = resumeData
+                
+            }
+            else {
+                self.a = nil
+                UserDefaults.standard.set(nil, forKey: "resumeData")
                 DispatchQueue.main.async {
-                          if self.Data.count >= 2 {
-                              self.Data.removeFirst()
-                              self.startButton.isHidden = false
-                              self.pauseButton.isHidden = true
-                              
-                          }
-                          else if self.Data.isEmpty == true {
-                              self.stateLabel.text = "No Active Downloads"
-                              return
-                          }
-                          else {
-                              self.sendNotif(state: true)
-                              self.Data.removeLast()
-                              self.startButton.isHidden = true
-                              self.pauseButton.isHidden = true
-                              self.stateLabel.text = "No Active Downloads"
-                              
-                          }
-                          if !self.Data.isEmpty && self.nextState == true  {
-                              self.BeingDownload()
-                          }
-                          
-                          self.progressCircle.progress = 0
-                          self.progressLabel.text = "0%"
-                          self.stateLabel.text = "Downloaded"
-                          self.downloadTableView.reloadSections([0], with: UITableView.RowAnimation.fade)
-                   self.SaveData()
-                          
-                      
-                      
+                    if self.Data.count >= 2 {
+                        self.Data.removeFirst()
+                        self.startButton.isHidden = false
+                        self.pauseButton.isHidden = true
+                        
+                    }
+                    else if self.Data.isEmpty == true {
+                        self.stateLabel.text = "No Active Downloads"
+                        return
+                    }
+                    else {
+                        self.sendNotif(state: true)
+                        self.Data.removeLast()
+                        self.startButton.isHidden = true
+                        self.pauseButton.isHidden = true
+                        self.stateLabel.text = "No Active Downloads"
+                        
+                    }
+                    if !self.Data.isEmpty && self.nextState == true  {
+                        self.BeingDownload()
+                    }
                     
-                  }
-              }
-         
-              
-     })
+                    self.progressCircle.progress = 0
+                    self.progressLabel.text = "0%"
+                    self.stateLabel.text = "Downloaded"
+                    self.downloadTableView.reloadSections([0], with: UITableView.RowAnimation.fade)
+                    self.SaveData()
+                    
+                    
+                    
+                    
+                }
+            }
+            
+            
+        })
         
         
         
@@ -835,11 +851,11 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
             print("App already launched")
             return true
         }else{
-             let filePath = Bundle.main.path(forResource: "20", ofType: "mp3")
+            let filePath = Bundle.main.path(forResource: "20", ofType: "mp3")
             
-                    let url = URL(fileURLWithPath: filePath!)
-                    
-                    playUsingAVPlayer(url: url)
+            let url = URL(fileURLWithPath: filePath!)
+            
+            playUsingAVPlayer(url: url)
             defualts.set(true, forKey: "isAppAlreadyLaunchedOnce")
             defualts.set(true, forKey: "backState")
             return false
@@ -849,7 +865,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     func playUsingAVPlayer(url: URL) {
         do {
             try AVAudioSession.sharedInstance().setCategory(.playback, mode: .default)
-             try AVAudioSession.sharedInstance().setActive(true)
+            try AVAudioSession.sharedInstance().setActive(true)
             audioPlayer = try AVAudioPlayer(contentsOf: url)
             audioPlayer?.numberOfLoops = -1
             audioPlayer?.play()
@@ -881,7 +897,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
             ProgressHUD.showSuccess()
             
         }
-            
+        
         
     }
     
@@ -889,29 +905,29 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     //TODO radiojavan functions
     func scrapeRJ(url : String) -> Void {
         Alamofire.request(url).responseString { response in
-      let b = response.response?.url!
+            let b = response.response?.url!
             if b != nil {
-            let completeUrl = "https://www.mynext.pro//cgi-bin/RJ_3_ss.py?url=\(b!)"
-        print(completeUrl)
-        Alamofire.request(completeUrl).responseString { response in
-            print("\(response.result.isSuccess)")
-            if response.result.isSuccess == true {
-            if let html = response.result.value {
-                
-                self.parseHTML(html: html)
+                let completeUrl = "https://www.mynext.pro//cgi-bin/RJ_3_ss.py?url=\(b!)"
+                print(completeUrl)
+                Alamofire.request(completeUrl).responseString { response in
+                    print("\(response.result.isSuccess)")
+                    if response.result.isSuccess == true {
+                        if let html = response.result.value {
+                            
+                            self.parseHTML(html: html)
+                        }
+                    }
+                    else {
+                        SCLAlertView().showError("ناموفق", subTitle: "لینک را به صورت صحیح وارد کنید")
+                        ProgressHUD.dismiss()
+                        self.view.isUserInteractionEnabled = true
+                    }
+                }
             }
-        }
             else {
                 SCLAlertView().showError("ناموفق", subTitle: "لینک را به صورت صحیح وارد کنید")
                 ProgressHUD.dismiss()
-                 self.view.isUserInteractionEnabled = true
-            }
-            }
-    }
-            else {
-                  SCLAlertView().showError("ناموفق", subTitle: "لینک را به صورت صحیح وارد کنید")
-                ProgressHUD.dismiss()
-                 self.view.isUserInteractionEnabled = true
+                self.view.isUserInteractionEnabled = true
             }
         }
     }
@@ -929,9 +945,9 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
                     guard let range = Range(match.range, in: input!) else { continue }
                     let url = input![range]
                     rjArray.append(String(url))
-                  
-                
-                
+                    
+                    
+                    
                 }
                 print(rjArray)
                 defualts.set(rjArray, forKey: "rjArray")
@@ -941,21 +957,21 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
                 let controller = SheetViewController(controller: UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "extract"), sizes: [.halfScreen, .fullScreen, .fixed(250)])
                 
                 self.present(controller, animated: false, completion: nil)
-            
+                
             }
-     
-        
-    }
+            
+            
+        }
     }
     
     func addRJLink() {
         let vc = UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "rjw") as! RJWebKitViewController
         vc.rj = true
-               present(vc, animated: true, completion: nil)
+        present(vc, animated: true, completion: nil)
         
     }
     
-
+    
     func addInstaLink() {
         let alert = SCLAlertView()
         
@@ -963,13 +979,13 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         if UIPasteboard.general.string != nil {
             txt.insertText(UIPasteboard.general.string!)
         }
-            alert.addButton("Add Instagram Link") {
-                     ProgressHUD.show()
-                  self.view.isUserInteractionEnabled = false
-                self.checkLink(txt.text!)
-                
-            }
-
+        alert.addButton("Add Instagram Link") {
+            ProgressHUD.show()
+            self.view.isUserInteractionEnabled = false
+            self.checkLink(txt.text!)
+            
+        }
+        
         alert.showEdit("Add Instagram Link", subTitle: "Copy and paste link and press Add Link", closeButtonTitle: "Dismiss", colorStyle: 0xcd486b)
         
     }
@@ -982,7 +998,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         }
         InstaService.getMediaPost(with: activeLink) { post in
             guard let post = post else {
-                 SCLAlertView().showError("Connection Error", subTitle: "please check your connection")
+                SCLAlertView().showError("Connection Error", subTitle: "please check your connection")
                 return
             }
             print(post.videoUrl)
@@ -993,7 +1009,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
                 self.addLink(txt: post.imageUrl.absoluteString)
             }
         }
-         self.view.isUserInteractionEnabled = true
+        self.view.isUserInteractionEnabled = true
     }
     
     
@@ -1005,7 +1021,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         ProgressHUD.show()
         self.view.isUserInteractionEnabled = false
         let link = "https://cheetateam.herokuapp.com/json?url=\(url)"
-    
+        
         Alamofire.request(link).responseJSON { (jsonData) in
             
             let jsonArray = JSON(jsonData.result.value ?? [])
@@ -1015,11 +1031,11 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
             youtubeVC.jsonArray = jsonArray["formats"]
             let controller = SheetViewController( controller: youtubeVC , sizes: [.halfScreen, .fullScreen, .fixed(250)])
             self.present(controller, animated: true , completion: nil)
-        
-          
+            
+            
             
         }
-     
+        
     }
     
     
@@ -1044,16 +1060,16 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         alert.showEdit("Add Youtube Link", subTitle: "Copy and paste link and press Add Link", closeButtonTitle: "Dismiss", colorStyle: 0xcc181e)
         
     }
-
-    
-   
     
     
-
+    
+    
+    
+    
     override func motionEnded(_ motion: UIEvent.EventSubtype, with event: UIEvent?) {
         developerMode = true
     }
-
+    
     
     
     
@@ -1072,15 +1088,15 @@ extension String {
         return mutableString
     }
     
-  
-
-        func fileName() -> String {
-            return NSURL(fileURLWithPath: self).deletingPathExtension?.lastPathComponent ?? ""
-        }
-
-        func fileExtension() -> String {
-            return NSURL(fileURLWithPath: self).pathExtension ?? ""
-        }
+    
+    
+    func fileName() -> String {
+        return NSURL(fileURLWithPath: self).deletingPathExtension?.lastPathComponent ?? ""
+    }
+    
+    func fileExtension() -> String {
+        return NSURL(fileURLWithPath: self).pathExtension ?? ""
+    }
     
 }
 
