@@ -223,6 +223,7 @@ open class Request {
     }
 
     /// Cancels the request.
+   
     open func cancel() {
         guard let task = task else { return }
 
@@ -233,6 +234,7 @@ open class Request {
             object: self,
             userInfo: [Notification.Key.Task: task]
         )
+       
     }
 }
 
