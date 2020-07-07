@@ -18,7 +18,7 @@ import FileExplorer
 
 
 
-class ViewController : UIViewController , URLSessionTaskDelegate , UITableViewDelegate , UITableViewDataSource , SwipeTableViewCellDelegate , BWWalkthroughViewControllerDelegate  {
+class ViewController : UIViewController , URLSessionTaskDelegate , URLSessionDelegate , UITableViewDelegate , UITableViewDataSource , SwipeTableViewCellDelegate , BWWalkthroughViewControllerDelegate  {
     // URLSesssion Delegates
     ////////////////////////////////////////////////////////////////////////////////////////////
     var a : Data? = nil
@@ -26,16 +26,32 @@ class ViewController : UIViewController , URLSessionTaskDelegate , UITableViewDe
     let fileManager = FileManager.default
     let documentsURL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first
     var taskName = ""
-    var session : URLSession?
-    var task : URLSessionDownloadTask?
+     lazy var session: URLSession = {
+        let config = URLSessionConfiguration.background(withIdentifier: "com.mahadshahib.cheetah.background")
+        config.isDiscretionary = true
+        config.sessionSendsLaunchEvents = true
+        return URLSession(configuration: config, delegate: self, delegateQueue: .main)
+    }()
+    var task: URLSessionDownloadTask?
     
+    func urlSessionDidFinishEvents(forBackgroundURLSession session: URLSession) {
+      DispatchQueue.main.async {
+        if let appDelegate = UIApplication.shared.delegate as? AppDelegate,
+          let completionHandler = appDelegate.backgroundSessionCompletionHandler {
+          appDelegate.backgroundSessionCompletionHandler = nil
+          completionHandler()
+        }
+      }
+    }
+
     func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {
-        downloadState = false
-        Timeer?.invalidate()
+          DispatchQueue.main.async {
+            self.downloadState = false
+            self.Timeer?.invalidate()
         let fileName = downloadTask.response?.suggestedFilename
    
         if let name = fileName {
-            if  let filePath = documentsURL?.appendingPathComponent(name) {
+            if  let filePath = self.documentsURL?.appendingPathComponent(name) {
                 do {
                       
                     try FileManager.default.moveItem(at: location, to: filePath)
@@ -49,7 +65,7 @@ class ViewController : UIViewController , URLSessionTaskDelegate , UITableViewDe
             }
         }
         
-        DispatchQueue.main.async {
+    
             if self.Data.count >= 2 {
                 self.Data.removeFirst()
                 self.startButton.isHidden = false
@@ -90,8 +106,9 @@ class ViewController : UIViewController , URLSessionTaskDelegate , UITableViewDe
     
     
     func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didWriteData bytesWritten: Int64, totalBytesWritten: Int64, totalBytesExpectedToWrite: Int64) {
+          DispatchQueue.main.async {
         print("boobbb")
-        DispatchQueue.main.async {
+      
             let cell = self.downloadTableView.cellForRow(at: self.index) as! myTableViewCell
             cell.nameLabel.text = downloadTask.response?.suggestedFilename
             
@@ -245,6 +262,7 @@ class ViewController : UIViewController , URLSessionTaskDelegate , UITableViewDe
     override func viewDidLoad() {
         super.viewDidLoad()
         
+        // MARK: - URLSession
         NotificationCenter.default.addObserver(self, selector: #selector(loadList), name: NSNotification.Name(rawValue: "load"), object: nil)
 
         NotificationCenter.default.addObserver(self, selector: #selector(youtubeList), name: NSNotification.Name(rawValue: "youtube"), object: nil)
@@ -471,8 +489,7 @@ class ViewController : UIViewController , URLSessionTaskDelegate , UITableViewDe
     }
     
     @IBAction func changeThemeButton(_ sender: Any) {
-//ChangeTheme()
-        session?.downloadTask(with: URL(string: Data[0] as String)!)
+        print(task?.progress)
     }
     
     
@@ -589,7 +606,7 @@ class ViewController : UIViewController , URLSessionTaskDelegate , UITableViewDe
         startButton.isHidden = true
         if a == nil && onPause == false {
             task?.cancel()
-            task = session?.downloadTask(with: URL(string: Data[0] as String)!)
+            task = session.downloadTask(with: URL(string: Data[0] as String)!)
             task?.resume()
             downloadState = true
             pauseButton.isHidden = false
@@ -601,7 +618,7 @@ class ViewController : UIViewController , URLSessionTaskDelegate , UITableViewDe
         }
         else {
             task?.cancel()
-            task = session?.downloadTask(withResumeData: a!)
+            task = session.downloadTask(withResumeData: a!)
             task?.resume()
             downloadState = true
             pauseButton.isHidden = false
@@ -961,18 +978,4 @@ extension FileManager {
             //catch the error somehow
         }
     }
-}
-
-
-
-extension ViewController: URLSessionDelegate {
-  func urlSessionDidFinishEvents(forBackgroundURLSession session: URLSession) {
-    DispatchQueue.main.async {
-      if let appDelegate = UIApplication.shared.delegate as? AppDelegate,
-        let completionHandler = appDelegate.backgroundSessionCompletionHandler {
-        appDelegate.backgroundSessionCompletionHandler = nil
-        completionHandler()
-      }
-    }
-  }
 }

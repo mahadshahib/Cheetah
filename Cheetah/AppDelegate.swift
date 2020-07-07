@@ -19,7 +19,7 @@ let defualts = UserDefaults.standard
     var window: UIWindow?
     var audioPlayer : AVAudioPlayer?
  var backgroundSessionCompletionHandler: (() -> Void)?
-   // var backgroundCompletionHandler: (() -> Void)?
+    var backgroundCompletionHandler: (() -> Void)?
 
 
 
