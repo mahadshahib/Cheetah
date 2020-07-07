@@ -7,13 +7,12 @@
 //
 
 import UIKit
-import SwiftyJSON
 
 class TableViewController: UITableViewController {
 
   //  var clipLinks : [String] = UserDefaults.standard.array(forKey: "clipLinks") as! [String]
   //  var clipQualitys : [String] = UserDefaults.standard.array(forKey: "clipQualitys") as! [String]
-    var jsonArray = JSON()
+    var jsonArray = [YouTubeModel]()
     
     
   
@@ -46,8 +45,8 @@ class TableViewController: UITableViewController {
     
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: "cell2", for: indexPath)
-        let fileSize = Units(bytes: jsonArray[indexPath.row]["filesize"].int64 ?? 0).getReadableUnit()
-        cell.textLabel?.text =  (jsonArray[indexPath.row]["format"].string ?? "null") + "  -  " + (fileSize)
+        let fileSize = Units(bytes: jsonArray[indexPath.row].filesize).getReadableUnit()
+        cell.textLabel?.text =  jsonArray[indexPath.row].format_note + "-" + fileSize
         cell.textLabel?.textAlignment = .center
         // Configure the cell...
         return cell
@@ -57,7 +56,7 @@ class TableViewController: UITableViewController {
 
     
     override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        let link:[String: String] = ["link": jsonArray[indexPath.row]["url"].string ?? ""]
+        let link:[String: String] = ["link": jsonArray[indexPath.row].url]
         NotificationCenter.default.post(name: NSNotification.Name(rawValue: "youtube"), object: nil, userInfo: link)
   
         

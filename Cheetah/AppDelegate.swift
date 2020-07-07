@@ -18,7 +18,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate  {
 let defualts = UserDefaults.standard
     var window: UIWindow?
     var audioPlayer : AVAudioPlayer?
- 
+ var backgroundSessionCompletionHandler: (() -> Void)?
    // var backgroundCompletionHandler: (() -> Void)?
 
 
@@ -53,7 +53,7 @@ let defualts = UserDefaults.standard
     
             let url = URL(fileURLWithPath: filePath!)
             
-            playUsingAVPlayer(url: url)
+                //  playUsingAVPlayer(url: url)
         }
         
         return true
@@ -122,6 +122,11 @@ let defualts = UserDefaults.standard
          return true
     }
 
+    func application(_ application: UIApplication,
+                     handleEventsForBackgroundURLSession handleEventsForBackgroundURLSessionidentifier: String,
+                     completionHandler: @escaping () -> Void) {
+      backgroundSessionCompletionHandler = completionHandler
+    }
     
 
 
