@@ -18,9 +18,11 @@ import FileExplorer
 
 
 
-class ViewController : UIViewController , URLSessionTaskDelegate , URLSessionDelegate , UITableViewDelegate , UITableViewDataSource , SwipeTableViewCellDelegate , BWWalkthroughViewControllerDelegate  {
+class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDelegate, URLSessionDownloadDelegate, UITableViewDelegate , UITableViewDataSource , SwipeTableViewCellDelegate , BWWalkthroughViewControllerDelegate  {
     // URLSesssion Delegates
     ////////////////////////////////////////////////////////////////////////////////////////////
+    
+    
     var a : Data? = nil
     var onPause = false
     let fileManager = FileManager.default
@@ -28,12 +30,11 @@ class ViewController : UIViewController , URLSessionTaskDelegate , URLSessionDel
     var taskName = ""
      lazy var session: URLSession = {
         let config = URLSessionConfiguration.background(withIdentifier: "com.mahadshahib.cheetah.background")
-        config.isDiscretionary = true
-        config.sessionSendsLaunchEvents = true
-        return URLSession(configuration: config, delegate: self, delegateQueue: .main)
+        return URLSession(configuration: config, delegate: self, delegateQueue: nil)
     }()
     var task: URLSessionDownloadTask?
     
+
     func urlSessionDidFinishEvents(forBackgroundURLSession session: URLSession) {
       DispatchQueue.main.async {
         if let appDelegate = UIApplication.shared.delegate as? AppDelegate,
@@ -43,7 +44,7 @@ class ViewController : UIViewController , URLSessionTaskDelegate , URLSessionDel
         }
       }
     }
-
+    
     func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {
           DispatchQueue.main.async {
             self.downloadState = false
@@ -261,9 +262,6 @@ class ViewController : UIViewController , URLSessionTaskDelegate , URLSessionDel
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        
-        // MARK: - URLSession
-        NotificationCenter.default.addObserver(self, selector: #selector(loadList), name: NSNotification.Name(rawValue: "load"), object: nil)
 
         NotificationCenter.default.addObserver(self, selector: #selector(youtubeList), name: NSNotification.Name(rawValue: "youtube"), object: nil)
         NotificationCenter.default.addObserver(self,selector: #selector(self.mlinkCame),name: NSNotification.Name(rawValue: "reload"),object: nil)
@@ -591,7 +589,7 @@ class ViewController : UIViewController , URLSessionTaskDelegate , URLSessionDel
     }
     // Main Function
     
-    internal func BeingDownload() {
+     func BeingDownload() {
         
         
         nextState = defualts.bool(forKey: "nextstate")
