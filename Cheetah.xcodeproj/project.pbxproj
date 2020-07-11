@@ -18,7 +18,6 @@
 		0C1E2AC421110AD200A54CCA /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 0C1E2AC221110AD200A54CCA /* LaunchScreen.storyboard */; };
 		0C3DE5CB24B3ACFF00A2FEEC /* YoutubeJSONModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C3DE5CA24B3ACFF00A2FEEC /* YoutubeJSONModel.swift */; };
 		0C56150622C3A78000325449 /* ProgressBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C56150522C3A78000325449 /* ProgressBar.swift */; };
-		0C56156824B4E391003945C9 /* NetworkManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C56156724B4E391003945C9 /* NetworkManager.swift */; };
 		0C63A24D212DA8DB0094B062 /* 20.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 0C63A24C212DA8DB0094B062 /* 20.mp3 */; };
 		0C8A27E923BCED0300D72407 /* Units.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C8A27E823BCED0300D72407 /* Units.swift */; };
 		0C9E47532111ED9F002CECF8 /* myTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C9E47512111ED9F002CECF8 /* myTableViewCell.swift */; };
@@ -49,7 +48,6 @@
 		0C1E2AC521110AD200A54CCA /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		0C3DE5CA24B3ACFF00A2FEEC /* YoutubeJSONModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YoutubeJSONModel.swift; sourceTree = "<group>"; };
 		0C56150522C3A78000325449 /* ProgressBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressBar.swift; sourceTree = "<group>"; };
-		0C56156724B4E391003945C9 /* NetworkManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkManager.swift; sourceTree = "<group>"; };
 		0C63A24C212DA8DB0094B062 /* 20.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = 20.mp3; sourceTree = "<group>"; };
 		0C8A27E823BCED0300D72407 /* Units.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Units.swift; sourceTree = "<group>"; };
 		0C9E47512111ED9F002CECF8 /* myTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = myTableViewCell.swift; sourceTree = "<group>"; };
@@ -107,7 +105,6 @@
 				0CD41E7E24A2A3A40023F12B /* User.swift */,
 				0C01625F212348BD00927724 /* SettingViewController.swift */,
 				0CC5079A2130250A00593656 /* PurchaseViewController.swift */,
-				0C56156724B4E391003945C9 /* NetworkManager.swift */,
 				0CD41E8024A2A5A70023F12B /* Helper.swift */,
 				0CBBD09E217C8B8700D969F7 /* ExtractTableViewController.swift */,
 				0C154D7C236EFF2A0027E623 /* RJWebKitViewController.swift */,
@@ -269,7 +266,6 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				0C56156824B4E391003945C9 /* NetworkManager.swift in Sources */,
 				0C016260212348BD00927724 /* SettingViewController.swift in Sources */,
 				0C1E2ABC21110AD000A54CCA /* ViewController.swift in Sources */,
 				0C8A27E923BCED0300D72407 /* Units.swift in Sources */,

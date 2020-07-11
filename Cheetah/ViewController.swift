@@ -18,7 +18,7 @@ import FileExplorer
 
 
 
-class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDelegate, URLSessionDownloadDelegate, UITableViewDelegate , UITableViewDataSource , SwipeTableViewCellDelegate , BWWalkthroughViewControllerDelegate  {
+class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDelegate, URLSessionDownloadDelegate , UITableViewDelegate , UITableViewDataSource , SwipeTableViewCellDelegate , BWWalkthroughViewControllerDelegate  {
     // URLSesssion Delegates
     ////////////////////////////////////////////////////////////////////////////////////////////
     
@@ -28,45 +28,48 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
     let fileManager = FileManager.default
     let documentsURL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first
     var taskName = ""
-     lazy var session: URLSession = {
-        let config = URLSessionConfiguration.background(withIdentifier: "com.mahadshahib.cheetah.background")
+    lazy var session: URLSession = {
+        let config = URLSessionConfiguration.background(withIdentifier: "cheetaback")
+        config.isDiscretionary = true
+        config.sessionSendsLaunchEvents = true
         return URLSession(configuration: config, delegate: self, delegateQueue: nil)
     }()
     var task: URLSessionDownloadTask?
     
-
+    
     func urlSessionDidFinishEvents(forBackgroundURLSession session: URLSession) {
-      DispatchQueue.main.async {
-        if let appDelegate = UIApplication.shared.delegate as? AppDelegate,
-          let completionHandler = appDelegate.backgroundSessionCompletionHandler {
-          appDelegate.backgroundSessionCompletionHandler = nil
-          completionHandler()
+        DispatchQueue.main.async {
+            guard let appDelegate = UIApplication.shared.delegate as? AppDelegate,
+                let backgroundCompletionHandler =
+                appDelegate.backgroundSessionCompletionHandler else {
+                    return
+            }
+            backgroundCompletionHandler()
         }
-      }
     }
     
     func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {
-          DispatchQueue.main.async {
-            self.downloadState = false
-            self.Timeer?.invalidate()
+        
+        self.downloadState = false
+        self.Timeer?.invalidate()
         let fileName = downloadTask.response?.suggestedFilename
-   
+        
         if let name = fileName {
             if  let filePath = self.documentsURL?.appendingPathComponent(name) {
                 do {
-                      
+                    
                     try FileManager.default.moveItem(at: location, to: filePath)
-                  }
-                      
-                  catch let error as NSError {
+                }
+                    
+                catch let error as NSError {
                     print(error.localizedDescription)
-                      
-                  }
-
+                    
+                }
+                
             }
         }
         
-    
+        DispatchQueue.main.async {
             if self.Data.count >= 2 {
                 self.Data.removeFirst()
                 self.startButton.isHidden = false
@@ -107,9 +110,9 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
     
     
     func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didWriteData bytesWritten: Int64, totalBytesWritten: Int64, totalBytesExpectedToWrite: Int64) {
-          DispatchQueue.main.async {
-        print("boobbb")
-      
+        DispatchQueue.main.async {
+          
+            
             let cell = self.downloadTableView.cellForRow(at: self.index) as! myTableViewCell
             cell.nameLabel.text = downloadTask.response?.suggestedFilename
             
@@ -154,6 +157,7 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
         
     }
     func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
+        print("xxxxxxxxxxxxxxxxxxxxxxx")
         
         Timeer?.invalidate()
         downloadState = false
@@ -210,7 +214,7 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
     @IBOutlet weak var fButton: UIButton!
     @IBOutlet weak var aButton: UIButton!
     @IBOutlet weak var tButton: UIButton!
-
+    
     override func viewDidAppear(_ animated: Bool) {
         
         
@@ -262,12 +266,21 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
     
     override func viewDidLoad() {
         super.viewDidLoad()
-
+        
         NotificationCenter.default.addObserver(self, selector: #selector(youtubeList), name: NSNotification.Name(rawValue: "youtube"), object: nil)
         NotificationCenter.default.addObserver(self,selector: #selector(self.mlinkCame),name: NSNotification.Name(rawValue: "reload"),object: nil)
         NotificationCenter.default.addObserver(self,selector: #selector(self.rjAddLink(notification:)),name: NSNotification.Name(rawValue: "rjWebReload"),object: nil)
         
         secondView.addSubview(progressCircle)
+        
+        let configuration = URLSessionConfiguration.background(withIdentifier: "com.mahadshahib.cheetah.background")
+        session  = URLSession(configuration: configuration, delegate: self, delegateQueue: nil)
+        //
+        
+        
+        
+        
+        
         if isAppAlreadyLaunchedOnce() == false {
             print("first time")
             defualts.set(true, forKey: "firstTime")
@@ -311,10 +324,10 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
         downloadTableView.dataSource = self
         downloadTableView.rowHeight = 75
         downloadTableView.register(UINib(nibName: "myTableViewCell", bundle: nil), forCellReuseIdentifier: "cell")
-// MARK: -
-        session = URLSession.shared
+        // MARK: -
+        
     }
-
+    
     override func didReceiveMemoryWarning() {
         super.didReceiveMemoryWarning()
         // Dispose of any resources that can be recreated.
@@ -322,40 +335,40 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
     
     
     // MARK: -  TableView Stubs
-     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-         return Data.count
-     }
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        return Data.count
+    }
     
     
-      func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-          let cell =  downloadTableView.dequeueReusableCell(withIdentifier: "cell", for: indexPath) as! myTableViewCell
-          cell.backgroundColor = downloadTableView.backgroundColor
-          cell.contentView.backgroundColor = cellColor1
-          
-          cell.nameLabel.text = Data[indexPath.row].lastPathComponent
-          cell.progressLabel.text = "0%"
-          cell.sizeLabel.text = "0 MB"
-          
-          switch Data[indexPath.row].pathExtension  {
-          case "mp3" , "ogg" , "m4a" , "wav":
-              cell.typeImage.image = #imageLiteral(resourceName: "Icon MP3")
-          case "mp4" , "mkv" , "avi" , "flv" , "mov" , "3gp" :
-              cell.typeImage.image = #imageLiteral(resourceName: "Icon MP4")
-          case "zip" , "rar" , "7z" :
-              cell.typeImage.image = #imageLiteral(resourceName: "Icon ZIP")
-          case "jpg" , "jpeg" , "gif" , "png" , "psd" , "tiff" , "hevc" :
-              cell.typeImage.image = #imageLiteral(resourceName: "Icon JPG")
-          case "pdf" :
-              cell.typeImage.image = #imageLiteral(resourceName: "Icon PDF")
-          case "txt" :
-              cell.typeImage.image = #imageLiteral(resourceName: "Icon TXT")
-          default:
-              cell.typeImage.image = #imageLiteral(resourceName: "Icon CSS")
-          }
-          
-          cell.delegate = self
-          return cell
-      }
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        let cell =  downloadTableView.dequeueReusableCell(withIdentifier: "cell", for: indexPath) as! myTableViewCell
+        cell.backgroundColor = downloadTableView.backgroundColor
+        cell.contentView.backgroundColor = cellColor1
+        
+        cell.nameLabel.text = Data[indexPath.row].lastPathComponent
+        cell.progressLabel.text = "0%"
+        cell.sizeLabel.text = "0 MB"
+        
+        switch Data[indexPath.row].pathExtension  {
+        case "mp3" , "ogg" , "m4a" , "wav":
+            cell.typeImage.image = #imageLiteral(resourceName: "Icon MP3")
+        case "mp4" , "mkv" , "avi" , "flv" , "mov" , "3gp" :
+            cell.typeImage.image = #imageLiteral(resourceName: "Icon MP4")
+        case "zip" , "rar" , "7z" :
+            cell.typeImage.image = #imageLiteral(resourceName: "Icon ZIP")
+        case "jpg" , "jpeg" , "gif" , "png" , "psd" , "tiff" , "hevc" :
+            cell.typeImage.image = #imageLiteral(resourceName: "Icon JPG")
+        case "pdf" :
+            cell.typeImage.image = #imageLiteral(resourceName: "Icon PDF")
+        case "txt" :
+            cell.typeImage.image = #imageLiteral(resourceName: "Icon TXT")
+        default:
+            cell.typeImage.image = #imageLiteral(resourceName: "Icon CSS")
+        }
+        
+        cell.delegate = self
+        return cell
+    }
     
     func tableView(_ tableView: UITableView, editActionsForRowAt indexPath: IndexPath, for orientation: SwipeActionsOrientation) -> [SwipeAction]? {
         guard orientation == .right else { return nil }
@@ -418,19 +431,19 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
         return [deleteAction]
     }
     func tableView(_ tableView: UITableView, editActionsOptionsForRowAt indexPath: IndexPath, for orientation: SwipeActionsOrientation) -> SwipeOptions {
-         var options = SwipeOptions()
-         options.expansionStyle = .none
-         options.transitionStyle = .border
-         return options
-     }
-     
-     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-         
-         
-         UIPasteboard.general.string = Data[indexPath.row] as String
-         SCLAlertView().showSuccess("Link Copied", subTitle: Data[indexPath.row].lastPathComponent)
-         tableView.deselectRow(at: indexPath, animated: true)
-     }
+        var options = SwipeOptions()
+        options.expansionStyle = .none
+        options.transitionStyle = .border
+        return options
+    }
+    
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        
+        
+        UIPasteboard.general.string = Data[indexPath.row] as String
+        SCLAlertView().showSuccess("Link Copied", subTitle: Data[indexPath.row].lastPathComponent)
+        tableView.deselectRow(at: indexPath, animated: true)
+    }
     
     
     //Below Button Actions
@@ -493,7 +506,7 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
     
     @IBAction func settingButton(_ sender: Any) {
         self.present(settingVC, animated: true, completion: nil)
-    
+        
     }
     
     @IBAction func filesButton(_ sender: Any) {
@@ -517,19 +530,19 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
             txt.autocorrectionType = .no
             txt.text = UIPasteboard.general.string
             
-             alert.addButton("Go") {
+            alert.addButton("Go") {
                 if var text = txt.text?.lowercased() {
                     if text.contains("https://") || text.contains("http://")  {
                         print("yes")
                     }
                     else {
-                                    text = "https://\(text)"
-                                    
-                                }
+                        text = "https://\(text)"
+                        
+                    }
                     if let urlString = text.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) {
                         
                         vc.browserLink = URL(string: urlString)
-                            self.present(vc, animated: true, completion: nil)
+                        self.present(vc, animated: true, completion: nil)
                     }
                     
                 }
@@ -559,7 +572,7 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
         //////////////////////
         
     }
-
+    
     // MARK: -  2 Functional Buttons Start and Pause
     
     @IBAction func tapStartButton(_ sender: Any) {
@@ -584,12 +597,12 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
         self.stateLabel.text = "Download Paused"
         task?.suspend()
         onPause = true
-    
+        
         
     }
     // Main Function
     
-     func BeingDownload() {
+    func BeingDownload() {
         
         
         nextState = defualts.bool(forKey: "nextstate")
@@ -831,15 +844,15 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
     
     
     //TODO radiojavan functions
-  
+    
     func addRJLink() {
         let vc = UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "rjw") as! RJWebKitViewController
-           vc.rj = true
-           present(vc, animated: true, completion: nil)
-          
+        vc.rj = true
+        present(vc, animated: true, completion: nil)
+        
     }
     
-  func addInstaLink() {
+    func addInstaLink() {
         let alert = SCLAlertView()
         
         let txt = alert.addTextField("URL")
@@ -888,35 +901,49 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
         ProgressHUD.show()
         self.view.isUserInteractionEnabled = false
         if let link = URL(string: "https://cheetateam.herokuapp.com/json?url=\(url)") {
-        
-        let task = URLSession.shared.dataTask(with: link) { (data, response, err) in
-            if let safeData = data {
-                let decoder = JSONDecoder()
+            
+            
+            let semaphore = DispatchSemaphore (value: 0)
+            
+            var request = URLRequest(url: link ,timeoutInterval: Double.infinity)
+            request.addValue("PHPSESSID=gcicj08ebr5kumnbtmdhavu52bkfupej", forHTTPHeaderField: "Cookie")
+            
+            request.httpMethod = "GET"
+            
+            let task = URLSession.shared.dataTask(with: request) { data, response, error in
+                guard let safedata = data else {
+                    print(String(describing: error))
+                    return
+                }
                 do {
-                   let jsonArray = try decoder.decode(Results.self, from: safeData)
-                    self.view.isUserInteractionEnabled = true
-                         let youtubeVC = UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "youtube") as! TableViewController
-                          youtubeVC.jsonArray = jsonArray.formats
-                         let controller = SheetViewController( controller: youtubeVC , sizes: [.halfScreen, .fullScreen, .fixed(250)])
-                         self.present(controller, animated: true , completion: nil)
-                } catch {
-                    print(error)
+                    let JSON = try JSONDecoder().decode(YoutubeJSONModel.self, from: safedata)
+                    DispatchQueue.main.async {
+                        let youtubeVC = UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "youtube") as! TableViewController
+                        youtubeVC.dataModel = JSON.formats
+                        let controller = SheetViewController( controller: youtubeVC , sizes: [.halfScreen, .fullScreen, .fixed(250)])
+                        ProgressHUD.dismiss()
+                         self.view.isUserInteractionEnabled = true
+                        self.present(controller, animated: true , completion: nil)
+                    } }
+                    
+                catch {
+                    print(error.localizedDescription)
                 }
                 
+                
+                
+                semaphore.signal()
             }
+            
+            task.resume()
+            semaphore.wait()
+            
+            
+            
         }
         
-  
-          
-          
     }
-    }
-  
-    
-    
-    
-    
-    
+
     func addYoutubeLink() {
         let alert = SCLAlertView()
         
@@ -934,7 +961,7 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
         
     }
     
-
+    
     
     
 }

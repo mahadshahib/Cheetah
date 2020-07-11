@@ -12,7 +12,7 @@ class TableViewController: UITableViewController {
 
   //  var clipLinks : [String] = UserDefaults.standard.array(forKey: "clipLinks") as! [String]
   //  var clipQualitys : [String] = UserDefaults.standard.array(forKey: "clipQualitys") as! [String]
-    var jsonArray = [YouTubeModel]()
+    var dataModel = [Format]()
     
     
   
@@ -20,7 +20,7 @@ class TableViewController: UITableViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         tableView.reloadData()
-        print(jsonArray)
+       
        
         // Uncomment the following line to preserve selection between presentations
         // self.clearsSelectionOnViewWillAppear = false
@@ -39,14 +39,16 @@ class TableViewController: UITableViewController {
     
     override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         // #warning Incomplete implementation, return the number of rows
-        return jsonArray.count
+        return dataModel.count ?? 0
     }
     
     
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        
         let cell = tableView.dequeueReusableCell(withIdentifier: "cell2", for: indexPath)
-        let fileSize = Units(bytes: jsonArray[indexPath.row].filesize).getReadableUnit()
-        cell.textLabel?.text =  jsonArray[indexPath.row].format_note + "-" + fileSize
+        let fileSize = dataModel[indexPath.row].filesize
+        let readableFileSize = Units(bytes: fileSize ?? 0).getReadableUnit()
+        cell.textLabel?.text =  dataModel[indexPath.row].formatNote + " - \(readableFileSize)"
         cell.textLabel?.textAlignment = .center
         // Configure the cell...
         return cell
@@ -56,7 +58,7 @@ class TableViewController: UITableViewController {
 
     
     override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        let link:[String: String] = ["link": jsonArray[indexPath.row].url]
+        let link:[String: String] = ["link": dataModel[indexPath.row].url]
         NotificationCenter.default.post(name: NSNotification.Name(rawValue: "youtube"), object: nil, userInfo: link)
   
         
