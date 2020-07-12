@@ -19,7 +19,7 @@
         <!--View Controller-->
         <scene sceneID="tne-QT-ifu">
             <objects>
-                <viewController id="BYZ-38-t0r" customClass="ViewController" customModule="Cheetah_Download_Manager" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController id="BYZ-38-t0r" customClass="ViewController" customModule="Cheetah" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="8bC-Xf-vdC">
                         <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -121,7 +121,7 @@
                                 <rect key="frame" x="122.66666666666669" y="65" width="130" height="130"/>
                                 <subviews>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0%" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="hFV-cf-kcG">
-                                        <rect key="frame" x="50.333333333333329" y="51.666666666666671" width="29" height="27"/>
+                                        <rect key="frame" x="48.333333333333329" y="52.666666666666664" width="33" height="24.666666666666664"/>
                                         <fontDescription key="fontDescription" name="DINPro-Medium" family="DINPro" pointSize="21"/>
                                         <color key="textColor" red="0.99999600649999998" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                         <nil key="highlightedColor"/>
@@ -197,7 +197,7 @@
         <!--Purchase View Controller-->
         <scene sceneID="8Ol-aD-aD0">
             <objects>
-                <viewController storyboardIdentifier="license" useStoryboardIdentifierAsRestorationIdentifier="YES" id="tc6-UZ-mBV" customClass="PurchaseViewController" customModule="Cheetah_Download_Manager" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="license" useStoryboardIdentifierAsRestorationIdentifier="YES" id="tc6-UZ-mBV" customClass="PurchaseViewController" customModule="Cheetah" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="4aD-IF-tTb">
                         <rect key="frame" x="0.0" y="0.0" width="375" height="1000"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -212,7 +212,7 @@
                                                 <rect key="frame" x="0.0" y="0.0" width="375" height="1000"/>
                                             </imageView>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="rwi-cb-tL4">
-                                                <rect key="frame" x="0.0" y="397" width="375" height="77"/>
+                                                <rect key="frame" x="0.0" y="373.66666666666669" width="375" height="77"/>
                                                 <constraints>
                                                     <constraint firstAttribute="width" secondItem="rwi-cb-tL4" secondAttribute="height" multiplier="375:77" id="Ces-JQ-GxE"/>
                                                 </constraints>
@@ -222,7 +222,7 @@
                                                 </connections>
                                             </button>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="0hz-T0-JH2">
-                                                <rect key="frame" x="77" y="567" width="221" height="50"/>
+                                                <rect key="frame" x="77" y="543.66666666666663" width="221" height="50"/>
                                                 <constraints>
                                                     <constraint firstAttribute="width" secondItem="0hz-T0-JH2" secondAttribute="height" multiplier="221:50" id="pKN-3X-F9h"/>
                                                 </constraints>
@@ -232,7 +232,7 @@
                                                 </connections>
                                             </button>
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text=" برای خرید یا فعالسازی لایسنس خریداری شده از دکمه های زیر استفاده کنید" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" minimumScaleFactor="0.80000000000000004" translatesAutoresizingMaskIntoConstraints="NO" id="Va1-do-Bce">
-                                                <rect key="frame" x="25" y="250" width="325" height="70"/>
+                                                <rect key="frame" x="25" y="249.99999999999997" width="325" height="46.666666666666657"/>
                                                 <fontDescription key="fontDescription" name="IranianSans" family="Iranian Sans" pointSize="20"/>
                                                 <color key="textColor" red="0.99999600649999998" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                 <nil key="highlightedColor"/>
@@ -240,7 +240,7 @@
                                                 <size key="shadowOffset" width="0.0" height="0.0"/>
                                             </label>
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="نکات مهم :" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" minimumScaleFactor="0.80000001192092896" translatesAutoresizingMaskIntoConstraints="NO" id="XRh-Ss-hlg">
-                                                <rect key="frame" x="25" y="625" width="325" height="25.666666666666629"/>
+                                                <rect key="frame" x="25" y="601.66666666666663" width="325" height="25.666666666666629"/>
                                                 <fontDescription key="fontDescription" name="IranianSans" family="Iranian Sans" pointSize="22"/>
                                                 <color key="textColor" red="0.99999600649999998" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                 <nil key="highlightedColor"/>
@@ -248,7 +248,7 @@
                                                 <size key="shadowOffset" width="0.0" height="0.0"/>
                                             </label>
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" minimumScaleFactor="0.80000001192092896" translatesAutoresizingMaskIntoConstraints="NO" id="IeM-B0-x3s">
-                                                <rect key="frame" x="8" y="780.33333333333337" width="359" height="84"/>
+                                                <rect key="frame" x="8" y="736" width="359" height="63"/>
                                                 <string key="text"> ✿ برای اطلاع از کد های تخفیف فعال و برای هرگونه سوال مشکل و پیشنهاد به کانال ما و ایدی ما در تلگرام مراجعه کنید.ایمیل ما : support@cheetateam.ir</string>
                                                 <fontDescription key="fontDescription" name="IranianSans" family="Iranian Sans" pointSize="18"/>
                                                 <color key="textColor" red="0.99999600649999998" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
@@ -257,12 +257,12 @@
                                                 <size key="shadowOffset" width="0.0" height="0.0"/>
                                             </label>
                                             <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="ایمیل خود را وارد کنید" textAlignment="center" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="JxN-Ti-fqh">
-                                                <rect key="frame" x="8" y="355" width="359" height="34"/>
+                                                <rect key="frame" x="8" y="331.66666666666669" width="359" height="34"/>
                                                 <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                                 <textInputTraits key="textInputTraits" returnKeyType="done" textContentType="email"/>
                                             </textField>
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" minimumScaleFactor="0.80000001192092896" translatesAutoresizingMaskIntoConstraints="NO" id="lcA-8M-tcC">
-                                                <rect key="frame" x="8" y="667.33333333333337" width="359" height="84"/>
+                                                <rect key="frame" x="8" y="644" width="359" height="63"/>
                                                 <string key="text"> ✿  لایسنس خریداری شده متعلق به شماست و برای همیشه فعال خواهد بود. در زمان حذف اپلیکیشن لایسنس خود را جدا کنید تا بتوانید دوباره فعال کنید</string>
                                                 <fontDescription key="fontDescription" name="IranianSans" family="Iranian Sans" pointSize="18"/>
                                                 <color key="textColor" red="0.99999600649999998" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
@@ -271,7 +271,7 @@
                                                 <size key="shadowOffset" width="0.0" height="0.0"/>
                                             </label>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Xjg-4K-Inc">
-                                                <rect key="frame" x="0.0" y="482" width="375" height="77"/>
+                                                <rect key="frame" x="0.0" y="458.66666666666669" width="375" height="77.000000000000057"/>
                                                 <constraints>
                                                     <constraint firstAttribute="width" secondItem="Xjg-4K-Inc" secondAttribute="height" multiplier="375:77" id="GDW-bM-Mfe"/>
                                                 </constraints>
@@ -349,7 +349,7 @@
         <!--Walkthrough View Controller-->
         <scene sceneID="tiK-eq-vpc">
             <objects>
-                <viewController restorationIdentifier="master" storyboardIdentifier="master" id="ha3-Cz-dG1" customClass="BWWalkthroughViewController" customModule="Cheetah_Download_Manager" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController restorationIdentifier="master" storyboardIdentifier="master" id="ha3-Cz-dG1" customClass="BWWalkthroughViewController" customModule="Cheetah" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" restorationIdentifier="master" id="PgI-V6-S1Q">
                         <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -400,7 +400,7 @@
         <!--Walkthrough Page View Controller-->
         <scene sceneID="k59-5U-qxs">
             <objects>
-                <viewController restorationIdentifier="1" storyboardIdentifier="1" id="iVh-gs-0ym" customClass="BWWalkthroughPageViewController" customModule="Cheetah_Download_Manager" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController restorationIdentifier="1" storyboardIdentifier="1" id="iVh-gs-0ym" customClass="BWWalkthroughPageViewController" customModule="Cheetah" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" restorationIdentifier="1" id="U2R-x6-IIi">
                         <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -412,7 +412,7 @@
                                 </constraints>
                             </imageView>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" minimumScaleFactor="0.5" translatesAutoresizingMaskIntoConstraints="NO" id="20r-l8-Qlk">
-                                <rect key="frame" x="16" y="412" width="343" height="167.66666666666663"/>
+                                <rect key="frame" x="16" y="412" width="343" height="149.33333333333337"/>
                                 <string key="text"> چیتا نام سریعترین و منحصر به فردترین دانلود منیجر سیستم عامل iOS است  که در خلل وجود دانلود منیجر قدرتمند وظیفه دانلود هر مدل فایلی رو به عهده میگیره چیتا میتونه به راحتی با خیال راحت تمامی فایل های شمارو دانلود کنه با قابلیت resume  اون به راحتی فایل های حجیم را دانلود کرده و لذت ببرید                                                                                                                                                                                                                                                               پس از دانلود فیلم و عکس و بازی و ... و دخیره اونا توی یه محیط امن لذت ببرید!</string>
                                 <fontDescription key="fontDescription" name="IranianSans" family="Iranian Sans" pointSize="16"/>
                                 <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
@@ -440,7 +440,7 @@
         <!--Walkthrough Page View Controller-->
         <scene sceneID="har-HM-T1N">
             <objects>
-                <viewController restorationIdentifier="2" storyboardIdentifier="2" id="PtX-La-7CD" customClass="BWWalkthroughPageViewController" customModule="Cheetah_Download_Manager" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController restorationIdentifier="2" storyboardIdentifier="2" id="PtX-La-7CD" customClass="BWWalkthroughPageViewController" customModule="Cheetah" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" restorationIdentifier="2" id="wWV-a1-Z49">
                         <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -466,7 +466,7 @@
         <!--Walkthrough Page View Controller-->
         <scene sceneID="Rpe-N4-hPg">
             <objects>
-                <viewController restorationIdentifier="3" storyboardIdentifier="3" id="HXM-db-jIl" customClass="BWWalkthroughPageViewController" customModule="Cheetah_Download_Manager" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController restorationIdentifier="3" storyboardIdentifier="3" id="HXM-db-jIl" customClass="BWWalkthroughPageViewController" customModule="Cheetah" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" restorationIdentifier="3" id="Not-Kt-FxQ">
                         <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -505,7 +505,7 @@
         <!--Walkthrough Page View Controller-->
         <scene sceneID="XgU-hx-wNx">
             <objects>
-                <viewController restorationIdentifier="4" storyboardIdentifier="4" id="BLc-8b-kbY" customClass="BWWalkthroughPageViewController" customModule="Cheetah_Download_Manager" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController restorationIdentifier="4" storyboardIdentifier="4" id="BLc-8b-kbY" customClass="BWWalkthroughPageViewController" customModule="Cheetah" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="rNa-ki-eHb">
                         <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -544,7 +544,7 @@
         <!--Setting View Controller-->
         <scene sceneID="549-zt-uOt">
             <objects>
-                <viewController storyboardIdentifier="setting" useStoryboardIdentifierAsRestorationIdentifier="YES" id="wwU-nb-OlP" customClass="SettingViewController" customModule="Cheetah_Download_Manager" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="setting" useStoryboardIdentifierAsRestorationIdentifier="YES" id="wwU-nb-OlP" customClass="SettingViewController" customModule="Cheetah" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="13I-fF-UE0">
                         <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -562,13 +562,13 @@
                                         </connections>
                                     </button>
                                     <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Dez-fM-HTZ">
-                                        <rect key="frame" x="9" y="45" width="352" height="200"/>
+                                        <rect key="frame" x="9" y="45" width="352" height="141.33333333333334"/>
                                         <subviews>
                                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="37" translatesAutoresizingMaskIntoConstraints="NO" id="qxE-pK-eeG">
-                                                <rect key="frame" x="0.0" y="0.0" width="289" height="200"/>
+                                                <rect key="frame" x="0.0" y="0.0" width="292.66666666666669" height="141.33333333333334"/>
                                                 <subviews>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Download in Background" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumScaleFactor="0.5" translatesAutoresizingMaskIntoConstraints="NO" id="s8p-iV-PJD">
-                                                        <rect key="frame" x="10" y="0.0" width="269" height="23.666666666666668"/>
+                                                        <rect key="frame" x="10" y="0.0" width="272.66666666666669" height="24"/>
                                                         <constraints>
                                                             <constraint firstAttribute="width" secondItem="s8p-iV-PJD" secondAttribute="height" multiplier="263:23" id="atI-wa-RNM"/>
                                                         </constraints>
@@ -577,7 +577,7 @@
                                                         <nil key="highlightedColor"/>
                                                     </label>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Notify me on success or failure" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumScaleFactor="0.5" translatesAutoresizingMaskIntoConstraints="NO" id="SMY-4Y-RWa">
-                                                        <rect key="frame" x="10" y="60.666666666666693" width="269" height="22.333333333333336"/>
+                                                        <rect key="frame" x="10" y="60.999999999999993" width="272.66666666666669" height="22.666666666666664"/>
                                                         <constraints>
                                                             <constraint firstAttribute="width" secondItem="SMY-4Y-RWa" secondAttribute="height" multiplier="263:22" id="Y8Q-2s-Urp"/>
                                                         </constraints>
@@ -586,7 +586,7 @@
                                                         <nil key="highlightedColor"/>
                                                     </label>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Start next after one finished" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumScaleFactor="0.5" translatesAutoresizingMaskIntoConstraints="NO" id="eAb-QT-alW">
-                                                        <rect key="frame" x="10" y="119.99999999999999" width="269" height="20.333333333333329"/>
+                                                        <rect key="frame" x="10" y="120.6666666666667" width="272.66666666666669" height="20.666666666666671"/>
                                                         <constraints>
                                                             <constraint firstAttribute="width" secondItem="eAb-QT-alW" secondAttribute="height" multiplier="263:20" id="Ayf-yu-YCk"/>
                                                         </constraints>
@@ -594,8 +594,8 @@
                                                         <nil key="textColor"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
-                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Resume Feature" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumScaleFactor="0.5" translatesAutoresizingMaskIntoConstraints="NO" id="p9v-z9-sWM">
-                                                        <rect key="frame" x="10" y="177.33333333333331" width="269" height="22.666666666666657"/>
+                                                    <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Resume Feature" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumScaleFactor="0.5" translatesAutoresizingMaskIntoConstraints="NO" id="p9v-z9-sWM">
+                                                        <rect key="frame" x="10" y="141.33333333333331" width="272.66666666666669" height="22.666666666666657"/>
                                                         <constraints>
                                                             <constraint firstAttribute="width" secondItem="p9v-z9-sWM" secondAttribute="height" multiplier="263:22" id="y8w-kC-oU8"/>
                                                         </constraints>
@@ -616,10 +616,10 @@
                                                 </constraints>
                                             </stackView>
                                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="28" translatesAutoresizingMaskIntoConstraints="NO" id="w2F-dx-WrY">
-                                                <rect key="frame" x="289" y="0.0" width="63" height="200"/>
+                                                <rect key="frame" x="292.66666666666669" y="0.0" width="59.333333333333314" height="141.33333333333334"/>
                                                 <subviews>
                                                     <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="ubw-i9-Etf">
-                                                        <rect key="frame" x="7" y="0.0" width="51" height="31"/>
+                                                        <rect key="frame" x="7" y="0.0" width="47.333333333333336" height="28.666666666666668"/>
                                                         <constraints>
                                                             <constraint firstAttribute="width" secondItem="ubw-i9-Etf" secondAttribute="height" multiplier="49:31" id="HFw-gH-zSh"/>
                                                         </constraints>
@@ -629,7 +629,7 @@
                                                         </connections>
                                                     </switch>
                                                     <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="mCL-At-vUl">
-                                                        <rect key="frame" x="7" y="59" width="51" height="30"/>
+                                                        <rect key="frame" x="7" y="56.666666666666686" width="47.333333333333336" height="28"/>
                                                         <constraints>
                                                             <constraint firstAttribute="width" secondItem="mCL-At-vUl" secondAttribute="height" multiplier="49:30" id="H08-0a-V90"/>
                                                         </constraints>
@@ -639,7 +639,7 @@
                                                         </connections>
                                                     </switch>
                                                     <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="ELL-6t-Zch">
-                                                        <rect key="frame" x="7" y="117" width="51" height="31"/>
+                                                        <rect key="frame" x="7" y="112.66666666666669" width="47.333333333333336" height="28.666666666666657"/>
                                                         <constraints>
                                                             <constraint firstAttribute="width" secondItem="ELL-6t-Zch" secondAttribute="height" multiplier="49:31" id="WsT-IQ-m6q"/>
                                                         </constraints>
@@ -648,8 +648,8 @@
                                                             <action selector="tapNextSwitch:" destination="wwU-nb-OlP" eventType="valueChanged" id="KGn-px-luy"/>
                                                         </connections>
                                                     </switch>
-                                                    <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="tqo-6N-o1g">
-                                                        <rect key="frame" x="7" y="176" width="51" height="24"/>
+                                                    <switch hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="tqo-6N-o1g">
+                                                        <rect key="frame" x="29.666666666666629" y="141.33333333333331" width="2" height="0.0"/>
                                                         <constraints>
                                                             <constraint firstAttribute="width" secondItem="tqo-6N-o1g" secondAttribute="height" multiplier="49:24" id="Wcc-Nm-aJd"/>
                                                         </constraints>
@@ -671,7 +671,7 @@
                                         </subviews>
                                     </stackView>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="7PG-AJ-JV8">
-                                        <rect key="frame" x="8" y="255" width="353" height="34"/>
+                                        <rect key="frame" x="8" y="196.33333333333331" width="353" height="34"/>
                                         <state key="normal" title="جداسازی لایسنس">
                                             <color key="titleColor" red="0.0" green="0.47843137250000001" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                         </state>
@@ -680,7 +680,7 @@
                                         </connections>
                                     </button>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="xHM-KA-1Md">
-                                        <rect key="frame" x="74" y="289" width="221" height="50"/>
+                                        <rect key="frame" x="74" y="230.33333333333331" width="221" height="50"/>
                                         <constraints>
                                             <constraint firstAttribute="width" secondItem="xHM-KA-1Md" secondAttribute="height" multiplier="221:50" id="Cx1-kS-eJY"/>
                                         </constraints>
@@ -754,7 +754,7 @@
         <!--Extract Table View Controller-->
         <scene sceneID="dge-fc-Zfo">
             <objects>
-                <tableViewController storyboardIdentifier="extract" useStoryboardIdentifierAsRestorationIdentifier="YES" id="F4m-vS-pO7" customClass="ExtractTableViewController" customModule="Cheetah_Download_Manager" customModuleProvider="target" sceneMemberID="viewController">
+                <tableViewController storyboardIdentifier="extract" useStoryboardIdentifierAsRestorationIdentifier="YES" id="F4m-vS-pO7" customClass="ExtractTableViewController" customModule="Cheetah" customModuleProvider="target" sceneMemberID="viewController">
                     <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" id="zjs-0v-R9c">
                         <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -782,7 +782,7 @@
         <!--Table View Controller-->
         <scene sceneID="Ah4-jo-E5q">
             <objects>
-                <tableViewController storyboardIdentifier="youtube" useStoryboardIdentifierAsRestorationIdentifier="YES" id="exK-5T-SaN" customClass="TableViewController" customModule="Cheetah_Download_Manager" customModuleProvider="target" sceneMemberID="viewController">
+                <tableViewController storyboardIdentifier="youtube" useStoryboardIdentifierAsRestorationIdentifier="YES" id="exK-5T-SaN" customClass="TableViewController" customModule="Cheetah" customModuleProvider="target" sceneMemberID="viewController">
                     <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" id="O0g-cK-O7o">
                         <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -810,7 +810,7 @@
         <!--Web Kit View Controller-->
         <scene sceneID="WmX-VI-Lek">
             <objects>
-                <viewController storyboardIdentifier="rjw" id="Mex-YC-giv" customClass="RJWebKitViewController" customModule="Cheetah_Download_Manager" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="rjw" id="Mex-YC-giv" customClass="RJWebKitViewController" customModule="Cheetah" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="qBD-5F-Sze">
                         <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>

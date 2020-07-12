@@ -48,7 +48,8 @@ class TableViewController: UITableViewController {
         let cell = tableView.dequeueReusableCell(withIdentifier: "cell2", for: indexPath)
         let fileSize = dataModel[indexPath.row].filesize
         let readableFileSize = Units(bytes: fileSize ?? 0).getReadableUnit()
-        cell.textLabel?.text =  dataModel[indexPath.row].formatNote + " - \(readableFileSize)"
+        cell.textLabel?.text =  dataModel[indexPath.row].format
+            + " - \(readableFileSize) - \(dataModel[indexPath.row].ext.rawValue)"
         cell.textLabel?.textAlignment = .center
         // Configure the cell...
         return cell
@@ -59,6 +60,7 @@ class TableViewController: UITableViewController {
     
     override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         let link:[String: String] = ["link": dataModel[indexPath.row].url]
+        UserDefaults.standard.set(dataModel[indexPath.row].ext.rawValue, forKey: dataModel[indexPath.row].url)
         NotificationCenter.default.post(name: NSNotification.Name(rawValue: "youtube"), object: nil, userInfo: link)
   
         

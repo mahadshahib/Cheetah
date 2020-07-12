@@ -25,10 +25,10 @@ class PurchaseViewController: UIViewController  , UITextFieldDelegate {
     
     @objc func payment(notification: NSNotification){
         //load data here
-      sucessfulPayment()
+        sucessfulPayment()
         
     }
-
+    
     
     
     @IBOutlet weak var emailTextField: UITextField!
@@ -36,10 +36,10 @@ class PurchaseViewController: UIViewController  , UITextFieldDelegate {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-  
-       
         
-          NotificationCenter.default.addObserver(self, selector: #selector(payment(notification:)), name: NSNotification.Name(rawValue: "load"), object: nil)
+        
+        
+        NotificationCenter.default.addObserver(self, selector: #selector(payment(notification:)), name: NSNotification.Name(rawValue: "load"), object: nil)
         self.hideKeyboardWhenTappedAround()
         
         
@@ -88,54 +88,60 @@ class PurchaseViewController: UIViewController  , UITextFieldDelegate {
                     
                 }
                 else {
-                
+                    
                     if self.isValidEmail(testStr: self.emailTextField.text!) == true  {
                         self.defualts.set(self.emailTextField.text!, forKey: "userEmail")
-                         let alert = SCLAlertView()
+                        let alert = SCLAlertView()
+                        
+                        //                        // MARK: - SibChe
                         //
-                        /*
-                        self.me2.whereKey("sibcheVar", contains: "sibcheVar")
-                        self.me2.findObjectsInBackground { (object, error) in
-                               let objectt = object![0] as PFObject
-                            self.sibcheVar = objectt["statebool"] as! Bool
-                       
-                        if self.sibcheVar == false {
+                        //                        self.me2.whereKey("sibcheVar", contains: "sibcheVar")
+                        //                        self.me2.findObjectsInBackground { (object, error) in
+                        //                               let objectt = object![0] as PFObject
+                        //                            self.sibcheVar = objectt["statebool"] as! Bool
+                        //
+                        //                        if self.sibcheVar == false {
+                        //                        alert.addButton("پرداخت با زرین پال") {
+                        //                              let cheetaurl = URL.init(string: "https://cheetateam.ir/cheeta.php?Code=\(self.emailTextField.text!)")
+                        //
+                        //                                                       if UIApplication.shared.canOpenURL(cheetaurl!) {
+                        //                                                           UIApplication.shared.open(cheetaurl!)
+                        //
+                        //                                                       } else {
+                        //                                                           // Telegram is not installed.
+                        //                                                           UIApplication.shared.open(cheetaurl!)
+                        //                                                       }
+                        //                            }
+                        //
+                        //                        }
+                        //                        if self.sibcheVar == true {
+                        //                        alert.addButton("پرداخت با سیبجه") {
+                        //
+                        //                            self.sibchePurchase()
+                        //                                          }
+                        //
+                        //                        }
+                        //                         alert.showNotice("خرید", subTitle: "خرید لایسنس دانلود منیجر چیتا")
+                        //                        }
+                        //
+                        //
+                        
+                        // MARK: - ZarinPal
+                        
                         alert.addButton("پرداخت با زرین پال") {
-                              let cheetaurl = URL.init(string: "https://cheetateam.ir/cheeta.php?Code=\(self.emailTextField.text!)")
-                                                       
-                                                       if UIApplication.shared.canOpenURL(cheetaurl!) {
-                                                           UIApplication.shared.open(cheetaurl!)
-                                                           
-                                                       } else {
-                                                           // Telegram is not installed.
-                                                           UIApplication.shared.open(cheetaurl!)
-                                                       }
+                            let cheetaurl = URL.init(string: "https://cheetateam.ir/cheeta.php?Code=\(self.emailTextField.text!)")
+                            
+                            if UIApplication.shared.canOpenURL(cheetaurl!) {
+                                UIApplication.shared.open(cheetaurl!)
+                                
+                            } else {
+                                // Telegram is not installed.
+                                UIApplication.shared.open(cheetaurl!)
                             }
-                            
                         }
-                        if self.sibcheVar == true {
-                        alert.addButton("پرداخت با سیبجه") {
-                            
-                            self.sibchePurchase()
-                                          }
                         
-                        }
-                         alert.showNotice("خرید", subTitle: "خرید لایسنس دانلود منیجر چیتا")
-                        }//
-                        */
                         
-                        alert.addButton("پرداخت با زرین پال") {
-                                             let cheetaurl = URL.init(string: "https://cheetateam.ir/cheeta.php?Code=\(self.emailTextField.text!)")
-                                                                      
-                                                                      if UIApplication.shared.canOpenURL(cheetaurl!) {
-                                                                          UIApplication.shared.open(cheetaurl!)
-                                                                          
-                                                                      } else {
-                                                                          // Telegram is not installed.
-                                                                          UIApplication.shared.open(cheetaurl!)
-                                                                      }
-                                           }
-                         alert.showNotice("خرید", subTitle: "خرید لایسنس دانلود منیجر چیتا")
+                        alert.showNotice("خرید", subTitle: "خرید لایسنس دانلود منیجر چیتا")
                         
                     }
                     else {
@@ -155,39 +161,8 @@ class PurchaseViewController: UIViewController  , UITextFieldDelegate {
         }
         
     }
-    /*
-     @IBAction func deActiveButton(_ sender: Any) {
-     ProgressHUD.show()
-     self.view.isUserInteractionEnabled = false
-     if isValidEmail(testStr: emailTextField.text!) == true {
-     db.collection("Cheetah").document(emailTextField.text!).getDocument { (document, error) in
-     ProgressHUD.dismiss()
-     self.view.isUserInteractionEnabled = true
-     if let document = document, document.exists {
-     let dataDescription = document.data() as! [String : String]
-     if dataDescription["resetCode"] == self.resetTextField.text {
-     
-     self.db.collection("Cheetah").document(self.emailTextField.text!).updateData(["state" : "DeActive"])
-     SCLAlertView().showSuccess("موفق", subTitle: "لایسنس شما ریست شد از دکمه فعالسازی مجدد استفاده کنید")
-     }
-     else {
-     SCLAlertView().showError("ناموفق", subTitle: "کد لایسنس اشتباه است")
-     }
-     } else {
-     SCLAlertView().showError("ناموفق", subTitle: "لایسنسی برای این ایمیل ثبت نشده")
-     }
-     }
-     }
-     else {
-     ProgressHUD.dismiss()
-     self.view.isUserInteractionEnabled = true
-     SCLAlertView().showError("ناموفق", subTitle: "ایمیل را به صورت صحیح وارد کنید")
-     }
-     
-     
-     
-     }
-     */
+    
+    
     @IBAction func reButton(_ sender: Any) {
         checkLicense()
         
@@ -216,15 +191,15 @@ class PurchaseViewController: UIViewController  , UITextFieldDelegate {
     
     func sibchePurchase() {
         SibcheStoreKit.purchasePackage("cheetahxx") { (isSuccessful, error, purchasePackage) in
-          // Your block code for handling of purchase callback
+            // Your block code for handling of purchase callback
             if isSuccessful == true {
-                   self.sucessfulPayment()
-               }
-               else {
-                    SCLAlertView().showError("خرید ناموفق", subTitle:  "تراکنش انجام نشد . اگر از قیمت رضایت ندارید برای دریافت کد های تخفیف جذاب به کانال ما مراجعه کنید!")
-               }
+                self.sucessfulPayment()
+            }
+            else {
+                SCLAlertView().showError("خرید ناموفق", subTitle:  "تراکنش انجام نشد . اگر از قیمت رضایت ندارید برای دریافت کد های تخفیف جذاب به کانال ما مراجعه کنید!")
+            }
         }
-
+        
     }
     
     
@@ -239,32 +214,32 @@ class PurchaseViewController: UIViewController  , UITextFieldDelegate {
                 self.view.isUserInteractionEnabled = true
                 if error == nil && object?.isEmpty == false {
                     self.defualts.set(true, forKey: "buy")
-                                                self.defualts.set(true, forKey: "licenseState")
-                                                self.defualts.set(self.emailTextField.text!, forKey: "userEmail")
-                                                self.dismiss(animated: true, completion: nil)
+                    self.defualts.set(true, forKey: "licenseState")
+                    self.defualts.set(self.emailTextField.text!, forKey: "userEmail")
+                    self.dismiss(animated: true, completion: nil)
                     let object = object![0] as PFObject
                     /*
-                    if object["state"] as! String == "DeActive" {
-                        
-                        object["state"] = "Active"
-                        object.saveInBackground(block: { (state, error) in
-                            if state == true {
-                             //   self.defualts.set(true, forKey: "buy")
-                            //  self.defualts.set(true, forKey: "licenseState")
-                              //  self.defualts.set(self.emailTextField.text!, forKey: "userEmail")
-                             //   self.dismiss(animated: true, completion: nil)
-                            }
-                            else {
-                                SCLAlertView().showError("ناموفق", subTitle: "از اتصال اینترنت خود اطمینان حاصل کنید و دوباره امتحان کنید")
-                            }
-                        })
-                        
-                        
-                    }
-                    else {
-                        SCLAlertView().showError("ناموفق", subTitle: "لایسنس روی دستگاه دیگری فعال است")
-                    }
-                    */
+                     if object["state"] as! String == "DeActive" {
+                     
+                     object["state"] = "Active"
+                     object.saveInBackground(block: { (state, error) in
+                     if state == true {
+                     //   self.defualts.set(true, forKey: "buy")
+                     //  self.defualts.set(true, forKey: "licenseState")
+                     //  self.defualts.set(self.emailTextField.text!, forKey: "userEmail")
+                     //   self.dismiss(animated: true, completion: nil)
+                     }
+                     else {
+                     SCLAlertView().showError("ناموفق", subTitle: "از اتصال اینترنت خود اطمینان حاصل کنید و دوباره امتحان کنید")
+                     }
+                     })
+                     
+                     
+                     }
+                     else {
+                     SCLAlertView().showError("ناموفق", subTitle: "لایسنس روی دستگاه دیگری فعال است")
+                     }
+                     */
                     
                     
                     
@@ -321,7 +296,7 @@ class PurchaseViewController: UIViewController  , UITextFieldDelegate {
             alertView.showSuccess("تراکنش موفق", subTitle: "خرید با موفقیت انجام شد ‌")
             
         }
-
+        
     }
     override func motionEnded(_ motion: UIEvent.EventSubtype, with event: UIEvent?) {
         let alert = SCLAlertView()

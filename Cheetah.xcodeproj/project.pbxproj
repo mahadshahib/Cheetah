@@ -40,7 +40,7 @@
 		0C16986F212B503F0080DF90 /* Cheetah.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Cheetah.entitlements; sourceTree = "<group>"; };
 		0C1B020D213A286600C7628C /* BWWalkthroughPageViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BWWalkthroughPageViewController.swift; sourceTree = "<group>"; };
 		0C1B020E213A286600C7628C /* BWWalkthroughViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BWWalkthroughViewController.swift; sourceTree = "<group>"; };
-		0C1E2AB621110AD000A54CCA /* Cheetah Download Manager.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Cheetah Download Manager.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		0C1E2AB621110AD000A54CCA /* Cheetah.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Cheetah.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		0C1E2AB921110AD000A54CCA /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		0C1E2ABB21110AD000A54CCA /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
 		0C1E2ABE21110AD000A54CCA /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
@@ -90,7 +90,7 @@
 		0C1E2AB721110AD000A54CCA /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				0C1E2AB621110AD000A54CCA /* Cheetah Download Manager.app */,
+				0C1E2AB621110AD000A54CCA /* Cheetah.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -163,7 +163,7 @@
 			);
 			name = Cheetah;
 			productName = Cheetah;
-			productReference = 0C1E2AB621110AD000A54CCA /* Cheetah Download Manager.app */;
+			productReference = 0C1E2AB621110AD000A54CCA /* Cheetah.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -430,7 +430,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = sibche;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 7NP3Y7VEZ3;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = Cheetah/Info.plist;
@@ -439,9 +439,9 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 2.9.2;
+				MARKETING_VERSION = 3.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.mamadshahib.Cheetah;
-				PRODUCT_NAME = "Cheetah Download Manager";
+				PRODUCT_NAME = Cheetah;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -455,7 +455,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = sibche;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 7NP3Y7VEZ3;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = Cheetah/Info.plist;
@@ -464,9 +464,9 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 2.9.2;
+				MARKETING_VERSION = 3.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.mamadshahib.Cheetah;
-				PRODUCT_NAME = "Cheetah Download Manager";
+				PRODUCT_NAME = Cheetah;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";

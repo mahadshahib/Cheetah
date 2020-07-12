@@ -45,16 +45,7 @@ let defualts = UserDefaults.standard
         
         
         
-        let state = defualts.bool(forKey: "backState")
-        print(state)
-        if state == true {
-     let filePath = Bundle.main.path(forResource: "20", ofType: "mp3")
-    
-            let url = URL(fileURLWithPath: filePath!)
-            
-                //  playUsingAVPlayer(url: url)
-        }
-        
+
         return true
     }
     func saveInstallationObject(){
@@ -83,6 +74,16 @@ let defualts = UserDefaults.standard
     func applicationDidEnterBackground(_ application: UIApplication) {
         // Use this method to release shared resources, save user data, invalidate timers, and store enough application state information to restore your application to its current state in case it is terminated later.
         // If your application supports background execution, this method is called instead of applicationWillTerminate: when the user quits.
+            let state = defualts.bool(forKey: "backState")
+            print(state)
+            if state == true {
+         let filePath = Bundle.main.path(forResource: "20", ofType: "mp3")
+        
+                let url = URL(fileURLWithPath: filePath!)
+                
+                      playUsingAVPlayer(url: url)
+            }
+            
        
     }
 

@@ -18,9 +18,4 @@ pod 'FittedSheets'
 pod 'FileExplorer'
 pod 'SibcheStoreKit', '~> 3.0'
 
-
-
-
-
-
 end

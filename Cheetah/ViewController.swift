@@ -15,7 +15,7 @@ import UserNotifications
 import SystemConfiguration
 import FittedSheets
 import FileExplorer
-
+import MobileCoreServices
 
 
 class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDelegate, URLSessionDownloadDelegate , UITableViewDelegate , UITableViewDataSource , SwipeTableViewCellDelegate , BWWalkthroughViewControllerDelegate  {
@@ -57,8 +57,14 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
         if let name = fileName {
             if  let filePath = self.documentsURL?.appendingPathComponent(name) {
                 do {
-                    
+                        if let ext = UserDefaults.standard.string(forKey: downloadTask.originalRequest?.url?.absoluteString ?? "") {
+                            try FileManager.default.moveItem(at: location, to: filePath.appendingPathExtension(ext))
+                            UserDefaults.standard.set(nil, forKey: downloadTask.originalRequest?.url?.absoluteString ?? "")
+                        }
+                     else {
                     try FileManager.default.moveItem(at: location, to: filePath)
+                    
+                    }
                 }
                     
                 catch let error as NSError {
@@ -1004,3 +1010,5 @@ extension FileManager {
         }
     }
 }
+
+
