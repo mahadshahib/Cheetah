@@ -28,32 +28,17 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
     let fileManager = FileManager.default
     let documentsURL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first
     var taskName = ""
-    lazy var session: URLSession = {
-        let config = URLSessionConfiguration.background(withIdentifier: "cheetaback")
-        config.isDiscretionary = true
-        config.sessionSendsLaunchEvents = true
-        return URLSession(configuration: config, delegate: self, delegateQueue: nil)
-    }()
+    var session: URLSession?
     var task: URLSessionDownloadTask?
     
-    
-    func urlSessionDidFinishEvents(forBackgroundURLSession session: URLSession) {
-        DispatchQueue.main.async {
-            guard let appDelegate = UIApplication.shared.delegate as? AppDelegate,
-                let backgroundCompletionHandler =
-                appDelegate.backgroundSessionCompletionHandler else {
-                    return
-            }
-            backgroundCompletionHandler()
-        }
-    }
+
     
     func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {
         
         self.downloadState = false
         self.Timeer?.invalidate()
         let fileName = downloadTask.response?.suggestedFilename
-        
+       
         if let name = fileName {
             if  let filePath = self.documentsURL?.appendingPathComponent(name) {
                 do {
@@ -273,15 +258,23 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
     override func viewDidLoad() {
         super.viewDidLoad()
         
+        
+        
+        
+           let config = URLSessionConfiguration.default
+           config.isDiscretionary = true
+           config.sessionSendsLaunchEvents = true
+           session = URLSession(configuration: config, delegate: self, delegateQueue: nil)
+        
+        
+        
+        
         NotificationCenter.default.addObserver(self, selector: #selector(youtubeList), name: NSNotification.Name(rawValue: "youtube"), object: nil)
         NotificationCenter.default.addObserver(self,selector: #selector(self.mlinkCame),name: NSNotification.Name(rawValue: "reload"),object: nil)
         NotificationCenter.default.addObserver(self,selector: #selector(self.rjAddLink(notification:)),name: NSNotification.Name(rawValue: "rjWebReload"),object: nil)
         
         secondView.addSubview(progressCircle)
-        
-        let configuration = URLSessionConfiguration.background(withIdentifier: "com.mahadshahib.cheetah.background")
-        session  = URLSession(configuration: configuration, delegate: self, delegateQueue: nil)
-        //
+    
         
         
         
@@ -582,7 +575,7 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
     // MARK: -  2 Functional Buttons Start and Pause
     
     @IBAction func tapStartButton(_ sender: Any) {
-        
+    
         
         if isNetworkReachable() == true {
             print("1")
@@ -623,7 +616,7 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
         startButton.isHidden = true
         if a == nil && onPause == false {
             task?.cancel()
-            task = session.downloadTask(with: URL(string: Data[0] as String)!)
+            task = session?.downloadTask(with: URL(string: Data[0] as String)!)
             task?.resume()
             downloadState = true
             pauseButton.isHidden = false
@@ -635,7 +628,7 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
         }
         else {
             task?.cancel()
-            task = session.downloadTask(withResumeData: a!)
+            task = session?.downloadTask(withResumeData: a!)
             task?.resume()
             downloadState = true
             pauseButton.isHidden = false

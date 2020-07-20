@@ -18,7 +18,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate  {
 let defualts = UserDefaults.standard
     var window: UIWindow?
     var audioPlayer : AVAudioPlayer?
- var backgroundSessionCompletionHandler: (() -> Void)?
+ 
 
 
 
@@ -120,12 +120,6 @@ let defualts = UserDefaults.standard
     }
         SibcheStoreKit.open(url, options: options)
          return true
-    }
-
-    func application(_ application: UIApplication,
-                     handleEventsForBackgroundURLSession handleEventsForBackgroundURLSessionidentifier: String,
-                     completionHandler: @escaping () -> Void) {
-      backgroundSessionCompletionHandler = completionHandler
     }
     
 
