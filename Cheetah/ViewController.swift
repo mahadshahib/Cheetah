@@ -616,6 +616,7 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
         startButton.isHidden = true
         if a == nil && onPause == false {
             task?.cancel()
+            
             task = session?.downloadTask(with: URL(string: Data[0] as String)!)
             task?.resume()
             downloadState = true

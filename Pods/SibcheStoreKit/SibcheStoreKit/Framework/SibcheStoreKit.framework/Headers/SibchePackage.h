@@ -21,6 +21,9 @@ NS_ASSUME_NONNULL_BEGIN
 - (NSNumber*)totalPrice;
 - (NSNumber*)discount;
 
+- (NSString*)toJson;
+- (NSDictionary*)toDictionary;
+
 - (instancetype)initWithData:(NSDictionary*)data;
 
 @end

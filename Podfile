@@ -16,6 +16,6 @@ pod 'Parse'
 pod 'Kanna'
 pod 'FittedSheets'
 pod 'FileExplorer'
-pod 'SibcheStoreKit', '~> 3.0'
+pod 'SibcheStoreKit'
 
 end

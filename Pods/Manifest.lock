@@ -10,7 +10,7 @@ PODS:
     - Bolts/Tasks (~> 1.9)
   - ProgressHUD (2.60)
   - SCLAlertView (0.8)
-  - SibcheStoreKit (3.0.4)
+  - SibcheStoreKit (4.1.2)
   - SwipeCellKit (2.5.0)
   - VVBlurPresentation (0.1.1)
 
@@ -22,7 +22,7 @@ DEPENDENCIES:
   - Parse
   - ProgressHUD
   - SCLAlertView
-  - SibcheStoreKit (~> 3.0)
+  - SibcheStoreKit
   - SwipeCellKit
   - VVBlurPresentation
 
@@ -36,9 +36,10 @@ SPEC REPOS:
     - Parse
     - ProgressHUD
     - SCLAlertView
-    - SibcheStoreKit
     - SwipeCellKit
     - VVBlurPresentation
+  trunk:
+    - SibcheStoreKit
 
 SPEC CHECKSUMS:
   Bolts: ac6567323eac61e203f6a9763667d0f711be34c8
@@ -49,10 +50,10 @@ SPEC CHECKSUMS:
   Parse: d3edaf8c7c722cb33cb83ba7821d015ae32d362d
   ProgressHUD: 4e4efbaf4f5de8bd32e0c4c3b6644a90ea1a8c3e
   SCLAlertView: 6a77bb2edfc65e04dbe57725546cb4107a506b85
-  SibcheStoreKit: 505d7e66a4bdeb4e443fe0d125c6919adce7f290
+  SibcheStoreKit: d9c77132326bbc8fe6e2f621344a94969d6fe552
   SwipeCellKit: d8f2617538ce3021cb0a11d1b93856a06a2f2e20
   VVBlurPresentation: 62c0a9d6ac22f9bed99c0c5735e7eae8156bc618
 
-PODFILE CHECKSUM: a750205d0ee8df58edb60bec6b26424f57175b32
+PODFILE CHECKSUM: d587e7283384d38139e94bc27aec4d7b68dbaa11
 
 COCOAPODS: 1.9.0.beta.3

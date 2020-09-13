@@ -93,40 +93,40 @@ class PurchaseViewController: UIViewController  , UITextFieldDelegate {
                         self.defualts.set(self.emailTextField.text!, forKey: "userEmail")
                         let alert = SCLAlertView()
                         
-                                                // MARK: - SibChe
-                        
+//                                                // MARK: - SibChe
+
                                                 self.me2.whereKey("sibcheVar", contains: "sibcheVar")
                                                 self.me2.findObjectsInBackground { (object, error) in
                                                        let objectt = object![0] as PFObject
                                                     self.sibcheVar = objectt["statebool"] as! Bool
-                        
+
                                                 if self.sibcheVar == false {
                                                 alert.addButton("پرداخت با زرین پال") {
                                                       let cheetaurl = URL.init(string: "https://cheetateam.ir/cheeta.php?Code=\(self.emailTextField.text!)")
-                        
+
                                                                                if UIApplication.shared.canOpenURL(cheetaurl!) {
                                                                                    UIApplication.shared.open(cheetaurl!)
-                        
+
                                                                                } else {
                                                                                    // Telegram is not installed.
                                                                                    UIApplication.shared.open(cheetaurl!)
                                                                                }
                                                     }
-                        
+
                                                 }
                                                 if self.sibcheVar == true {
                                                 alert.addButton("پرداخت با سیبجه") {
-                        
+
                                                     self.sibchePurchase()
                                                                   }
-                        
+
                                                 }
                                                  alert.showNotice("خرید", subTitle: "خرید لایسنس دانلود منیجر چیتا")
                                                 }
-                        
-                        
-                        
-                        // MARK: - ZarinPal
+
+
+//
+//                         MARK: - ZarinPal
 //
 //                        alert.addButton("پرداخت با زرین پال") {
 //                            let cheetaurl = URL.init(string: "https://cheetateam.ir/cheeta.php?Code=\(self.emailTextField.text!)")
@@ -142,14 +142,8 @@ class PurchaseViewController: UIViewController  , UITextFieldDelegate {
 //
 //
 //                        alert.showNotice("خرید", subTitle: "خرید لایسنس دانلود منیجر چیتا")
-                        
-                        
-                        
-                        
-                        
-                        
-                        
-                        
+
+//
                     }
                     else {
                         ProgressHUD.dismiss()
@@ -197,14 +191,14 @@ class PurchaseViewController: UIViewController  , UITextFieldDelegate {
     
     
     func sibchePurchase() {
-        SibcheStoreKit.purchasePackage("cheetahxx") { (isSuccessful, error, purchasePackage) in
-            // Your block code for handling of purchase callback
-            if isSuccessful == true {
-                self.sucessfulPayment()
-            }
-            else {
-                SCLAlertView().showError("خرید ناموفق", subTitle:  "تراکنش انجام نشد .  برای دریافت کد های تخفیف جذاب به کانال ما مراجعه کنید!")
-            }
+        SibcheStoreKit.purchasePackage("cheetahxxx") { (isSuc, err, packageArray) in
+                     // Your block code for handling of purchase callback
+               if isSuc == true {
+                   self.sucessfulPayment()
+               }
+               else {
+                   SCLAlertView().showError("خرید ناموفق", subTitle:  "تراکنش انجام نشد .  برای دریافت کد های تخفیف جذاب به کانال ما مراجعه کنید!")
+               }
         }
         
     }
