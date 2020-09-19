@@ -12,15 +12,16 @@ class TableViewController: UITableViewController {
 
   //  var clipLinks : [String] = UserDefaults.standard.array(forKey: "clipLinks") as! [String]
   //  var clipQualitys : [String] = UserDefaults.standard.array(forKey: "clipQualitys") as! [String]
-    var dataModel = [Format]()
+    var dataModel : YouTube?
     
     
   
     
     override func viewDidLoad() {
         super.viewDidLoad()
+     
         tableView.reloadData()
-       
+        
        
         // Uncomment the following line to preserve selection between presentations
         // self.clearsSelectionOnViewWillAppear = false
@@ -39,31 +40,47 @@ class TableViewController: UITableViewController {
     
     override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         // #warning Incomplete implementation, return the number of rows
-        return dataModel.count ?? 0
+        return dataModel?.formats?.count ?? -1 + 1
     }
     
     
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         
         let cell = tableView.dequeueReusableCell(withIdentifier: "cell2", for: indexPath)
-        let fileSize = dataModel[indexPath.row].filesize
+   
+        if indexPath.row == 0 {
+            cell.textLabel?.numberOfLines = 1
+            cell.textLabel?.text = "Use VPN for YouTube Download"
+            cell.textLabel?.textColor = .red
+        } else if indexPath.row == 1 {
+                 cell.textLabel?.numberOfLines = 2
+                   cell.textLabel?.text = dataModel?.title ?? ""
+            cell.textLabel?.textColor = .black
+        } else {
+        let fileSize = dataModel?.formats?[indexPath.row - 1].filesize
         let readableFileSize = Units(bytes: fileSize ?? 0).getReadableUnit()
-        cell.textLabel?.text =  dataModel[indexPath.row].format
-            + " - \(readableFileSize) - \(dataModel[indexPath.row].ext.rawValue)"
-        cell.textLabel?.textAlignment = .center
+        print(readableFileSize)
+        cell.textLabel?.text = "\(dataModel?.formats?[indexPath.row - 1].format ?? "") - \(readableFileSize) - \(dataModel?.formats?[indexPath.row - 1].ext ?? "")"
+            cell.textLabel?.textColor = .systemGreen
+       
+       
+    }
+         cell.textLabel?.textAlignment = .center
         // Configure the cell...
-        return cell
+               return cell
     }
     
 
 
     
     override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        let link:[String: String] = ["link": dataModel[indexPath.row].url]
-        UserDefaults.standard.set(dataModel[indexPath.row].ext.rawValue, forKey: dataModel[indexPath.row].url)
+        if indexPath.row >= 2 {
+            if let url = dataModel?.formats?[indexPath.row - 1].url {
+            let link:[String: String] = ["link": url]
+                UserDefaults.standard.set(dataModel?.formats?[indexPath.row - 1].ext, forKey: url)
         NotificationCenter.default.post(name: NSNotification.Name(rawValue: "youtube"), object: nil, userInfo: link)
-  
-        
+            } }
+        tableView.deselectRow(at: indexPath, animated: true)
     }
     
 

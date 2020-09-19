@@ -14,14 +14,20 @@ import Parse
 
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate  {
-     
+     var backgroundSessionCompletionHandler: (() -> Void)?
 let defualts = UserDefaults.standard
     var window: UIWindow?
     var audioPlayer : AVAudioPlayer?
  
 
 
-
+    func application(
+      _ application: UIApplication,
+      handleEventsForBackgroundURLSession
+        handleEventsForBackgroundURLSessionidentifier: String,
+      completionHandler: @escaping () -> Void) {
+        backgroundSessionCompletionHandler = completionHandler
+    }
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         
@@ -37,8 +43,15 @@ let defualts = UserDefaults.standard
         saveInstallationObject()
         
         
-         
-
+         if let url = URL(string: "https://cheetateam.herokuapp.com/json?url=https://youtu.be/Rn2QRYlwhJk") {
+                       
+                       URLSession.shared.dataTask(with: url) { data ,res, err in
+                           
+                           print("11111111111111111")
+                 }.resume()
+                    }
+     
+      
         
    
         
@@ -49,6 +62,7 @@ let defualts = UserDefaults.standard
         return true
     }
     func saveInstallationObject(){
+
         if let installation = PFInstallation.current(){
             installation.saveInBackground {
                 (success: Bool, error: Error?) in

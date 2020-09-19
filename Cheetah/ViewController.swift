@@ -18,7 +18,7 @@ import FileExplorer
 import MobileCoreServices
 
 
-class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDelegate, URLSessionDownloadDelegate , UITableViewDelegate , UITableViewDataSource , SwipeTableViewCellDelegate , BWWalkthroughViewControllerDelegate  {
+class ViewController : UIViewController , URLSessionTaskDelegate , URLSessionDownloadDelegate , UITableViewDelegate , UITableViewDataSource , SwipeTableViewCellDelegate , BWWalkthroughViewControllerDelegate  {
     // URLSesssion Delegates
     ////////////////////////////////////////////////////////////////////////////////////////////
     
@@ -54,6 +54,7 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
                     
                 catch let error as NSError {
                     print(error.localizedDescription)
+                    
                     
                 }
                 
@@ -108,7 +109,7 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
             cell.nameLabel.text = downloadTask.response?.suggestedFilename
             
             if totalBytesExpectedToWrite > 0 {
-                let progress = Float(totalBytesWritten) / Float(totalBytesExpectedToWrite)
+                let progress = Float(downloadTask.countOfBytesReceived) / Float(totalBytesExpectedToWrite)
                 
                 self.progressLabel.text = String(Double(Int(progress*1000))/10) + "%"
                 self.progressCircle.progress = Double(progress)
@@ -117,10 +118,10 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
                 cell.progressLabel.text = String(Double(Int(progress*1000))/10) + "%"
                 
                 let size = Double(totalBytesExpectedToWrite/100000)/10
-                let totalDownloaded = Double(totalBytesWritten/100000)/10
+                let totalDownloaded = Double(downloadTask.countOfBytesReceived/100000)/10
                 
-                self.totalDownloadedBytes = Int(totalBytesWritten/1000)
-                self.remainingSize = (Int(totalBytesExpectedToWrite) - Int(totalBytesWritten)) / 1000
+                self.totalDownloadedBytes = Int(downloadTask.countOfBytesReceived/1000)
+                self.remainingSize = (Int(totalBytesExpectedToWrite) - Int(downloadTask.countOfBytesReceived)) / 1000
                 
                 
                 
@@ -148,18 +149,35 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
         
     }
     func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
-        print("xxxxxxxxxxxxxxxxxxxxxxx")
+    
         
         Timeer?.invalidate()
         downloadState = false
+      
         if error != nil {
-            
-            let err = error as NSError?
-            let resumeData = err?.userInfo[NSURLSessionDownloadTaskResumeData] as? Data
+            let err = error! as NSError
+            print(err.localizedDescription)
+        if let resumeData = err.userInfo[NSURLSessionDownloadTaskResumeData] as? Data {
             a = resumeData
-            
+        } else if err.code == -999 {
+            print("cancelled")
+        } else {
+            DispatchQueue.main.async {
+                SCLAlertView().showError("Error", subTitle:  "\(err.localizedDescription)")
+                self.Data.removeFirst()
+                self.SaveData()
+                if !self.Data.isEmpty {
+                self.startButton.isHidden = false
+                }
+                self.pauseButton.isHidden = true
+                self.stateLabel.text = "No Active Downloads"
+                
+
+            }
+          
         }
         
+    }
     }
     //////////////////////////////////////////////////////////////////////////////////////////////
     
@@ -180,9 +198,9 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
     
     let progressCircle = RingProgressView(frame: CGRect(x: 0, y: 0, width: 130, height: 130))
     let progressCircle2 = CircularProgressBar(frame: CGRect(x: 0, y: 0, width: 130, height: 130))
-    var Data = [NSString]()
+    var Data = [URL]()
     
-    var savedData = [NSString]()
+    var savedData = [String]()
     
     
     fileprivate var cellColor1 = UIColor(patternImage: #imageLiteral(resourceName: "Rectangle 3-1"))
@@ -206,6 +224,7 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
     @IBOutlet weak var aButton: UIButton!
     @IBOutlet weak var tButton: UIButton!
     
+    // MARK: - Life Cycle
     override func viewDidAppear(_ animated: Bool) {
         
         
@@ -237,6 +256,7 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
     }
     @objc func youtubeList(notification: NSNotification){
         //load data here
+       
         if let dict = notification.userInfo as NSDictionary? {
             if let id = dict["link"] as? String{
                 if id != "" {
@@ -255,14 +275,14 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
         addLink(txt: link.absoluteString)
     }
     
+    
+
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        
-        
-        
-           let config = URLSessionConfiguration.default
-           config.isDiscretionary = true
+           let config = URLSessionConfiguration.background(withIdentifier: "cheetaBack")
+           //  config.isDiscretionary = true
            config.sessionSendsLaunchEvents = true
            session = URLSession(configuration: config, delegate: self, delegateQueue: nil)
         
@@ -273,7 +293,7 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
         NotificationCenter.default.addObserver(self,selector: #selector(self.mlinkCame),name: NSNotification.Name(rawValue: "reload"),object: nil)
         NotificationCenter.default.addObserver(self,selector: #selector(self.rjAddLink(notification:)),name: NSNotification.Name(rawValue: "rjWebReload"),object: nil)
         
-        secondView.addSubview(progressCircle)
+        
     
         
         
@@ -293,7 +313,8 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
         
         
         if let s =  defualts.array(forKey: "data") {
-            Data = s as! [NSString]
+            Data = s.compactMap { URL(string: $0 as! String) }
+            
         }
         self.downloadTableView.reloadSections([0], with: UITableView.RowAnimation.fade)
         
@@ -316,7 +337,7 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
         progressCircle.backgroundRingColor = UIColor(red: 255/255, green: 255/255, blue: 255/255, alpha: 0.25)
         progressCircle.gradientImageScale = 0.5
         progressCircle.ringWidth = 6
-        
+        secondView.addSubview(progressCircle)
         //TableView Delegate and DataSource and CustomCell
         
         downloadTableView.delegate = self
@@ -376,7 +397,7 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
             
             // handle action by updating model with deletion
             
-            
+      
             if self.Data.count <= 1 && indexPath.row == 0 {
                 if self.downloadState == true {
                     self.task?.cancel()
@@ -439,7 +460,7 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         
         
-        UIPasteboard.general.string = Data[indexPath.row] as String
+        UIPasteboard.general.string = Data[indexPath.row].absoluteString
         SCLAlertView().showSuccess("Link Copied", subTitle: Data[indexPath.row].lastPathComponent)
         tableView.deselectRow(at: indexPath, animated: true)
     }
@@ -499,7 +520,7 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
     }
     
     @IBAction func changeThemeButton(_ sender: Any) {
-        print(task?.progress)
+       ChangeTheme()
     }
     
     
@@ -617,10 +638,12 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
         if a == nil && onPause == false {
             task?.cancel()
             
-            task = session?.downloadTask(with: URL(string: Data[0] as String)!)
+            if let url = Data.first {
+            task = session?.downloadTask(with: url)
             task?.resume()
             downloadState = true
             pauseButton.isHidden = false
+            } else { SCLAlertView().showError("Error", subTitle:  "please use a valid download url") }
             
         }
         else if onPause == true {
@@ -700,7 +723,7 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
     }
     
     func SaveData() {
-        savedData = Data
+        savedData = Data.compactMap { $0.absoluteString }
         
         defualts.set(savedData , forKey: ("data"))
         self.downloadTableView.reloadSections([0], with: UITableView.RowAnimation.fade)
@@ -817,12 +840,13 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
     
     
     func addLink(txt : String) {
+        if verifyUrl(urlString: txt) == true {
         ProgressHUD.show()
         if  self.Data.isEmpty {
             self.startButton.isHidden = false
             self.pauseButton.isHidden = true
             
-            self.Data.append(txt as NSString)
+            self.Data.append(URL(string: txt)!)
             
             self.SaveData()
             self.downloadTableView.reloadSections([0], with: UITableView.RowAnimation.fade)
@@ -831,15 +855,35 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
             
         }
         else if  self.Data.isEmpty != true {
-            self.Data.append(txt as NSString)
+            self.Data.append(URL(string: txt)!)
             self.SaveData()
             self.downloadTableView.reloadSections([0], with: UITableView.RowAnimation.fade)
             
             ProgressHUD.showSuccess()
             
         }
+        } else {
+            SCLAlertView().showError("Error", subTitle:  "please use a valid download url")
+               ProgressHUD.dismiss()
+            
+        }
         
-        
+        self.view.isUserInteractionEnabled = true
+    }
+     func verifyUrl (urlString: String?) -> Bool {
+        if let urlString = urlString {
+            if let url = URL(string: urlString) {
+                
+                if UIApplication.shared.canOpenURL(url as URL) {
+                           let regex = "http[s]?://(([^/:.[:space:]]+(.[^/:.[:space:]]+)*)|([0-9](.[0-9]{3})))(:[0-9]+)?((/[^?#[:space:]]+)([^#[:space:]]+)?(#.+)?)?"
+                           let test = NSPredicate(format:"SELF MATCHES %@", regex)
+                    let result = test.evaluate(with: url.absoluteString.lowercased())
+                    print(result)
+                    return result
+                }
+            }
+        }
+        return false
     }
     
     
@@ -864,6 +908,7 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
             self.view.isUserInteractionEnabled = false
             self.checkLink(txt.text!)
             
+            
         }
         
         alert.showEdit("Add Instagram Link", subTitle: "Copy and paste link and press Add Link", closeButtonTitle: "Dismiss", colorStyle: 0xcd486b)
@@ -881,8 +926,7 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
                 SCLAlertView().showError("Connection Error", subTitle: "please check your connection")
                 return
             }
-            print(post.videoUrl)
-            print(post.imageUrl)
+            
             if post.isVideo == true {
                 self.addLink(txt: post.videoUrl!.absoluteString)
             } else {
@@ -897,13 +941,11 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
     
     
     func getYoutubeLink (url : String) {
-        
-        ProgressHUD.show()
+
         self.view.isUserInteractionEnabled = false
         if let link = URL(string: "https://cheetateam.herokuapp.com/json?url=\(url)") {
+            ProgressHUD.show()
             
-            
-            let semaphore = DispatchSemaphore (value: 0)
             
             var request = URLRequest(url: link ,timeoutInterval: Double.infinity)
             request.addValue("PHPSESSID=gcicj08ebr5kumnbtmdhavu52bkfupej", forHTTPHeaderField: "Cookie")
@@ -916,27 +958,30 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
                     return
                 }
                 do {
-                    let JSON = try JSONDecoder().decode(YoutubeJSONModel.self, from: safedata)
+                    let JSON = try JSONDecoder().decode(YouTube.self, from: safedata)
                     DispatchQueue.main.async {
                         let youtubeVC = UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "youtube") as! TableViewController
-                        youtubeVC.dataModel = JSON.formats
+                        youtubeVC.dataModel = JSON
                         let controller = SheetViewController( controller: youtubeVC , sizes: [.halfScreen, .fullScreen, .fixed(250)])
                         ProgressHUD.dismiss()
                          self.view.isUserInteractionEnabled = true
                         self.present(controller, animated: true , completion: nil)
-                    } }
+                    }
+                    
+                }
                     
                 catch {
-                    print(error.localizedDescription)
+                    SCLAlertView().showError("Error", subTitle:  "\(error.localizedDescription)")
                 }
                 
                 
                 
-                semaphore.signal()
+                
             }
             
             task.resume()
-            semaphore.wait()
+        
+           
             
             
             
@@ -953,7 +998,15 @@ class ViewController : UIViewController , URLSessionTaskDelegate ,URLSessionDele
         }
         
         alert.addButton("Add Youtube Link") {
-            self.getYoutubeLink(url: txt.text!)
+           
+            if txt.text != "" {
+                if self.verifyUrl(urlString: txt.text) {
+                     ProgressHUD.show()
+                    self.getYoutubeLink(url: txt.text!)
+                } else {  SCLAlertView().showError("Error", subTitle:  "Enter a Valid Youtube URL") }
+            } else {  SCLAlertView().showError("Error", subTitle:  "Enter a Valid Youtube URL") }
+          
+        
             
         }
         
@@ -1006,3 +1059,15 @@ extension FileManager {
 }
 
 
+extension ViewController: URLSessionDelegate {
+  func urlSessionDidFinishEvents(forBackgroundURLSession session: URLSession) {
+    DispatchQueue.main.async {
+      if let appDelegate = UIApplication.shared.delegate as? AppDelegate,
+        let completionHandler = appDelegate.backgroundSessionCompletionHandler {
+        appDelegate.backgroundSessionCompletionHandler = nil
+        
+        completionHandler()
+      }
+    }
+  }
+}
