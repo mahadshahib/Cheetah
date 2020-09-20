@@ -28,13 +28,16 @@ class ViewController : UIViewController , URLSessionTaskDelegate , URLSessionDow
     let fileManager = FileManager.default
     let documentsURL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first
     var taskName = ""
-    var session: URLSession?
-    var task: URLSessionDownloadTask?
+    lazy var session : URLSession = {
+        let config = URLSessionConfiguration.default
+        return URLSession(configuration: config, delegate: self, delegateQueue: nil)
+    }()
+    var task: URLSessionTask?
     
 
     
     func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {
-        
+   
         self.downloadState = false
         self.Timeer?.invalidate()
         let fileName = downloadTask.response?.suggestedFilename
@@ -42,19 +45,14 @@ class ViewController : UIViewController , URLSessionTaskDelegate , URLSessionDow
         if let name = fileName {
             if  let filePath = self.documentsURL?.appendingPathComponent(name) {
                 do {
-                        if let ext = UserDefaults.standard.string(forKey: downloadTask.originalRequest?.url?.absoluteString ?? "") {
-                            try FileManager.default.moveItem(at: location, to: filePath.appendingPathExtension(ext))
-                            UserDefaults.standard.set(nil, forKey: downloadTask.originalRequest?.url?.absoluteString ?? "")
-                        }
-                     else {
+                   
                     try FileManager.default.moveItem(at: location, to: filePath)
                     
-                    }
+                    
                 }
                     
                 catch let error as NSError {
-                    print(error.localizedDescription)
-                    
+                    SCLAlertView().showError("Error", subTitle:  "\(error.localizedDescription)")
                     
                 }
                 
@@ -149,15 +147,19 @@ class ViewController : UIViewController , URLSessionTaskDelegate , URLSessionDow
         
     }
     func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
-    
+        DispatchQueue.main.async {
+            SCLAlertView().showError("Error", subTitle:  "")
+        }
+             
         
         Timeer?.invalidate()
         downloadState = false
       
-        if error != nil {
-            let err = error! as NSError
+        if let error = error {
+            let err = error as NSError
             print(err.localizedDescription)
-        if let resumeData = err.userInfo[NSURLSessionDownloadTaskResumeData] as? Data {
+            if let resumeData = err.userInfo[NSURLSessionDownloadTaskResumeData] as? Data {
+                
             a = resumeData
         } else if err.code == -999 {
             print("cancelled")
@@ -174,9 +176,7 @@ class ViewController : UIViewController , URLSessionTaskDelegate , URLSessionDow
                 
 
             }
-          
         }
-        
     }
     }
     //////////////////////////////////////////////////////////////////////////////////////////////
@@ -274,19 +274,17 @@ class ViewController : UIViewController , URLSessionTaskDelegate , URLSessionDow
         let link = notification.userInfo?["0"] as! URL
         addLink(txt: link.absoluteString)
     }
-    
+    @objc func cancelRequest(notification: NSNotification){
+  
+     }
     
 
     
     override func viewDidLoad() {
         super.viewDidLoad()
+       
         
-           let config = URLSessionConfiguration.background(withIdentifier: "cheetaBack")
-           //  config.isDiscretionary = true
-           config.sessionSendsLaunchEvents = true
-           session = URLSession(configuration: config, delegate: self, delegateQueue: nil)
-        
-        
+   
         
         
         NotificationCenter.default.addObserver(self, selector: #selector(youtubeList), name: NSNotification.Name(rawValue: "youtube"), object: nil)
@@ -615,7 +613,7 @@ class ViewController : UIViewController , URLSessionTaskDelegate , URLSessionDow
         pauseButton.isHidden = true
         startButton.isHidden = false
         self.stateLabel.text = "Download Paused"
-        task?.suspend()
+        task?.cancel()
         onPause = true
         
         
@@ -635,24 +633,19 @@ class ViewController : UIViewController , URLSessionTaskDelegate , URLSessionDow
         self.calculateDownloadSpeed()
         
         startButton.isHidden = true
-        if a == nil && onPause == false {
-            task?.cancel()
-            
+        if a == nil {
+        //    task?.cancel()
             if let url = Data.first {
-            task = session?.downloadTask(with: url)
+                task = session.downloadTask(with: url)
             task?.resume()
             downloadState = true
             pauseButton.isHidden = false
             } else { SCLAlertView().showError("Error", subTitle:  "please use a valid download url") }
             
-        }
-        else if onPause == true {
-            task?.resume()
-            onPause = false
-        }
-        else {
-            task?.cancel()
-            task = session?.downloadTask(withResumeData: a!)
+        } else {
+          //  task?.cancel()
+        //    let data = NSData(contentsOf: (documentsURL?.appendingPathComponent("1"))!)
+            task = session.downloadTask(withResumeData: a!)
             task?.resume()
             downloadState = true
             pauseButton.isHidden = false
@@ -1058,16 +1051,3 @@ extension FileManager {
     }
 }
 
-
-extension ViewController: URLSessionDelegate {
-  func urlSessionDidFinishEvents(forBackgroundURLSession session: URLSession) {
-    DispatchQueue.main.async {
-      if let appDelegate = UIApplication.shared.delegate as? AppDelegate,
-        let completionHandler = appDelegate.backgroundSessionCompletionHandler {
-        appDelegate.backgroundSessionCompletionHandler = nil
-        
-        completionHandler()
-      }
-    }
-  }
-}

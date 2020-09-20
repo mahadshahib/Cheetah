@@ -14,20 +14,12 @@ import Parse
 
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate  {
-     var backgroundSessionCompletionHandler: (() -> Void)?
 let defualts = UserDefaults.standard
     var window: UIWindow?
     var audioPlayer : AVAudioPlayer?
  
 
 
-    func application(
-      _ application: UIApplication,
-      handleEventsForBackgroundURLSession
-        handleEventsForBackgroundURLSessionidentifier: String,
-      completionHandler: @escaping () -> Void) {
-        backgroundSessionCompletionHandler = completionHandler
-    }
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         
@@ -42,17 +34,17 @@ let defualts = UserDefaults.standard
         Parse.initialize(with: configuration)
         saveInstallationObject()
         
-        
-         if let url = URL(string: "https://cheetateam.herokuapp.com/json?url=https://youtu.be/Rn2QRYlwhJk") {
-                       
-                       URLSession.shared.dataTask(with: url) { data ,res, err in
-                           
-                           print("11111111111111111")
-                 }.resume()
-                    }
-     
-      
-        
+//        
+//         if let url = URL(string: "https://cheetateam.herokuapp.com/json?url=https://youtu.be/Rn2QRYlwhJk") {
+//                       
+//                       URLSession.shared.dataTask(with: url) { data ,res, err in
+//                           
+//                           print("11111111111111111")
+//                 }.resume()
+//                    }
+//     
+//      
+//        
    
         
         
@@ -111,8 +103,8 @@ let defualts = UserDefaults.standard
 
     func applicationWillTerminate(_ application: UIApplication) {
         // Called when the application is about to terminate. Save data if appropriate. See also applicationDidEnterBackground:.
- print("")
-             //NotificationCenter.default.post(name: NSNotification.Name(rawValue: "resumeData"), object: nil)
+
+            NotificationCenter.default.post(name: NSNotification.Name(rawValue: "resumeData"), object: nil)
       
     }
     func application(_ app: UIApplication, open url: URL, options: [UIApplication.OpenURLOptionsKey : Any] = [:]) -> Bool {
