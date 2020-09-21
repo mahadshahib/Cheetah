@@ -80,6 +80,16 @@ let defualts = UserDefaults.standard
     func applicationDidEnterBackground(_ application: UIApplication) {
         // Use this method to release shared resources, save user data, invalidate timers, and store enough application state information to restore your application to its current state in case it is terminated later.
         // If your application supports background execution, this method is called instead of applicationWillTerminate: when the user quits.
+            DispatchQueue.main.asyncAfter(deadline: .now()) {
+                print("App is about to quit")
+
+                if let documentsPath = NSSearchPathForDirectoriesInDomains(.documentDirectory, .userDomainMask, true).first {
+                    debugPrint("Files will be saved to: \(documentsPath)")
+                }
+                exit(0)
+            }
+        
+        
             let state = defualts.bool(forKey: "backState")
             print(state)
             if state == true {
@@ -99,6 +109,7 @@ let defualts = UserDefaults.standard
 
     func applicationDidBecomeActive(_ application: UIApplication) {
         // Restart any tasks that were paused (or not yet started) while the application was inactive. If the application was previously in the background, optionally refresh the user interface.
+        
     }
 
     func applicationWillTerminate(_ application: UIApplication) {
@@ -127,6 +138,12 @@ let defualts = UserDefaults.standard
         SibcheStoreKit.open(url, options: options)
          return true
     }
+    
+
+//        func application(_ application: UIApplication, handleEventsForBackgroundURLSession identifier: String, completionHandler: @escaping () -> Void) {
+//            BackgroundDownloader.shared.backgroundCompletionHandler = completionHandler
+//        }
+//
     
 
 
