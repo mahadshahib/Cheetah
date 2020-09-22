@@ -25,7 +25,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
             
         case  .downloading :
             DispatchQueue.main.async {
-           
+                self.calculateDownloadSpeed()
             self.startButton.isHidden = true
             self.pauseButton.isHidden = false
                 
@@ -36,10 +36,14 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
             self.pauseButton.isHidden = true
                 }
         case .done :
-                 DispatchQueue.main.async {
-            self.startButton.isHidden = false
-            self.pauseButton.isHidden = true
-                }
+                         DispatchQueue.main.async {
+                     if self.Data.isEmpty {
+                    self.startButton.isHidden = true
+                    self.pauseButton.isHidden = true
+                    } else {
+                        self.startButton.isHidden = false
+                        self.pauseButton.isHidden = true
+                 }} 
         case .normal :
                  DispatchQueue.main.async {
                     if self.Data.isEmpty {
@@ -631,7 +635,6 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     
         ////////////////////////////////////////////////////////////////////////////////////////////
         self.stateLabel.text = "Waiting..."
-        self.calculateDownloadSpeed()
         
         startButton.isHidden = true
         
@@ -805,16 +808,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         }else{
             defualts.set(true, forKey: "isAppAlreadyLaunchedOnce")
             print("App launched first time")
-            let documentsPath1 = NSURL(fileURLWithPath: NSSearchPathForDirectoriesInDomains(.documentDirectory, .userDomainMask, true)[0])
-            let logsPath = documentsPath1.appendingPathComponent("Downloads")
-            do
-            {
-                try FileManager.default.createDirectory(atPath: logsPath!.path, withIntermediateDirectories: true, attributes: nil)
-            }
-            catch let error as NSError
-            {
-                NSLog("Unable to create directory \(error.debugDescription)")
-            }
+            defualts.set(true, forKey: "backState")
             return false
         }
     }

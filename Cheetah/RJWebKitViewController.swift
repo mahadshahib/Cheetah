@@ -48,6 +48,8 @@ class RJWebKitViewController: UIViewController , WKUIDelegate , WKNavigationDele
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        NotificationCenter.default.addObserver(self, selector: #selector(clipboardChanged),
+          name: UIPasteboard.changedNotification, object: nil)
         if rj == true {
             setWebView(url: URL(string: "https://www.cheetateam.ir/rjdownloader/#/")!)
         } else {
@@ -56,6 +58,38 @@ class RJWebKitViewController: UIViewController , WKUIDelegate , WKNavigationDele
         }
         // Do any additional setup after loading the view.
     }
+    
+    func getLinks(html : String) -> [NSString] {
+        var linkArray = [NSString]()
+                let detector = try! NSDataDetector(types: NSTextCheckingResult.CheckingType.link.rawValue)
+            let matches = detector.matches(in: html, options: [], range: NSRange(location: 0, length: html.utf16.count))
+            
+            for match in matches {
+                
+                guard let range = Range(match.range, in: html) else { continue }
+                let url = html[range] as NSString
+                
+                if url.pathExtension == "mp3" || url.pathExtension == "m4a" {
+                    linkArray.append(url)
+                    
+                }
+    }
+        return linkArray
+    }
+    
+    @objc func clipboardChanged(){
+         let pasteboardString: String? = UIPasteboard.general.string
+         if let theString = pasteboardString {
+          let array =  getLinks(html: theString)
+            array.forEach { (url) in
+                 NotificationCenter.default.post(name: Notification.Name("rjWebReload"),
+                                             object: nil,
+                                             userInfo:["0": URL(string: url as String)])
+            }
+            self.dismiss(animated: true, completion: nil)
+             
+         }
+     }
     
 
 }

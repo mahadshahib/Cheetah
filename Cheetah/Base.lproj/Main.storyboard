@@ -618,7 +618,7 @@
                                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="28" translatesAutoresizingMaskIntoConstraints="NO" id="w2F-dx-WrY">
                                                 <rect key="frame" x="292.66666666666669" y="0.0" width="59.333333333333314" height="141.33333333333334"/>
                                                 <subviews>
-                                                    <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="ubw-i9-Etf">
+                                                    <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ubw-i9-Etf">
                                                         <rect key="frame" x="7" y="0.0" width="47.333333333333336" height="28.666666666666668"/>
                                                         <constraints>
                                                             <constraint firstAttribute="width" secondItem="ubw-i9-Etf" secondAttribute="height" multiplier="49:31" id="HFw-gH-zSh"/>

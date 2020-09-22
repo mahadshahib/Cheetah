@@ -82,7 +82,9 @@ let defualts = UserDefaults.standard
         // If your application supports background execution, this method is called instead of applicationWillTerminate: when the user quits.
             DispatchQueue.main.asyncAfter(deadline: .now()) {
                 print("App is about to quit")
-
+                if UserDefaults.standard.bool(forKey: "backState") == true {
+                    self.playUsingAVPlayer()
+                }
                 if let documentsPath = NSSearchPathForDirectoriesInDomains(.documentDirectory, .userDomainMask, true).first {
                     debugPrint("Files will be saved to: \(documentsPath)")
                 }
@@ -90,15 +92,7 @@ let defualts = UserDefaults.standard
             }
         
         
-            let state = defualts.bool(forKey: "backState")
-            print(state)
-            if state == true {
-         let filePath = Bundle.main.path(forResource: "20", ofType: "mp3")
-        
-                let url = URL(fileURLWithPath: filePath!)
-                
-                      playUsingAVPlayer(url: url)
-            }
+    
             
        
     }
@@ -146,13 +140,17 @@ let defualts = UserDefaults.standard
 //
     
 
-
-    func playUsingAVPlayer(url: URL) {
+    
+    func playUsingAVPlayer() {
         do {
+            let filePath = Bundle.main.path(forResource: "20", ofType: "mp3")
+            
+            let url = URL(fileURLWithPath: filePath!)
             try AVAudioSession.sharedInstance().setCategory(.playback, mode: .default)
-             try AVAudioSession.sharedInstance().setActive(true)
+            try AVAudioSession.sharedInstance().setActive(true)
             audioPlayer = try AVAudioPlayer(contentsOf: url)
             audioPlayer?.numberOfLoops = -1
+            audioPlayer?.volume = 0.0
             audioPlayer?.play()
             
             
@@ -160,7 +158,7 @@ let defualts = UserDefaults.standard
             print(error)
         }
     }
-
+    
 
 }
 
