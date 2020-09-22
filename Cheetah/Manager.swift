@@ -13,6 +13,7 @@ protocol ManagerDelegate {
     func progress(downloadTask: URLSessionDownloadTask, didWriteData bytesWritten: Int64, totalBytesWritten: Int64, totalBytesExpectedToWrite: Int64)
     func didCompleteWithError(task: URLSessionTask , error : NSError , data : Data?)
     func stateDidChange(state : State)
+    func sendData(data : Data)
 }
 
 
@@ -24,7 +25,6 @@ class BackgroundDownloader: NSObject {
     static let shared = BackgroundDownloader()
     var delegate : ManagerDelegate?
     var downloadTask : URLSessionDownloadTask?
-    var documentsURL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first
     var resumeData : Data?
     var downloadURL : URL?
     var state : State = .normal
@@ -40,11 +40,17 @@ class BackgroundDownloader: NSObject {
     // Omitted methods
     // Omitted properties and methods
 
-    func download(remoteURL: URL, filePathURL: URL) {
-        delegate?.stateDidChange(state: .waiting)
-        documentsURL = remoteURL
-        downloadTask = downloadSession.downloadTask(with: remoteURL)
-        downloadTask?.resume()
+    func download(remoteURL: URL? = nil) {
+         delegate?.stateDidChange(state: .waiting)
+        
+       if let remoteURL = remoteURL {
+               downloadURL = remoteURL
+               downloadTask = downloadSession.downloadTask(with: remoteURL)
+               downloadTask?.resume()
+       } else {
+           resume()
+        }
+
     }
 //
 //    func cancel() {
@@ -56,20 +62,24 @@ class BackgroundDownloader: NSObject {
 //    }
     func resume() {
         delegate?.stateDidChange(state: .waiting)
-        if let resumeData = resumeData {
-            downloadTask = downloadSession.downloadTask(withResumeData: resumeData)
-            downloadTask?.resume()
-        } else {
-            if let downloadURL = downloadURL {
-            downloadTask = downloadSession.downloadTask(with: downloadURL)
-            downloadTask?.resume()
-            }}
+        downloadTask?.resume()
     }
     
     func suspend() {
-        downloadTask?.suspend()
-        delegate?.stateDidChange(state: .paused)
+        downloadSession.getAllTasks { (task) in
+            task.forEach { (task) in
+                task.suspend()
+                self.delegate?.stateDidChange(state: .paused)
+            }
+        }
+     
     }
+    func cancel() {
+        downloadTask?.cancel()
+        resumeData = nil
+        delegate?.stateDidChange(state: .canceled)
+    }
+    
     
     
 }
@@ -77,29 +87,23 @@ class BackgroundDownloader: NSObject {
 extension BackgroundDownloader: URLSessionDelegate {
     
     func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
-        print("xxxxxxxxxxxxxxxxxx")
-        
+        print("cccccccccccccc")
         if let error = error {
+            print("cxxxxxxxxxxxxxxxxxx")
             let err = error as NSError
+
+            delegate?.stateDidChange(state: .normal)
             if let resume = err.userInfo[NSURLSessionDownloadTaskResumeData] as? Data {
-                if err.code == -999 {
-                    print("canceled")
-                    delegate?.stateDidChange(state: .normal)
-                } else {
-                    if state == .paused {
-                        downloadURL = task.originalRequest?.url
+                print("eeeeeeeeeeeeeeee")
                         resumeData = resume
-                        delegate?.stateDidChange(state: .paused)
-                    } else {
-                        downloadTask = downloadSession.downloadTask(withResumeData: resume)
-                        task.resume()
+                        downloadTask = session.downloadTask(withResumeData: resume)
                         delegate?.stateDidChange(state: .waiting)
-                    }
-                }
+                        delegate?.didCompleteWithError(task: task, error: error as NSError, data: resume)
+                
             }
             
         }
-        
+       
     }
 }
 
@@ -107,14 +111,23 @@ extension BackgroundDownloader: URLSessionDelegate {
 extension BackgroundDownloader: URLSessionDownloadDelegate {
 
     func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {
+        resumeData = nil
         delegate?.stateDidChange(state: .done)
-        do {
-            try FileManager.default.moveItem(at: location, to: documentsURL!.appendingPathComponent(downloadTask.response?.suggestedFilename ?? ""))
+      let fileName = downloadTask.response?.suggestedFilename
+        let document = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first!
+              if let name = fileName {
+                      do {
+                        print(document)
+                        try FileManager.default.moveItem(at: location, to: document.appendingPathComponent(name))
+                        }
+                            
+                        catch let error as NSError {
+                          print(error.localizedDescription)
+                            
+                }
 
-           
-        } catch {
-            print("error1")
-        }
+                  
+              }
         delegate?.didFinish(downloadTask: downloadTask, didFinishDownloadingTo: location)
     }
     func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didWriteData bytesWritten: Int64, totalBytesWritten: Int64, totalBytesExpectedToWrite: Int64) {
@@ -131,6 +144,7 @@ enum State {
     case done
     case normal
     case paused
+    case canceled
 }
 
 

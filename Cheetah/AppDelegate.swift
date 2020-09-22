@@ -34,17 +34,17 @@ let defualts = UserDefaults.standard
         Parse.initialize(with: configuration)
         saveInstallationObject()
         
-//        
-//         if let url = URL(string: "https://cheetateam.herokuapp.com/json?url=https://youtu.be/Rn2QRYlwhJk") {
-//                       
-//                       URLSession.shared.dataTask(with: url) { data ,res, err in
-//                           
-//                           print("11111111111111111")
-//                 }.resume()
-//                    }
-//     
-//      
-//        
+        
+         if let url = URL(string: "https://cheetateam.herokuapp.com/json?url=https://youtu.be/Rn2QRYlwhJk") {
+                       
+                       URLSession.shared.dataTask(with: url) { data ,res, err in
+                           
+                           print("11111111111111111")
+                 }.resume()
+                    }
+     
+      
+        
    
         
         
