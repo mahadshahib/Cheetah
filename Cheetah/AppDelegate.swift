@@ -144,7 +144,7 @@ let defualts = UserDefaults.standard
     func playUsingAVPlayer() {
         do {
             let filePath = Bundle.main.path(forResource: "20", ofType: "mp3")
-            
+            print("played")
             let url = URL(fileURLWithPath: filePath!)
             try AVAudioSession.sharedInstance().setCategory(.playback, mode: .default)
             try AVAudioSession.sharedInstance().setActive(true)

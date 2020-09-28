@@ -12,10 +12,10 @@ pod 'MKRingProgressView'
 pod 'SCLAlertView'
 pod 'SwipeCellKit'
 pod 'VVBlurPresentation'
-pod 'Parse'
 pod 'Kanna'
 pod 'FittedSheets'
 pod 'FileExplorer'
 pod 'SibcheStoreKit'
+pod 'Parse'
 
 end

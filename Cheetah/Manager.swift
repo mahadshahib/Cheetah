@@ -1,150 +1,186 @@
-//
-//  Manager.swift
-//  Cheetah
-//
-//  Created by Mamad Shahib on 6/30/1399 AP.
-//  Copyright © 1399 AP Mamad Shahib. All rights reserved.
-//
+    //
+    //  Manager.swift
+    //  Cheetah
+    //
+    //  Created by Mamad Shahib on 6/30/1399 AP.
+    //  Copyright © 1399 AP Mamad Shahib. All rights reserved.
+    //
 
-import Foundation
-
-protocol ManagerDelegate {
-    func didFinish(downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL)
-    func progress(downloadTask: URLSessionDownloadTask, didWriteData bytesWritten: Int64, totalBytesWritten: Int64, totalBytesExpectedToWrite: Int64)
-    func didCompleteWithError(task: URLSessionTask , error : NSError , data : Data?)
-    func stateDidChange(state : State)
-    func sendData(data : Data)
-}
-
-
-class BackgroundDownloader: NSObject {
-    
-    private var downloadSession: URLSession!
-
-    // MARK: - Singleton
-    static let shared = BackgroundDownloader()
-    var delegate : ManagerDelegate?
-    var downloadTask : URLSessionDownloadTask?
-    var resumeData : Data?
-    var downloadURL : URL?
-    var state : State = .normal
-    // MARK: - Init
-
-    private override init() {
-        super.init()
-        delegate?.stateDidChange(state: .normal)
-        let configuration = URLSessionConfiguration.background(withIdentifier: "com.mahadshahib.cheeta.background")
-        downloadSession = URLSession(configuration: configuration, delegate: self, delegateQueue: nil)
+    import Foundation
+    import SCLAlertView
+    protocol ManagerDelegate {
+        func progressDelegate(progres: Double , size: String )
+        func speedDelegate(speed : String , time : String )
+        func stateDidChange(state : State)
     }
-    
-    // Omitted methods
-    // Omitted properties and methods
 
-    func download(remoteURL: URL? = nil) {
-         delegate?.stateDidChange(state: .waiting)
+
+    class BackgroundDownloader: NSObject , URLSessionDataDelegate , URLSessionDelegate {
         
-       if let remoteURL = remoteURL {
-               downloadURL = remoteURL
-               downloadTask = downloadSession.downloadTask(with: remoteURL)
-               downloadTask?.resume()
-       } else {
-           resume()
+        private var downloadSession: URLSession!
+        
+        // MARK: - Singleton
+        static let shared = BackgroundDownloader()
+        var delegate : ManagerDelegate?
+        var downloadTask : URLSessionDataTask?
+        var resumeData : Data?
+        var downloadURL : URL?
+        var state : State = .paused
+        var expectedContentLength = 0
+        var now = Date()
+        var buffer:NSMutableData = NSMutableData()
+        var timer = Timer()
+        // MARK: - Init
+        
+        private override init() {
+            super.init()
+            
+            let configuration = URLSessionConfiguration.default
+            downloadSession = URLSession(configuration: configuration, delegate: self, delegateQueue: nil)
         }
-
-    }
-//
-//    func cancel() {
-//        downloadTask?.cancel(byProducingResumeData: { (data) in
-//            if let safeData = data {
-//                self.resumeData = data
-//            }
-//        })
-//    }
-    func resume() {
-        delegate?.stateDidChange(state: .waiting)
-        downloadTask?.resume()
-    }
-    
-    func suspend() {
-        downloadSession.getAllTasks { (task) in
-            task.forEach { (task) in
-                task.suspend()
-                self.delegate?.stateDidChange(state: .paused)
-            }
-        }
-     
-    }
-    func cancel() {
-        downloadTask?.cancel()
-        resumeData = nil
-        delegate?.stateDidChange(state: .canceled)
-    }
-    
-    
-    
-}
-// MARK: - URLSessionDelegate
-extension BackgroundDownloader: URLSessionDelegate {
-    
-    func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
-        print("cccccccccccccc")
-        if let error = error {
-            print("cxxxxxxxxxxxxxxxxxx")
-            let err = error as NSError
-
-            delegate?.stateDidChange(state: .normal)
-            if let resume = err.userInfo[NSURLSessionDownloadTaskResumeData] as? Data {
-                print("eeeeeeeeeeeeeeee")
-                        resumeData = resume
-                        downloadTask = session.downloadTask(withResumeData: resume)
-                        delegate?.stateDidChange(state: .waiting)
-                        delegate?.didCompleteWithError(task: task, error: error as NSError, data: resume)
+        
+        // Omitted methods
+        // Omitted properties and methods
+        
+        func download(remoteURL: URL? = nil) {
+            calculteSpeed()
+            
+            if let remoteURL = remoteURL {
+                downloadURL = remoteURL
+                downloadTask = downloadSession.dataTask(with: remoteURL)
+                downloadTask?.resume()
                 
+            } else {
+                resume()
             }
             
         }
-       
-    }
-}
-
-// MARK: - URLSessionDownloadDelegate
-extension BackgroundDownloader: URLSessionDownloadDelegate {
-
-    func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {
-        resumeData = nil
-        delegate?.stateDidChange(state: .done)
-      let fileName = downloadTask.response?.suggestedFilename
-        let document = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first!
-              if let name = fileName {
-                      do {
-                        print(document)
-                        try FileManager.default.moveItem(at: location, to: document.appendingPathComponent(name))
+        
+        func resume() {
+            
+            downloadTask?.resume()
+        }
+        
+        func suspend() {
+            downloadTask?.suspend()
+            
+        }
+        func cancel() {
+            downloadTask?.cancel()
+            
+        }
+        
+        
+        
+        
+        
+        func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
+            DispatchQueue.main.async { [self] in
+                timer.invalidate()
+                if let error = error {
+                    print("download failed:", error.localizedDescription)
+                } else
+                {
+                    print("finished download:")
+                    do {
+                        //download complete, rename the .downloading file to the correct file name
+                        let documentsURL = try FileManager.default.url(for: .documentDirectory, in: .userDomainMask, appropriateFor: nil, create: false)
+                        if task.response?.suggestedFilename != "videoplayback" {
+                            let savedURL = documentsURL.appendingPathComponent((task.response?.suggestedFilename!)!)
+                            
+                            try FileManager.default.moveItem(at: savedURL.appendingPathExtension("downloading") , to: savedURL)
+                            // remove the empty file file.download
+                        } else {
+                            if let ext = UserDefaults.standard.string(forKey: task.originalRequest?.url?.absoluteString ?? "") {
+                                let savedURL = documentsURL.appendingPathComponent((task.response?.suggestedFilename!)!)
+                                try FileManager.default.moveItem(at: savedURL.appendingPathExtension("downloading") , to: savedURL.appendingPathExtension(ext))
+                                UserDefaults.standard.set(nil, forKey: task.originalRequest?.url?.absoluteString ?? "")
+                            }
                         }
-                            
-                        catch let error as NSError {
-                          print(error.localizedDescription)
-                            
+                    }
+                    catch {
+                        print(error.localizedDescription)
+                    }
                 }
-
-                  
-              }
-        delegate?.didFinish(downloadTask: downloadTask, didFinishDownloadingTo: location)
-    }
-    func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didWriteData bytesWritten: Int64, totalBytesWritten: Int64, totalBytesExpectedToWrite: Int64) {
-        delegate?.stateDidChange(state: .downloading)
-        delegate?.progress(downloadTask: downloadTask, didWriteData: bytesWritten, totalBytesWritten: totalBytesWritten, totalBytesExpectedToWrite: totalBytesExpectedToWrite)
-        print(totalBytesWritten)
+            }
+            
+        }
+        
+        
+        
+        
+        func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive response: URLResponse, completionHandler: @escaping (URLSession.ResponseDisposition) -> Void) {
+            expectedContentLength = Int(response.expectedContentLength)
+            
+            completionHandler(.allow)
+            
+        }
+        func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive data: Data) {
+            
+            buffer.append(data)
+            let remainSize = expectedContentLength - buffer.length
+            let readableRemainingSize = Units(bytes: Int64(remainSize)).getReadableUnit()
+            let progress = Double(remainSize) / Double(expectedContentLength)
+            let percentage = Double(round(100*progress)/100)
+            self.delegate?.progressDelegate(progres: percentage, size: readableRemainingSize)
+            
+            do {
+                // save the data to the temp download file
+                let documentsURL = try FileManager.default.url(for: .documentDirectory, in: .userDomainMask, appropriateFor: nil, create: false)
+                let savedURL = documentsURL.appendingPathComponent((dataTask.response?.suggestedFilename!)!)
+                
+                
+                // Write the current data to the temp file as it gets downloaded
+                if FileManager.default.fileExists(atPath: savedURL.appendingPathExtension("downloading").path) {
+                    let err:NSError?
+                    if let fileHandle = try? FileHandle(forUpdating: savedURL.appendingPathExtension("downloading")) {
+                        fileHandle.seekToEndOfFile()
+                        fileHandle.write(data)
+                        fileHandle.closeFile()
+                    }
+                    else {
+                        print("Can't open fileHandle ")
+                    }
+                }
+                else {
+                    FileManager.default.createFile(atPath: savedURL.appendingPathExtension("downloading").path, contents: data, attributes: nil)
+                    print("created")
+                }
+                
+                
+            }
+            catch {
+                print(error.localizedDescription)
+            }
+        }
+        
+        func calculteSpeed() {
+            var preDownloadedBytes = 0
+            timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true, block: { [self] (timer) in
+                                            if let _ = downloadTask {
+                                                let pre = preDownloadedBytes
+                                                let now = buffer.length
+                                                let speed = now - pre
+                                                preDownloadedBytes = now
+                                                let remainSize = expectedContentLength - buffer.length
+                                                let remaingTime = remainSize / speed
+                                                let hours = Int(remaingTime) / 3600
+                                                let minutes = Int(remaingTime) / 60 % 60
+                                                let seconds = Int(remaingTime) % 60
+                                                let remaingTimeString = String(format:"%02i:%02i:%02i", hours, minutes, seconds)
+                                                let speedString = Units(bytes: Int64(speed)).getReadableUnit()
+                                                self.delegate?.speedDelegate(speed: speedString, time: remaingTimeString)
+                                            }})
+            
+        }
+        
         
     }
-}
 
-enum State {
-    case downloading
-    case waiting
-    case done
-    case normal
-    case paused
-    case canceled
-}
+    enum State {
+        case downloading
+        case done
+        case paused
+    }
 
 

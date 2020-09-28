@@ -19,63 +19,27 @@ import MobileCoreServices
 
 
 class ViewController : UIViewController , UITableViewDelegate , UITableViewDataSource , SwipeTableViewCellDelegate , BWWalkthroughViewControllerDelegate , ManagerDelegate {
+    func progressDelegate(progres: Double, size: String) {
+        <#code#>
+    }
+    
+    func speedDelegate(speed: String, time: String) {
+        <#code#>
+    }
+    
+   
+    
     func stateDidChange(state: State) {
         downloadState = state
-        switch state {
-            
-        case  .downloading :
-            DispatchQueue.main.async {
-                self.calculateDownloadSpeed()
-            self.startButton.isHidden = true
-            self.pauseButton.isHidden = false
-                
-            }
-        case .waiting :
-                 DispatchQueue.main.async {
-            self.startButton.isHidden = true
-            self.pauseButton.isHidden = true
-                }
-        case .done :
-                         DispatchQueue.main.async {
-                     if self.Data.isEmpty {
-                    self.startButton.isHidden = true
-                    self.pauseButton.isHidden = true
-                    } else {
-                        self.startButton.isHidden = false
-                        self.pauseButton.isHidden = true
-                 }} 
-        case .normal :
-                 DispatchQueue.main.async {
-                    if self.Data.isEmpty {
-                   self.startButton.isHidden = true
-                   self.pauseButton.isHidden = true
-                   } else {
-                       self.startButton.isHidden = false
-                       self.pauseButton.isHidden = true
-                }}
-        case .paused :
-                 DispatchQueue.main.async {
-            self.startButton.isHidden = false
-            self.pauseButton.isHidden = true
-                }
-        case .canceled :
-                 DispatchQueue.main.async {
-                    if self.Data.isEmpty {
-            self.startButton.isHidden = true
-            self.pauseButton.isHidden = true
-            } else {
-                self.startButton.isHidden = false
-                self.pauseButton.isHidden = true
-                } }
-        }
-        
     }
+    
+    
     func sendData(data: Data) {
         print("recived")
         a = data
     }
     func didFinish(downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {
-     
+        
         self.Timeer?.invalidate()
         DispatchQueue.main.async {
             if self.Data.count >= 2 {
@@ -107,13 +71,13 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         }
         
         a = nil
+        downloadState = .done
     }
     
     func progress(downloadTask: URLSessionDownloadTask, didWriteData bytesWritten: Int64, totalBytesWritten: Int64, totalBytesExpectedToWrite: Int64) {
         DispatchQueue.main.async {
-            
-            
-            let cell = self.downloadTableView.cellForRow(at: self.index) as! myTableViewCell
+            if let celll = self.downloadTableView.cellForRow(at: self.index) {
+                let cell = celll as! myTableViewCell
             cell.nameLabel.text = downloadTask.response?.suggestedFilename
             
             if totalBytesExpectedToWrite > 0 {
@@ -154,32 +118,29 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         }
         
     }
-    
-    func didCompleteWithError(task: URLSessionTask, error: NSError , data: Data?) {
-            print("here")
-        Timeer?.invalidate()
-    
-            if let resumeData = data {
-              
-                    a = resumeData    
-                    print("resumeData completed")
-            } else {
-                DispatchQueue.main.async {
-                    SCLAlertView().showError("Error", subTitle:  "\(error.localizedDescription)")
-                    self.Data.removeFirst()
-                    self.SaveData()
-                    self.stateLabel.text = "No Active Downloads"
-                    
-                    
-                }
-            }
-        
-        
     }
     
+    func didCompleteWithError(task: URLSessionTask, error: NSError , data: Data?) {
     
-    
-    
+        Timeer?.invalidate()
+        
+        if let resumeData = data {
+            
+            a = resumeData
+            print("resumeData completed")
+        } else {
+            DispatchQueue.main.async {
+                SCLAlertView().showError("Error", subTitle:  "\(error.localizedDescription)")
+                self.Data.removeFirst()
+                self.SaveData()
+                self.stateLabel.text = "No Active Downloads"
+                
+                
+            }
+        }
+        }
+        
+
     var a : Data? = nil
     var onPause = false
     let fileManager = FileManager.default
@@ -210,7 +171,60 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     var Data = [URL]()
     
     var savedData = [String]()
-    var downloadState = State.normal
+    var downloadState : State? {
+        didSet {
+            switch downloadState {
+            case  .downloading :
+                DispatchQueue.main.async {
+                    self.calculateDownloadSpeed()
+                    self.startButton.isHidden = true
+                    self.pauseButton.isHidden = false
+                    
+                }
+            case .waiting :
+                DispatchQueue.main.async {
+                    self.startButton.isHidden = true
+                    self.pauseButton.isHidden = true
+                }
+            case .done :
+                DispatchQueue.main.async {
+                    self.Timeer?.invalidate()
+                    if self.Data.isEmpty {
+                        self.startButton.isHidden = true
+                        self.pauseButton.isHidden = true
+                    } else {
+                        self.startButton.isHidden = false
+                        self.pauseButton.isHidden = true
+                    }}
+            case .normal :
+                DispatchQueue.main.async {
+                    if self.Data.isEmpty {
+                        self.startButton.isHidden = true
+                        self.pauseButton.isHidden = true
+                    } else {
+                        self.startButton.isHidden = false
+                        self.pauseButton.isHidden = true
+                    }}
+            case .paused :
+                DispatchQueue.main.async {
+                    self.startButton.isHidden = false
+                    self.pauseButton.isHidden = true
+                }
+            case .canceled :
+                DispatchQueue.main.async {
+                    if self.Data.isEmpty {
+                        self.startButton.isHidden = true
+                        self.pauseButton.isHidden = true
+                    } else {
+                        self.startButton.isHidden = false
+                        self.pauseButton.isHidden = true
+                    } }
+                
+           default: break
+            }
+            
+        }
+    }
     
     fileprivate var cellColor1 = UIColor(patternImage: #imageLiteral(resourceName: "Rectangle 3-1"))
     fileprivate var deleteColor = UIColor(red: 39/255 , green: 37/255, blue: 56/255, alpha: 1)
@@ -301,7 +315,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         NotificationCenter.default.addObserver(self,selector: #selector(self.mlinkCame),name: NSNotification.Name(rawValue: "reload"),object: nil)
         NotificationCenter.default.addObserver(self,selector: #selector(self.rjAddLink(notification:)),name: NSNotification.Name(rawValue: "rjWebReload"),object: nil)
         
-        
+        downloadState = .normal
         downloader.delegate = self
         
         
@@ -313,7 +327,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
             defualts.set(true, forKey: "firstTime")
             
         }
-        if defualts.bool(forKey: "state") != nil {
+        if defualts.bool(forKey: "state") {
             state = !defualts.bool(forKey: "state")
             
             ChangeTheme()
@@ -405,11 +419,9 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
             
             // handle action by updating model with deletion
             
-            
+             self.downloadState = .normal
             if self.Data.count <= 1 && indexPath.row == 0 {
-                if self.downloadState == .downloading {
                     self.downloader.cancel()
-                }
                 self.fileManager.clearTmpDirectory()
                 self.a = nil
                 self.Timeer?.invalidate()
@@ -420,15 +432,13 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
                 self.progressCircle.progress = 0
                 self.progressLabel.text = "0%"
                 self.stateLabel.text = "No Active Downloads"
-                self.startButton.isHidden = true
-                self.pauseButton.isHidden = true
+              
                 
                 self.downloadTableView.reloadSections([0], with: UITableView.RowAnimation.fade)
             }
             else if self.Data.count > 1  && indexPath.row == 0 {
-                if self.downloadState == .downloading {
-                    self.downloader.cancel()
-                }
+                self.downloader.cancel()
+                
                 self.a = nil
                 self.fileManager.clearTmpDirectory()
                 self.Timeer?.invalidate()
@@ -467,16 +477,17 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         
-        
+        if Data.count >= indexPath.row {
         UIPasteboard.general.string = Data[indexPath.row].absoluteString
         SCLAlertView().showSuccess("Link Copied", subTitle: Data[indexPath.row].lastPathComponent)
         tableView.deselectRow(at: indexPath, animated: true)
+    }
     }
     
     
     //Below Button Actions
     func ChangeTheme()  {
-        fileManager.clearTmpDirectory()
+       
         
         
         if state == false {
@@ -518,7 +529,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
             txt.insertText(UIPasteboard.general.string!)
         }
         alert.addButton("Add Link") {
-            self.addLink(txt: txt.text!)
+            self.addLink(txt: txt.text ?? "")
             
         }
         
@@ -632,7 +643,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     func BeingDownload() {
         
         nextState = defualts.bool(forKey: "nextstate")
-    
+        
         ////////////////////////////////////////////////////////////////////////////////////////////
         self.stateLabel.text = "Waiting..."
         
@@ -698,13 +709,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     
     
     
-    func getSaveFileUrl(fileName: String) -> URL {
-        let documentsURL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
-        let nameUrl = URL(string: fileName)
-        let fileURL = documentsURL.appendingPathComponent((nameUrl?.lastPathComponent)!)
-        NSLog(fileURL.absoluteString)
-        return fileURL;
-    }
+
     
     func SaveData() {
         savedData = Data.compactMap { $0.absoluteString }
@@ -716,43 +721,45 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     }
     
     func calculateDownloadSpeed(){
-        let cell = downloadTableView.cellForRow(at: index) as! myTableViewCell
-        
-        Timeer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true, block: { (Timer) in
+        if let celll = downloadTableView.cellForRow(at: index)  {
+            let cell = celll as! myTableViewCell
+            var previous : Int64 = 0
+            Timeer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true, block: { (Timer) in
+                if  self.downloadState == .downloading {
+                    if let now = self.downloader.downloadTask?.countOfBytesReceived {
+                        let speed = (now - previous)/1000
+                        var remaingTime : Int = 0
+                        if speed != 0 {
+                            remaingTime = self.remainingSize / Int(speed)
+                            
+                            let hours = Int(remaingTime) / 3600
+                            let minutes = Int(remaingTime) / 60 % 60
+                            let seconds = Int(remaingTime) % 60
+                            cell.remainLabel.text = String(format:"%02i:%02i:%02i", hours, minutes, seconds)
+                            
+                        }
+                        else {
+                            
+                            return
+                        }
+                        
+                        if speed <= 999 {
+                            self.stateLabel.text =  "Downloading With \(speed) KB/s"
+                        }
+                        else {
+                            self.stateLabel.text =  "Downloading With \(Double(speed/10)/100) MB/s"
+                        }
+                        previous = now
+                        cell.remainLabel.isHidden = false
+                        
+                        
+                    }
+                }
+            })
             
-            let speed = self.totalDownloadedBytes - self.prevDownloadedBytes
-            var remaingTime : Int = 0
-            if speed != 0 {
-                remaingTime = self.remainingSize / speed
-                
-                let hours = Int(remaingTime) / 3600
-                let minutes = Int(remaingTime) / 60 % 60
-                let seconds = Int(remaingTime) % 60
-                cell.remainLabel.text = String(format:"%02i:%02i:%02i", hours, minutes, seconds)
-                
-            }
-            else {
-                
-                return
-            }
             
-            if speed <= 999 {
-                self.stateLabel.text =  "Downloading With \(speed) KB/s"
-            }
-            else {
-                self.stateLabel.text =  "Downloading With \(Double(speed/10)/100) MB/s"
-            }
-            self.prevDownloadedBytes = self.totalDownloadedBytes
-            cell.remainLabel.isHidden = false
-            
-            
-            
-            
-        })
-        
-        
+        }
     }
-    
     func ChangeColor()  {
         cellColor1 = UIColor(patternImage: #imageLiteral(resourceName: "r3"))
         deleteColor = UIColor(red: 70/255, green: 88/255, blue: 109/255, alpha: 1)

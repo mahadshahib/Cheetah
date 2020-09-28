@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="16097" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="17156" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
     <device id="retina5_9" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="16087"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="17125"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <customFonts key="customFonts">
@@ -145,6 +146,7 @@
                                 </connections>
                             </button>
                         </subviews>
+                        <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
                         <color key="backgroundColor" red="0.15686274510000001" green="0.1450980392" blue="0.22352941179999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <constraints>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="Xeu-B5-OWx" secondAttribute="trailing" constant="10" id="2Ag-Zz-Ffh"/>
@@ -174,7 +176,6 @@
                             <constraint firstItem="bpV-Pz-1ax" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" constant="165" id="p4T-1k-hLi"/>
                             <constraint firstItem="aqn-yq-gyb" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" id="r7T-aV-uRQ"/>
                         </constraints>
-                        <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
                     </view>
                     <connections>
                         <outlet property="aButton" destination="8mz-hw-E7j" id="ykU-jI-nF3"/>
@@ -326,6 +327,7 @@
                                 </constraints>
                             </scrollView>
                         </subviews>
+                        <viewLayoutGuide key="safeArea" id="HDQ-zM-BML"/>
                         <color key="backgroundColor" red="0.15686274510000001" green="0.1450980392" blue="0.22352941179999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <constraints>
                             <constraint firstItem="geb-OF-eBf" firstAttribute="leading" secondItem="HDQ-zM-BML" secondAttribute="leading" id="0Tg-Gw-VGe"/>
@@ -334,7 +336,6 @@
                             <constraint firstItem="geb-OF-eBf" firstAttribute="trailing" secondItem="HDQ-zM-BML" secondAttribute="trailing" id="ais-0X-fIs"/>
                             <constraint firstItem="geb-OF-eBf" firstAttribute="top" secondItem="HDQ-zM-BML" secondAttribute="top" constant="-44" id="uB2-Jj-WBz"/>
                         </constraints>
-                        <viewLayoutGuide key="safeArea" id="HDQ-zM-BML"/>
                     </view>
                     <size key="freeformSize" width="375" height="1000"/>
                     <connections>
@@ -376,6 +377,7 @@
                                 </connections>
                             </button>
                         </subviews>
+                        <viewLayoutGuide key="safeArea" id="6O3-G1-wjZ"/>
                         <color key="backgroundColor" red="0.93725490196078431" green="0.53333333333333333" blue="0.46274509803921571" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                         <constraints>
                             <constraint firstItem="OLn-1j-HGy" firstAttribute="leading" secondItem="6O3-G1-wjZ" secondAttribute="leading" constant="16" id="25C-Wd-NYq"/>
@@ -385,7 +387,6 @@
                             <constraint firstItem="5Zs-39-fMK" firstAttribute="centerX" secondItem="PgI-V6-S1Q" secondAttribute="centerX" id="o2Q-lA-eGJ"/>
                             <constraint firstItem="6O3-G1-wjZ" firstAttribute="bottom" secondItem="N4n-Ia-zK0" secondAttribute="bottom" constant="16" id="z6v-Rn-vBM"/>
                         </constraints>
-                        <viewLayoutGuide key="safeArea" id="6O3-G1-wjZ"/>
                     </view>
                     <connections>
                         <outlet property="closeButton" destination="5Zs-39-fMK" id="18s-zk-VZm"/>
@@ -419,6 +420,7 @@
                                 <nil key="highlightedColor"/>
                             </label>
                         </subviews>
+                        <viewLayoutGuide key="safeArea" id="YUc-7N-hwX"/>
                         <color key="backgroundColor" red="0.93725490199999995" green="0.53333333329999999" blue="0.46274509800000002" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                         <constraints>
                             <constraint firstItem="RH8-UJ-x7Y" firstAttribute="leading" secondItem="YUc-7N-hwX" secondAttribute="leading" constant="16" id="O0J-xD-Wu2"/>
@@ -430,7 +432,6 @@
                             <constraint firstItem="YUc-7N-hwX" firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="20r-l8-Qlk" secondAttribute="bottom" constant="15" id="vVw-ra-5Y8"/>
                             <constraint firstItem="YUc-7N-hwX" firstAttribute="trailing" secondItem="20r-l8-Qlk" secondAttribute="trailing" constant="16" id="zcx-tO-3eq"/>
                         </constraints>
-                        <viewLayoutGuide key="safeArea" id="YUc-7N-hwX"/>
                     </view>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="GDI-76-DFF" userLabel="First Responder" sceneMemberID="firstResponder"/>
@@ -449,6 +450,7 @@
                                 <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
                             </imageView>
                         </subviews>
+                        <viewLayoutGuide key="safeArea" id="bnv-fo-RAD"/>
                         <color key="backgroundColor" red="0.93725490199999995" green="0.53333333329999999" blue="0.46274509800000002" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                         <constraints>
                             <constraint firstAttribute="bottom" secondItem="s6j-zg-Fcq" secondAttribute="bottom" id="942-Bx-PCa"/>
@@ -456,7 +458,6 @@
                             <constraint firstItem="s6j-zg-Fcq" firstAttribute="leading" secondItem="wWV-a1-Z49" secondAttribute="leading" id="Pb0-iw-nLx"/>
                             <constraint firstItem="s6j-zg-Fcq" firstAttribute="top" secondItem="wWV-a1-Z49" secondAttribute="top" id="ras-Dm-JL6"/>
                         </constraints>
-                        <viewLayoutGuide key="safeArea" id="bnv-fo-RAD"/>
                     </view>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="df4-T8-9zR" userLabel="First Responder" sceneMemberID="firstResponder"/>
@@ -485,6 +486,7 @@
                                 <nil key="highlightedColor"/>
                             </label>
                         </subviews>
+                        <viewLayoutGuide key="safeArea" id="2FZ-aI-Tdx"/>
                         <color key="backgroundColor" red="0.93725490199999995" green="0.53333333329999999" blue="0.46274509800000002" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                         <constraints>
                             <constraint firstItem="YCj-fF-EBq" firstAttribute="top" secondItem="2FZ-aI-Tdx" secondAttribute="top" id="EER-Nw-fsF"/>
@@ -495,7 +497,6 @@
                             <constraint firstItem="gHp-2e-FjF" firstAttribute="leading" secondItem="2FZ-aI-Tdx" secondAttribute="leading" constant="16" id="q33-VO-WtB"/>
                             <constraint firstItem="2FZ-aI-Tdx" firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="gHp-2e-FjF" secondAttribute="bottom" constant="17" id="wPH-ae-4kt"/>
                         </constraints>
-                        <viewLayoutGuide key="safeArea" id="2FZ-aI-Tdx"/>
                     </view>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="FyS-eu-4mJ" userLabel="First Responder" sceneMemberID="firstResponder"/>
@@ -524,6 +525,7 @@
                                 <nil key="highlightedColor"/>
                             </label>
                         </subviews>
+                        <viewLayoutGuide key="safeArea" id="m0n-z3-eYK"/>
                         <color key="backgroundColor" red="0.93725490199999995" green="0.53333333329999999" blue="0.46274509800000002" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                         <constraints>
                             <constraint firstItem="m0n-z3-eYK" firstAttribute="trailing" secondItem="SLo-jf-qQq" secondAttribute="trailing" constant="16" id="BAf-Df-1Zh"/>
@@ -534,7 +536,6 @@
                             <constraint firstItem="m0n-z3-eYK" firstAttribute="trailing" secondItem="Yxg-0r-5dV" secondAttribute="trailing" constant="16" id="w1i-BJ-at6"/>
                             <constraint firstItem="m0n-z3-eYK" firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="SLo-jf-qQq" secondAttribute="bottom" constant="15" id="yKJ-3p-Ksd"/>
                         </constraints>
-                        <viewLayoutGuide key="safeArea" id="m0n-z3-eYK"/>
                     </view>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="rJz-Vl-SCt" userLabel="First Responder" sceneMemberID="firstResponder"/>
@@ -717,14 +718,15 @@
                                     <action selector="startSwitch:" destination="wwU-nb-OlP" eventType="touchUpInside" id="6Y2-UJ-8XY"/>
                                 </connections>
                             </button>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="wx3-Sg-Xov">
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="wx3-Sg-Xov">
                                 <rect key="frame" x="0.0" y="94" width="375" height="172"/>
                                 <connections>
                                     <action selector="bigDismiss:" destination="wwU-nb-OlP" eventType="touchUpInside" id="mK9-kR-kDK"/>
                                 </connections>
                             </button>
                         </subviews>
-                        <color key="backgroundColor" cocoaTouchSystemColor="scrollViewTexturedBackgroundColor"/>
+                        <viewLayoutGuide key="safeArea" id="xgs-XN-XJQ"/>
+                        <color key="backgroundColor" systemColor="scrollViewTexturedBackgroundColor"/>
                         <constraints>
                             <constraint firstItem="44w-km-Dw0" firstAttribute="top" secondItem="xgs-XN-XJQ" secondAttribute="top" constant="230" id="0yq-4B-pWt"/>
                             <constraint firstItem="44w-km-Dw0" firstAttribute="bottom" secondItem="xgs-XN-XJQ" secondAttribute="bottom" constant="34" id="5KF-G8-Syt"/>
@@ -737,7 +739,6 @@
                             <constraint firstItem="xgs-XN-XJQ" firstAttribute="trailing" secondItem="44w-km-Dw0" secondAttribute="trailing" constant="3" id="cpv-dE-VyG"/>
                             <constraint firstItem="wx3-Sg-Xov" firstAttribute="top" secondItem="OHx-Df-51Q" secondAttribute="bottom" constant="8" id="x2a-y8-04e"/>
                         </constraints>
-                        <viewLayoutGuide key="safeArea" id="xgs-XN-XJQ"/>
                     </view>
                     <connections>
                         <outlet property="addSwitch" destination="tqo-6N-o1g" id="N8z-oK-3Sk"/>
@@ -824,14 +825,14 @@
                                 </wkWebViewConfiguration>
                             </wkWebView>
                         </subviews>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor" cocoaTouchSystemColor="whiteColor"/>
+                        <viewLayoutGuide key="safeArea" id="Pkm-4a-XsY"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
                             <constraint firstItem="06c-lY-10Q" firstAttribute="leading" secondItem="Pkm-4a-XsY" secondAttribute="leading" id="Huq-Ze-F2m"/>
                             <constraint firstItem="06c-lY-10Q" firstAttribute="top" secondItem="Pkm-4a-XsY" secondAttribute="top" id="Nhw-dl-10e"/>
                             <constraint firstAttribute="bottom" secondItem="06c-lY-10Q" secondAttribute="bottom" id="W42-wa-ZIH"/>
                             <constraint firstItem="06c-lY-10Q" firstAttribute="trailing" secondItem="Pkm-4a-XsY" secondAttribute="trailing" id="eb7-st-fyj"/>
                         </constraints>
-                        <viewLayoutGuide key="safeArea" id="Pkm-4a-XsY"/>
                     </view>
                     <connections>
                         <outlet property="webkit" destination="06c-lY-10Q" id="OKI-P4-zU1"/>
@@ -863,5 +864,11 @@
         <image name="telegram" width="221" height="50"/>
         <image name="theme2" width="68" height="68"/>
         <image name="triangle" width="21" height="23"/>
+        <systemColor name="scrollViewTexturedBackgroundColor">
+            <color red="0.43529411764705878" green="0.44313725490196082" blue="0.47450980392156861" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
     </resources>
 </document>

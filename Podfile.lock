@@ -1,13 +1,13 @@
 PODS:
-  - Bolts/Tasks (1.9.0)
+  - Bolts/Tasks (1.9.1)
   - FileExplorer (1.0.4)
   - FittedSheets (1.0.0)
   - Kanna (4.0.2)
   - MKRingProgressView (2.1.1)
-  - Parse (1.17.1):
-    - Parse/Core (= 1.17.1)
-  - Parse/Core (1.17.1):
-    - Bolts/Tasks (~> 1.9)
+  - Parse (1.19.0):
+    - Parse/Core (= 1.19.0)
+  - Parse/Core (1.19.0):
+    - Bolts/Tasks (= 1.9.1)
   - ProgressHUD (2.60)
   - SCLAlertView (0.8)
   - SibcheStoreKit (4.1.2)
@@ -28,32 +28,32 @@ DEPENDENCIES:
 
 SPEC REPOS:
   https://github.com/CocoaPods/Specs.git:
-    - Bolts
     - FileExplorer
     - FittedSheets
     - Kanna
     - MKRingProgressView
-    - Parse
     - ProgressHUD
     - SCLAlertView
     - SwipeCellKit
     - VVBlurPresentation
   trunk:
+    - Bolts
+    - Parse
     - SibcheStoreKit
 
 SPEC CHECKSUMS:
-  Bolts: ac6567323eac61e203f6a9763667d0f711be34c8
+  Bolts: 8c1e8aab2f603387b8b9924f57d1d64f43d3ffdc
   FileExplorer: 1f7fbfa839ac391f0fb57b07eb289daa7c090a31
   FittedSheets: 15ee09759706a1539b08c4ae9752b035d67d3c0e
   Kanna: c60b61d72554bf04ed1ee074f9b379855cab4892
   MKRingProgressView: 6142b3bc5d6a94c03c58dded51133e5579d8046f
-  Parse: d3edaf8c7c722cb33cb83ba7821d015ae32d362d
+  Parse: 0fb5c7cc7ee5900f2434e24607d0496155b8d04f
   ProgressHUD: 4e4efbaf4f5de8bd32e0c4c3b6644a90ea1a8c3e
   SCLAlertView: 6a77bb2edfc65e04dbe57725546cb4107a506b85
   SibcheStoreKit: d9c77132326bbc8fe6e2f621344a94969d6fe552
   SwipeCellKit: d8f2617538ce3021cb0a11d1b93856a06a2f2e20
   VVBlurPresentation: 62c0a9d6ac22f9bed99c0c5735e7eae8156bc618
 
-PODFILE CHECKSUM: d587e7283384d38139e94bc27aec4d7b68dbaa11
+PODFILE CHECKSUM: 161e1db0d1361b7cd6d3b9c330c9de165f3cd770
 
 COCOAPODS: 1.9.0.beta.3

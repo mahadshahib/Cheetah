@@ -48,6 +48,7 @@ class PurchaseViewController: UIViewController  , UITextFieldDelegate {
     }
     override func viewDidAppear(_ animated: Bool) {
         emailTextField.delegate = self
+        emailTextField.backgroundColor = .white
         emailTextField.returnKeyType = .done
         
     }
@@ -242,12 +243,7 @@ class PurchaseViewController: UIViewController  , UITextFieldDelegate {
                      }
                      */
                     
-                    
-                    
-                    
-                    
-                    
-                    
+   
                 }
                 else {
                     SCLAlertView().showError("ناموفق", subTitle: "لایسنسی برای این ایمیل ثبت نشده")
