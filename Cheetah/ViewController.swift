@@ -20,11 +20,11 @@ import MobileCoreServices
 
 class ViewController : UIViewController , UITableViewDelegate , UITableViewDataSource , SwipeTableViewCellDelegate , BWWalkthroughViewControllerDelegate , ManagerDelegate {
     func progressDelegate(progres: Double, size: String) {
-        <#code#>
+        print("progres")
     }
     
     func speedDelegate(speed: String, time: String) {
-        <#code#>
+        //print(speed)
     }
     
    

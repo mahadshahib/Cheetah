@@ -120,8 +120,9 @@
             buffer.append(data)
             let remainSize = expectedContentLength - buffer.length
             let readableRemainingSize = Units(bytes: Int64(remainSize)).getReadableUnit()
-            let progress = Double(remainSize) / Double(expectedContentLength)
+            let progress = Double(buffer.length) / Double(expectedContentLength)
             let percentage = Double(round(100*progress)/100)
+            
             self.delegate?.progressDelegate(progres: percentage, size: readableRemainingSize)
             
             do {
@@ -158,18 +159,23 @@
             var preDownloadedBytes = 0
             timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true, block: { [self] (timer) in
                                             if let _ = downloadTask {
+                                                
                                                 let pre = preDownloadedBytes
                                                 let now = buffer.length
                                                 let speed = now - pre
                                                 preDownloadedBytes = now
                                                 let remainSize = expectedContentLength - buffer.length
+                                                if speed != 0 {
                                                 let remaingTime = remainSize / speed
                                                 let hours = Int(remaingTime) / 3600
                                                 let minutes = Int(remaingTime) / 60 % 60
                                                 let seconds = Int(remaingTime) % 60
+                                                
                                                 let remaingTimeString = String(format:"%02i:%02i:%02i", hours, minutes, seconds)
                                                 let speedString = Units(bytes: Int64(speed)).getReadableUnit()
                                                 self.delegate?.speedDelegate(speed: speedString, time: remaingTimeString)
+                                                }
+                                                
                                             }})
             
         }
@@ -181,6 +187,9 @@
         case downloading
         case done
         case paused
+        case normal
+        case canceled
+        case waiting
     }
 
 
