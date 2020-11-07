@@ -233,11 +233,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
             defualts.set(true, forKey: "firstTime")
             
         }
-        if defualts.bool(forKey: "state") {
-            state = !defualts.bool(forKey: "state")
-            
-            ChangeTheme()
-        }
+    
         
         
         if let s =  defualts.array(forKey: "data") {
@@ -262,7 +258,8 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         
         downloadTableView.delegate = self
         downloadTableView.dataSource = self
-        downloadTableView.rowHeight = 75
+        downloadTableView.rowHeight = UITableView.automaticDimension
+        downloadTableView.estimatedRowHeight = 65
         downloadTableView.register(UINib(nibName: "myTableViewCell", bundle: nil), forCellReuseIdentifier: "cell")
         // MARK: -
         
@@ -303,19 +300,25 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         
         switch Data[indexPath.row].pathExtension  {
         case "mp3" , "ogg" , "m4a" , "wav":
-            cell.typeImage.image = #imageLiteral(resourceName: "Icon MP3")
+            cell.typeImage.image = #imageLiteral(resourceName: "sound")
         case "mp4" , "mkv" , "avi" , "flv" , "mov" , "3gp" :
-            cell.typeImage.image = #imageLiteral(resourceName: "Icon MP4")
-        case "zip" , "rar" , "7z" :
-            cell.typeImage.image = #imageLiteral(resourceName: "Icon ZIP")
-        case "jpg" , "jpeg" , "gif" , "png" , "psd" , "tiff" , "hevc" :
-            cell.typeImage.image = #imageLiteral(resourceName: "Icon JPG")
+            cell.typeImage.image = #imageLiteral(resourceName: "video")
+        case "rar" , "7z" :
+            cell.typeImage.image = #imageLiteral(resourceName: "rar")
+        case "zip" :
+            cell.typeImage.image = #imageLiteral(resourceName: "zip")
+        case "jpg" , "jpeg" , "gif"  , "psd" , "tiff" , "hevc" :
+            cell.typeImage.image = #imageLiteral(resourceName: "jpg")
         case "pdf" :
-            cell.typeImage.image = #imageLiteral(resourceName: "Icon PDF")
-        case "txt" :
-            cell.typeImage.image = #imageLiteral(resourceName: "Icon TXT")
+            cell.typeImage.image = #imageLiteral(resourceName: "pdf")
+        case "doc" :
+            cell.typeImage.image = #imageLiteral(resourceName: "doc")
+        case "png" :
+            cell.typeImage.image = #imageLiteral(resourceName: "png")
+        case "pdf" :
+            cell.typeImage.image = #imageLiteral(resourceName: "pdf")
         default:
-            cell.typeImage.image = #imageLiteral(resourceName: "Icon CSS")
+            cell.typeImage.image = #imageLiteral(resourceName: "file")
         }
         
         cell.delegate = self
@@ -375,41 +378,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     }
     
     
-    //Below Button Actions
-    func ChangeTheme()  {
-       
-        
-        
-        if state == false {
-            
-            topRectangle.image = #imageLiteral(resourceName: "r2")
-            sButton.setImage(#imageLiteral(resourceName: "settings"), for: .normal)
-            fButton.setImage(#imageLiteral(resourceName: "newFilesBlue"), for: .normal)
-            aButton.setImage(#imageLiteral(resourceName: "a"), for: .normal)
-            tButton.setImage(#imageLiteral(resourceName: "theme1"), for: .normal)
-            
-            view.backgroundColor = UIColor(red: 70/255, green: 88/255, blue: 109/255, alpha: 1)
-            downloadTableView.backgroundColor = UIColor(red: 70/255, green: 88/255, blue: 109/255, alpha: 1)
-            ChangeColor()
-            state = true
-            
-            
-        }
-        else {
-            topRectangle.image = #imageLiteral(resourceName: "Rectangle 2")
-            sButton.setImage(#imageLiteral(resourceName: "settings2"), for: .normal)
-            fButton.setImage(#imageLiteral(resourceName: "NewFilesRed"), for: .normal)
-            aButton.setImage(#imageLiteral(resourceName: "add"), for: .normal)
-            tButton.setImage(#imageLiteral(resourceName: "theme2"), for: .normal)
-            
-            view.backgroundColor = UIColor(red: 40/255, green: 37/255, blue: 57/255, alpha: 1)
-            downloadTableView.backgroundColor = UIColor(red: 40/255, green: 37/255, blue: 57/255, alpha: 1)
-            ChangeColorToDefualt()
-            state = false
-        }
-        defualts.set(state, forKey: "state")
-        
-    }
+    
     @IBAction func addButton(_ sender: Any) {
         
         let alert = SCLAlertView()
@@ -428,9 +397,6 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         
     }
     
-    @IBAction func changeThemeButton(_ sender: Any) {
-        ChangeTheme()
-    }
     
     
     @IBAction func settingButton(_ sender: Any) {
