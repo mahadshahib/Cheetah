@@ -10,7 +10,7 @@
     import SCLAlertView
     protocol ManagerDelegate {
         func progressDelegate(progres: Double , size: String )
-        func speedDelegate(speed : String , time : String )
+        func speedDelegate(speed : String , time : String , name : String )
         func stateDidChange(state : State)
     }
 
@@ -46,11 +46,34 @@
             calculteSpeed()
             self.state = .waiting
             self.delegate?.stateDidChange(state: state)
+            downloadURL = remoteURL
             if let remoteURL = remoteURL {
-                downloadURL = remoteURL
-                downloadTask = downloadSession.dataTask(with: remoteURL)
-                downloadTask?.resume()
+                let documentsURL = try! FileManager.default.url(for: .documentDirectory, in: .userDomainMask, appropriateFor: nil, create: false)
+                let savedURL = documentsURL.appendingPathComponent(remoteURL.lastPathComponent)
                 
+                
+                // Write the current data to the temp file as it gets downloaded
+                if FileManager.default.fileExists(atPath: savedURL.appendingPathExtension("downloading").path) {
+                    do {
+                        let resumeData = try Data(contentsOf: savedURL.appendingPathExtension("downloading"))
+                        let count = resumeData.count
+                        var request = URLRequest(url: remoteURL)
+                        request.setValue("bytes=\(count)-", forHTTPHeaderField: "Range")
+                        buffer = NSMutableData()
+                        buffer.append(resumeData)
+                        downloadTask = downloadSession.dataTask(with: request)
+                        downloadTask?.resume()
+                    } catch  {
+                        if let error = error as? NSError {
+                            SCLAlertView().showError("Error \(error.code)", subTitle: error.localizedDescription)
+                    }
+                       
+                    }
+                } else {
+                    downloadTask = downloadSession.dataTask(with: remoteURL)
+                    downloadTask?.resume()
+                }
+  
             } else {
                 resume()
             }
@@ -95,7 +118,7 @@
                     do {
             
                         if task.response?.suggestedFilename != "videoplayback" {
-                            let savedURL = documentsURL.appendingPathComponent((task.response?.suggestedFilename!)!)
+                            let savedURL = documentsURL.appendingPathComponent(task.originalRequest?.url?.lastPathComponent ?? "")
                             var finalSavedURL = documentsURL.appendingPathComponent((task.response?.suggestedFilename!)!)
                             var count = 1
                             while FileManager.default.fileExists(atPath: finalSavedURL.path) {
@@ -112,7 +135,7 @@
                             // remove the empty file file.download
                         } else {
                             if let ext = UserDefaults.standard.string(forKey: task.originalRequest?.url?.absoluteString ?? "") {
-                                let savedURL = documentsURL.appendingPathComponent((task.response?.suggestedFilename!)!)
+                                let savedURL = documentsURL.appendingPathComponent(task.originalRequest?.url?.lastPathComponent ?? "")
                                 try FileManager.default.moveItem(at: savedURL.appendingPathExtension("downloading") , to: savedURL.appendingPathExtension(ext))
                                 UserDefaults.standard.set(nil, forKey: task.originalRequest?.url?.absoluteString ?? "")
                                 self.state = .done
@@ -124,7 +147,8 @@
                     }
                     catch {
                         if let error = error as? NSError {
-                            let savedURL = documentsURL.appendingPathComponent((task.response?.suggestedFilename!)!)
+                            let savedURL = documentsURL.appendingPathComponent(task.originalRequest?.url?.lastPathComponent ?? "")
+                                                                               
                             SCLAlertView().showError("Error \(error.code)", subTitle: error.localizedDescription)
                             try! FileManager.default.removeItem(at: savedURL.appendingPathExtension("downloading"))
                         
@@ -140,7 +164,7 @@
         
         func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive response: URLResponse, completionHandler: @escaping (URLSession.ResponseDisposition) -> Void) {
            
-            expectedContentLength = Int(response.expectedContentLength)
+            expectedContentLength = Int(response.expectedContentLength) + buffer.length
       
             completionHandler(.allow)
             
@@ -159,7 +183,7 @@
             do {
                 // save the data to the temp download file
                 let documentsURL = try FileManager.default.url(for: .documentDirectory, in: .userDomainMask, appropriateFor: nil, create: false)
-                let savedURL = documentsURL.appendingPathComponent((dataTask.response?.suggestedFilename!)!)
+                let savedURL = documentsURL.appendingPathComponent("\( dataTask.originalRequest?.url?.lastPathComponent ?? "")")
                 
                 
                 // Write the current data to the temp file as it gets downloaded
@@ -206,7 +230,7 @@
                                                 
                                                 let remaingTimeString = String(format:"%02i:%02i:%02i", hours, minutes, seconds)
                                                 let speedString = Units(bytes: Int64(speed)).getReadableUnit()
-                                                self.delegate?.speedDelegate(speed: speedString, time: remaingTimeString)
+                                                    self.delegate?.speedDelegate(speed: speedString, time: remaingTimeString, name: (downloadTask?.response?.suggestedFilename ?? downloadURL?.lastPathComponent) ?? "")
                                                 }
                                                 
                                             }})

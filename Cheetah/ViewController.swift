@@ -32,12 +32,13 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         }
     }
     
-    func speedDelegate(speed: String, time: String) {
+    func speedDelegate(speed: String, time: String , name : String) {
         DispatchQueue.main.async { [self] in
             if let _ = downloadTableView.cellForRow(at: IndexPath(row: 0, section: 0)) {
                 let cell = downloadTableView.cellForRow(at: IndexPath(row: 0, section: 0)) as! myTableViewCell
                 cell.remainLabel.isHidden = false
                 cell.remainLabel.text = time
+                cell.nameLabel.text = name
                 self.stateLabel.text = "Downloading with \(speed)"
             }
         }

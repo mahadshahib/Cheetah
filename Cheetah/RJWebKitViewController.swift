@@ -51,7 +51,7 @@ class RJWebKitViewController: UIViewController , WKUIDelegate , WKNavigationDele
         NotificationCenter.default.addObserver(self, selector: #selector(clipboardChanged),
           name: UIPasteboard.changedNotification, object: nil)
         if rj == true {
-            setWebView(url: URL(string: "https://www.cheetateam.ir/rjdownloader/#/")!)
+            setWebView(url: URL(string: "https://www.cheetateam.ir/rjdownloader")!)
         } else {
             setWebView(url: browserLink!)
      
