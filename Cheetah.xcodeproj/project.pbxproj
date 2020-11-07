@@ -18,10 +18,24 @@
 		0C1E2AC421110AD200A54CCA /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 0C1E2AC221110AD200A54CCA /* LaunchScreen.storyboard */; };
 		0C3DE5CB24B3ACFF00A2FEEC /* YoutubeJSONModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C3DE5CA24B3ACFF00A2FEEC /* YoutubeJSONModel.swift */; };
 		0C56150622C3A78000325449 /* ProgressBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C56150522C3A78000325449 /* ProgressBar.swift */; };
-		0C63A24D212DA8DB0094B062 /* 20.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 0C63A24C212DA8DB0094B062 /* 20.mp3 */; };
+		0C63A24D212DA8DB0094B062 /* 21.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 0C63A24C212DA8DB0094B062 /* 21.mp3 */; };
 		0C8A27E923BCED0300D72407 /* Units.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C8A27E823BCED0300D72407 /* Units.swift */; };
 		0C9E47532111ED9F002CECF8 /* myTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C9E47512111ED9F002CECF8 /* myTableViewCell.swift */; };
 		0C9E47542111ED9F002CECF8 /* myTableViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 0C9E47522111ED9F002CECF8 /* myTableViewCell.xib */; };
+		0CB053482557073200C9CB48 /* 20.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 0CB053472557073200C9CB48 /* 20.mp3 */; };
+		0CB05352255709BA00C9CB48 /* SoundPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CB05351255709BA00C9CB48 /* SoundPlayer.swift */; };
+		0CB0536425570C1100C9CB48 /* IRANSansMobile_Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0CB0535725570C1100C9CB48 /* IRANSansMobile_Black.ttf */; };
+		0CB0536525570C1100C9CB48 /* IRANSansMobile_Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0CB0535825570C1100C9CB48 /* IRANSansMobile_Medium.ttf */; };
+		0CB0536625570C1100C9CB48 /* IRANSansMobile_UltraLight.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0CB0535925570C1100C9CB48 /* IRANSansMobile_UltraLight.ttf */; };
+		0CB0536725570C1100C9CB48 /* IRANSansMobile.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0CB0535A25570C1100C9CB48 /* IRANSansMobile.ttf */; };
+		0CB0536825570C1100C9CB48 /* IRANSansMobile_Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0CB0535B25570C1100C9CB48 /* IRANSansMobile_Bold.ttf */; };
+		0CB0536925570C1100C9CB48 /* IRANSansMobile_Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0CB0535C25570C1100C9CB48 /* IRANSansMobile_Light.ttf */; };
+		0CB0536A25570C1100C9CB48 /* Fonts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CB0535D25570C1100C9CB48 /* Fonts.swift */; };
+		0CB0536B25570C1100C9CB48 /* Volte-Bold.otf in Resources */ = {isa = PBXBuildFile; fileRef = 0CB0535F25570C1100C9CB48 /* Volte-Bold.otf */; };
+		0CB0536C25570C1100C9CB48 /* Volte-Regular.otf in Resources */ = {isa = PBXBuildFile; fileRef = 0CB0536025570C1100C9CB48 /* Volte-Regular.otf */; };
+		0CB0536D25570C1200C9CB48 /* Volte-Regular3.otf in Resources */ = {isa = PBXBuildFile; fileRef = 0CB0536125570C1100C9CB48 /* Volte-Regular3.otf */; };
+		0CB0536E25570C1200C9CB48 /* Volte-Regular2.otf in Resources */ = {isa = PBXBuildFile; fileRef = 0CB0536225570C1100C9CB48 /* Volte-Regular2.otf */; };
+		0CB0536F25570C1200C9CB48 /* Volte-Regular4.otf in Resources */ = {isa = PBXBuildFile; fileRef = 0CB0536325570C1100C9CB48 /* Volte-Regular4.otf */; };
 		0CB13AAA21A4A4F0000CE94B /* YoutubeTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CB13AA921A4A4F0000CE94B /* YoutubeTableViewController.swift */; };
 		0CBBD09F217C8B8700D969F7 /* ExtractTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CBBD09E217C8B8700D969F7 /* ExtractTableViewController.swift */; };
 		0CBBD0A1217CE6D500D969F7 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0CBBD0A0217CE6D400D969F7 /* Assets.xcassets */; };
@@ -49,10 +63,24 @@
 		0C1E2AC521110AD200A54CCA /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		0C3DE5CA24B3ACFF00A2FEEC /* YoutubeJSONModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YoutubeJSONModel.swift; sourceTree = "<group>"; };
 		0C56150522C3A78000325449 /* ProgressBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressBar.swift; sourceTree = "<group>"; };
-		0C63A24C212DA8DB0094B062 /* 20.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = 20.mp3; sourceTree = "<group>"; };
+		0C63A24C212DA8DB0094B062 /* 21.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = 21.mp3; sourceTree = "<group>"; };
 		0C8A27E823BCED0300D72407 /* Units.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Units.swift; sourceTree = "<group>"; };
 		0C9E47512111ED9F002CECF8 /* myTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = myTableViewCell.swift; sourceTree = "<group>"; };
 		0C9E47522111ED9F002CECF8 /* myTableViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = myTableViewCell.xib; sourceTree = "<group>"; };
+		0CB053472557073200C9CB48 /* 20.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; name = 20.mp3; path = ../../../../Downloads/20.mp3; sourceTree = "<group>"; };
+		0CB05351255709BA00C9CB48 /* SoundPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundPlayer.swift; sourceTree = "<group>"; };
+		0CB0535725570C1100C9CB48 /* IRANSansMobile_Black.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = IRANSansMobile_Black.ttf; sourceTree = "<group>"; };
+		0CB0535825570C1100C9CB48 /* IRANSansMobile_Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = IRANSansMobile_Medium.ttf; sourceTree = "<group>"; };
+		0CB0535925570C1100C9CB48 /* IRANSansMobile_UltraLight.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = IRANSansMobile_UltraLight.ttf; sourceTree = "<group>"; };
+		0CB0535A25570C1100C9CB48 /* IRANSansMobile.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = IRANSansMobile.ttf; sourceTree = "<group>"; };
+		0CB0535B25570C1100C9CB48 /* IRANSansMobile_Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = IRANSansMobile_Bold.ttf; sourceTree = "<group>"; };
+		0CB0535C25570C1100C9CB48 /* IRANSansMobile_Light.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = IRANSansMobile_Light.ttf; sourceTree = "<group>"; };
+		0CB0535D25570C1100C9CB48 /* Fonts.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Fonts.swift; sourceTree = "<group>"; };
+		0CB0535F25570C1100C9CB48 /* Volte-Bold.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Volte-Bold.otf"; sourceTree = "<group>"; };
+		0CB0536025570C1100C9CB48 /* Volte-Regular.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Volte-Regular.otf"; sourceTree = "<group>"; };
+		0CB0536125570C1100C9CB48 /* Volte-Regular3.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Volte-Regular3.otf"; sourceTree = "<group>"; };
+		0CB0536225570C1100C9CB48 /* Volte-Regular2.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Volte-Regular2.otf"; sourceTree = "<group>"; };
+		0CB0536325570C1100C9CB48 /* Volte-Regular4.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Volte-Regular4.otf"; sourceTree = "<group>"; };
 		0CB13AA921A4A4F0000CE94B /* YoutubeTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YoutubeTableViewController.swift; sourceTree = "<group>"; };
 		0CBBD09E217C8B8700D969F7 /* ExtractTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtractTableViewController.swift; sourceTree = "<group>"; };
 		0CBBD0A0217CE6D400D969F7 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -102,6 +130,7 @@
 			children = (
 				0C16986F212B503F0080DF90 /* Cheetah.entitlements */,
 				0C1E2AB921110AD000A54CCA /* AppDelegate.swift */,
+				0CB05351255709BA00C9CB48 /* SoundPlayer.swift */,
 				0C1E2ABB21110AD000A54CCA /* ViewController.swift */,
 				0CF668162517BAF400DF7F9A /* Manager.swift */,
 				0CD41E7C24A2A38D0023F12B /* Post.swift */,
@@ -119,7 +148,9 @@
 				0C1B020E213A286600C7628C /* BWWalkthroughViewController.swift */,
 				0C154D7F236F10060027E623 /* MetaData.swift */,
 				0C56150522C3A78000325449 /* ProgressBar.swift */,
-				0C63A24C212DA8DB0094B062 /* 20.mp3 */,
+				0C63A24C212DA8DB0094B062 /* 21.mp3 */,
+				0CB053472557073200C9CB48 /* 20.mp3 */,
+				0CB0535525570C1100C9CB48 /* Fonts */,
 				0C1E2ABD21110AD000A54CCA /* Main.storyboard */,
 				0C1E2AC221110AD200A54CCA /* LaunchScreen.storyboard */,
 				0C1E2AC521110AD200A54CCA /* Info.plist */,
@@ -128,6 +159,41 @@
 				0C9E47522111ED9F002CECF8 /* myTableViewCell.xib */,
 			);
 			path = Cheetah;
+			sourceTree = "<group>";
+		};
+		0CB0535525570C1100C9CB48 /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				0CB0535625570C1100C9CB48 /* IRAMSansMobile */,
+				0CB0535D25570C1100C9CB48 /* Fonts.swift */,
+				0CB0535E25570C1100C9CB48 /* Volte */,
+			);
+			path = Fonts;
+			sourceTree = "<group>";
+		};
+		0CB0535625570C1100C9CB48 /* IRAMSansMobile */ = {
+			isa = PBXGroup;
+			children = (
+				0CB0535725570C1100C9CB48 /* IRANSansMobile_Black.ttf */,
+				0CB0535825570C1100C9CB48 /* IRANSansMobile_Medium.ttf */,
+				0CB0535925570C1100C9CB48 /* IRANSansMobile_UltraLight.ttf */,
+				0CB0535A25570C1100C9CB48 /* IRANSansMobile.ttf */,
+				0CB0535B25570C1100C9CB48 /* IRANSansMobile_Bold.ttf */,
+				0CB0535C25570C1100C9CB48 /* IRANSansMobile_Light.ttf */,
+			);
+			path = IRAMSansMobile;
+			sourceTree = "<group>";
+		};
+		0CB0535E25570C1100C9CB48 /* Volte */ = {
+			isa = PBXGroup;
+			children = (
+				0CB0535F25570C1100C9CB48 /* Volte-Bold.otf */,
+				0CB0536025570C1100C9CB48 /* Volte-Regular.otf */,
+				0CB0536125570C1100C9CB48 /* Volte-Regular3.otf */,
+				0CB0536225570C1100C9CB48 /* Volte-Regular2.otf */,
+				0CB0536325570C1100C9CB48 /* Volte-Regular4.otf */,
+			);
+			path = Volte;
 			sourceTree = "<group>";
 		};
 		A9A99451B2B8454653B61A51 /* Frameworks */ = {
@@ -216,11 +282,23 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				0C63A24D212DA8DB0094B062 /* 20.mp3 in Resources */,
+				0C63A24D212DA8DB0094B062 /* 21.mp3 in Resources */,
 				0C1E2AC421110AD200A54CCA /* LaunchScreen.storyboard in Resources */,
+				0CB0536F25570C1200C9CB48 /* Volte-Regular4.otf in Resources */,
+				0CB0536D25570C1200C9CB48 /* Volte-Regular3.otf in Resources */,
 				0C9E47542111ED9F002CECF8 /* myTableViewCell.xib in Resources */,
+				0CB0536E25570C1200C9CB48 /* Volte-Regular2.otf in Resources */,
+				0CB0536825570C1100C9CB48 /* IRANSansMobile_Bold.ttf in Resources */,
+				0CB0536625570C1100C9CB48 /* IRANSansMobile_UltraLight.ttf in Resources */,
+				0CB053482557073200C9CB48 /* 20.mp3 in Resources */,
+				0CB0536925570C1100C9CB48 /* IRANSansMobile_Light.ttf in Resources */,
+				0CB0536C25570C1100C9CB48 /* Volte-Regular.otf in Resources */,
+				0CB0536525570C1100C9CB48 /* IRANSansMobile_Medium.ttf in Resources */,
 				0CBBD0A1217CE6D500D969F7 /* Assets.xcassets in Resources */,
+				0CB0536725570C1100C9CB48 /* IRANSansMobile.ttf in Resources */,
+				0CB0536425570C1100C9CB48 /* IRANSansMobile_Black.ttf in Resources */,
 				0C1E2ABF21110AD000A54CCA /* Main.storyboard in Resources */,
+				0CB0536B25570C1100C9CB48 /* Volte-Bold.otf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -276,9 +354,11 @@
 				0C3DE5CB24B3ACFF00A2FEEC /* YoutubeJSONModel.swift in Sources */,
 				0CF668172517BAF400DF7F9A /* Manager.swift in Sources */,
 				0CD41E8124A2A5A70023F12B /* Helper.swift in Sources */,
+				0CB0536A25570C1100C9CB48 /* Fonts.swift in Sources */,
 				0C1E2ABA21110AD000A54CCA /* AppDelegate.swift in Sources */,
 				0CD41E7B24A2A10A0023F12B /* InstaService.swift in Sources */,
 				0CD41E7F24A2A3A40023F12B /* User.swift in Sources */,
+				0CB05352255709BA00C9CB48 /* SoundPlayer.swift in Sources */,
 				0C154D7D236EFF2A0027E623 /* RJWebKitViewController.swift in Sources */,
 				0C9E47532111ED9F002CECF8 /* myTableViewCell.swift in Sources */,
 				0C1B0210213A286600C7628C /* BWWalkthroughViewController.swift in Sources */,

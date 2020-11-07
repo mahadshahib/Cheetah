@@ -80,16 +80,7 @@ let defualts = UserDefaults.standard
     func applicationDidEnterBackground(_ application: UIApplication) {
         // Use this method to release shared resources, save user data, invalidate timers, and store enough application state information to restore your application to its current state in case it is terminated later.
         // If your application supports background execution, this method is called instead of applicationWillTerminate: when the user quits.
-            DispatchQueue.main.asyncAfter(deadline: .now()) {
-                print("App is about to quit")
-                if UserDefaults.standard.bool(forKey: "backState") == true {
-                    self.playUsingAVPlayer()
-                }
-                if let documentsPath = NSSearchPathForDirectoriesInDomains(.documentDirectory, .userDomainMask, true).first {
-                    debugPrint("Files will be saved to: \(documentsPath)")
-                }
-                exit(0)
-            }
+        SoundPlayer.sharedInstance.playSound()
         
         
     
@@ -134,30 +125,6 @@ let defualts = UserDefaults.standard
     }
     
 
-//        func application(_ application: UIApplication, handleEventsForBackgroundURLSession identifier: String, completionHandler: @escaping () -> Void) {
-//            BackgroundDownloader.shared.backgroundCompletionHandler = completionHandler
-//        }
-//
-    
-
-    
-    func playUsingAVPlayer() {
-        do {
-            let filePath = Bundle.main.path(forResource: "20", ofType: "mp3")
-            print("played")
-            let url = URL(fileURLWithPath: filePath!)
-            try AVAudioSession.sharedInstance().setCategory(.playback, mode: .default)
-            try AVAudioSession.sharedInstance().setActive(true)
-            audioPlayer = try AVAudioPlayer(contentsOf: url)
-            audioPlayer?.numberOfLoops = -1
-            audioPlayer?.volume = 0.0
-            audioPlayer?.play()
-            
-            
-        } catch {
-            print(error)
-        }
-    }
     
 
 }

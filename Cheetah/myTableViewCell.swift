@@ -17,9 +17,10 @@ class myTableViewCell: SwipeTableViewCell {
     @IBOutlet weak var remainLabel: UILabel!
     @IBOutlet weak var typeImage: UIImageView!
     
+    
     override func awakeFromNib() {
         super.awakeFromNib()
-       contentView.layer.cornerRadius = 20
+       contentView.layer.cornerRadius = 10
       contentView.layer.masksToBounds = false
         
     }
@@ -30,5 +31,6 @@ class myTableViewCell: SwipeTableViewCell {
 
         // Configure the view for the selected state
     }
+    
     
 }

@@ -53,6 +53,13 @@
 	<string>Cheetah needs permission to Access photos...</string>
 	<key>UIAppFonts</key>
 	<array>
+		<string>IRANSansMobile_Bold.ttf</string>
+		<string>IRANSansMobile_UltraLight.ttf</string>
+		<string>IRANSansMobile_Light.ttf</string>
+		<string>IRANSansMobile_Light.ttf</string>
+		<string>IRANSansMobile.ttf</string>
+		<string>IRANSansMobile_Black.ttf</string>
+		<string>IRANSansMobile_Medium.ttf</string>
 		<string>DINPro-Regular_139371.ttf</string>
 		<string>DINPro-Medium_139361.ttf</string>
 		<string>irsans_p30download.com.ttf</string>

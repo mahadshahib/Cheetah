@@ -139,7 +139,6 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         }
     }
     
-    fileprivate var cellColor1 = UIColor(patternImage: #imageLiteral(resourceName: "Rectangle 3-1"))
     fileprivate var deleteColor = UIColor(red: 39/255 , green: 37/255, blue: 56/255, alpha: 1)
     var state = false
     var nextState = false
@@ -177,6 +176,8 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
             showWalkThrough()
             
         }
+        
+        
     }
     //TODO RJlist tableview reload
     @objc func loadList(notification: NSNotification){
@@ -295,7 +296,6 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell =  downloadTableView.dequeueReusableCell(withIdentifier: "cell", for: indexPath) as! myTableViewCell
         cell.backgroundColor = downloadTableView.backgroundColor
-        cell.contentView.backgroundColor = cellColor1
         
         cell.nameLabel.text = Data[indexPath.row].lastPathComponent
         cell.progressLabel.text = "0%"
@@ -612,12 +612,12 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     
     
     func ChangeColor()  {
-        cellColor1 = UIColor(patternImage: #imageLiteral(resourceName: "r3"))
+      
         deleteColor = UIColor(red: 70/255, green: 88/255, blue: 109/255, alpha: 1)
         self.downloadTableView.reloadSections([0], with: UITableView.RowAnimation.fade)
     }
     func ChangeColorToDefualt()  {
-        cellColor1 = UIColor(patternImage: #imageLiteral(resourceName: "Rectangle 3-1"))
+        
         deleteColor = UIColor(red: 39/255 , green: 37/255, blue: 56/255, alpha: 1)
         self.downloadTableView.reloadSections([0], with: UITableView.RowAnimation.fade)
     }
@@ -846,6 +846,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         alert.showEdit("Add Youtube Link", subTitle: "Copy and paste link and press Add Link", closeButtonTitle: "Dismiss", colorStyle: 0xcc181e)
         
     }
+    
     
     
     
