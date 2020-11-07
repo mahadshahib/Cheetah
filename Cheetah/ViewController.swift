@@ -22,7 +22,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     func progressDelegate(progres: Double, size: String) {
         DispatchQueue.main.async { [self] in
             if let cell = downloadTableView.cellForRow(at: IndexPath(row: 0, section: 0)) as? myTableViewCell {
-                cell.progressLabel.text = "%\(progres)"
+                cell.progressLabel.text = "%\(Int(progres*100))"
                 cell.sizeLabel.text = size
                 cell.progressLabel.isHidden = false
                 self.progressLabel.text = "%\(Int(progres*100))"
@@ -38,7 +38,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
                 let cell = downloadTableView.cellForRow(at: IndexPath(row: 0, section: 0)) as! myTableViewCell
                 cell.remainLabel.isHidden = false
                 cell.remainLabel.text = time
-                self.stateLabel.text = "Cheetah is Downloading with \(speed)"
+                self.stateLabel.text = "Downloading with \(speed)"
             }
         }
     }
@@ -48,122 +48,10 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     func stateDidChange(state: State) {
         downloadState = state
     }
-    
-    
-    func sendData(data: Data) {
-        print("recived")
-        a = data
-    }
-    func didFinish(downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {
-        
-        self.Timeer?.invalidate()
-        DispatchQueue.main.async {
-            if self.Data.count >= 2 {
-                self.Data.removeFirst()
-                
-            }
-            else if self.Data.isEmpty == true {
-                self.stateLabel.text = "No Active Downloads"
-                return
-            }
-            else {
-                self.sendNotif(state: true)
-                self.Data.removeLast()
-                self.stateLabel.text = "No Active Downloads"
-                
-            }
-            if !self.Data.isEmpty && self.nextState == true  {
-                self.BeingDownload()
-            }
-            
-          
-            self.progressLabel.text = "0%"
-            self.stateLabel.text = "Downloaded"
-            self.downloadTableView.reloadSections([0], with: UITableView.RowAnimation.fade)
-            self.SaveData()
-            
-            
-            
-        }
-        
-        a = nil
-        downloadState = .done
-    }
-    
-    func progress(downloadTask: URLSessionDownloadTask, didWriteData bytesWritten: Int64, totalBytesWritten: Int64, totalBytesExpectedToWrite: Int64) {
-        DispatchQueue.main.async {
-            if let celll = self.downloadTableView.cellForRow(at: self.index) {
-                let cell = celll as! myTableViewCell
-            cell.nameLabel.text = downloadTask.response?.suggestedFilename
-            
-            if totalBytesExpectedToWrite > 0 {
-                let progress = Float(downloadTask.countOfBytesReceived) / Float(totalBytesExpectedToWrite)
-                
-                self.progressLabel.text = String(Double(Int(progress*1000))/10) + "%"
-                
-                
-                cell.progressLabel.isHidden = false
-                cell.progressLabel.text = String(Double(Int(progress*1000))/10) + "%"
-                
-                let size = Double(totalBytesExpectedToWrite/100000)/10
-                let totalDownloaded = Double(downloadTask.countOfBytesReceived/100000)/10
-                
-                self.totalDownloadedBytes = Int(downloadTask.countOfBytesReceived/1000)
-                self.remainingSize = (Int(totalBytesExpectedToWrite) - Int(downloadTask.countOfBytesReceived)) / 1000
-                
-                
-                
-                if size >= 1000  {
-                    if Double(self.totalDownloadedBytes/100)/10 < 1000 {
-                        
-                        cell.sizeLabel.text = "\(totalDownloaded) MB / \(Double(Int(size))/1000) GB"
-                    }
-                    else {
-                        cell.sizeLabel.text = "\(Double(Int(totalDownloaded))/1000) GB / \(Double(Int(size))/1000) GB"
-                    }
-                    
-                    
-                }
-                    
-                else  {
-                    cell.sizeLabel.text = "\(Double(self.totalDownloadedBytes/100)/10) MB / \(size) MB"
-                }
-                
-            }
-            
-        }
-        
-    }
-    }
-    
-    func didCompleteWithError(task: URLSessionTask, error: NSError , data: Data?) {
-    
-        Timeer?.invalidate()
-        
-        if let resumeData = data {
-            
-            a = resumeData
-            print("resumeData completed")
-        } else {
-            DispatchQueue.main.async {
-                SCLAlertView().showError("Error", subTitle:  "\(error.localizedDescription)")
-                self.Data.removeFirst()
-                self.SaveData()
-                self.stateLabel.text = "No Active Downloads"
-                
-                
-            }
-        }
-        }
-        
-
-    var a : Data? = nil
-    var onPause = false
+  
     let fileManager = FileManager.default
     let documentsURL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first
-    var taskName = ""
-    var session : URLSession?
-    var task: URLSessionTask?
+
     let downloader = BackgroundDownloader.shared
     
     //////////////////////////////////////////////////////////////////////////////////////////////
@@ -171,13 +59,9 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     //  Variables
     
     let defualts = UserDefaults.standard
-    var Timeer : Timer?
     let center = UNUserNotificationCenter.current()
     let options: UNAuthorizationOptions = [.alert, .sound]
-    var prevDownloadedBytes: Int = 0
-    var totalDownloadedBytes: Int = 0
-    var remainingSize: Int = 0
-    var developerMode = false
+
     
     let index = IndexPath(row: 0, section: 0)
     let settingVC = UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "setting")
@@ -190,7 +74,6 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
             switch downloadState {
             case  .downloading :
                 DispatchQueue.main.async {
-                    self.calculateDownloadSpeed()
                     self.startButton.isHidden = true
                     self.pauseButton.isHidden = false
                     
@@ -199,19 +82,29 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
                 DispatchQueue.main.async {
                     self.startButton.isHidden = true
                     self.pauseButton.isHidden = true
+                    self.stateLabel.text = "Cheetah is Waiting"
+                    self.progressRing.setProgress(0.0, animated: true)
                 }
             case .done :
                 DispatchQueue.main.async {
-                    self.Timeer?.invalidate()
+                    self.stateLabel.text = "Cheetah is done"
+                    self.progressRing.setProgress(0.0, animated: true)
+                    self.progressLabel.text = "0"
+                    self.Data.removeFirst()
                     if self.Data.isEmpty {
                         self.startButton.isHidden = true
                         self.pauseButton.isHidden = true
                     } else {
                         self.startButton.isHidden = false
                         self.pauseButton.isHidden = true
-                    }}
+                    }
+                    self.downloadTableView.reloadData()
+                }
             case .normal :
                 DispatchQueue.main.async {
+                self.stateLabel.text = "Cheetah is Resting"
+                self.progressRing.setProgress(0.0, animated: true)
+              
                     if self.Data.isEmpty {
                         self.startButton.isHidden = true
                         self.pauseButton.isHidden = true
@@ -220,12 +113,16 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
                         self.pauseButton.isHidden = true
                     }}
             case .paused :
+                self.stateLabel.text = "Download Paused"
                 DispatchQueue.main.async {
                     self.startButton.isHidden = false
                     self.pauseButton.isHidden = true
                 }
             case .canceled :
+                
                 DispatchQueue.main.async {
+                    self.stateLabel.text = "Download Canceled"
+                    self.progressRing.setProgress(0.0, animated: true)
                     if self.Data.isEmpty {
                         self.startButton.isHidden = true
                         self.pauseButton.isHidden = true
@@ -236,7 +133,8 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
                 
            default: break
             }
-            
+        
+          
         }
     }
     
@@ -313,13 +211,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     }
 
     
-    
-    
-    func didFinish(location: URL) {
-        DispatchQueue.main.async {
-            SCLAlertView().showError("Error", subTitle:  "")
-        }
-    }
+
     override func viewDidLoad() {
         super.viewDidLoad()
         configureRing()
@@ -435,45 +327,25 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         let deleteAction = SwipeAction(style: .destructive, title: "Delete") { action, indexPath in
             
             // handle action by updating model with deletion
+         
             
-             self.downloadState = .normal
-            if self.Data.count <= 1 && indexPath.row == 0 {
-                    self.downloader.cancel()
-                self.fileManager.clearTmpDirectory()
-                self.a = nil
-                self.Timeer?.invalidate()
-                self.Data.remove(at: indexPath.row)
-                self.SaveData()
-                
-                
-            
-                self.progressLabel.text = "0%"
-                self.stateLabel.text = "No Active Downloads"
-              
-                
-                self.downloadTableView.reloadSections([0], with: UITableView.RowAnimation.fade)
-            }
-            else if self.Data.count > 1  && indexPath.row == 0 {
+            if indexPath.row == 0 {
                 self.downloader.cancel()
-                
-                self.a = nil
-                self.fileManager.clearTmpDirectory()
-                self.Timeer?.invalidate()
                 self.Data.remove(at: indexPath.row)
                 self.SaveData()
-                
-             
+   
                 self.progressLabel.text = "0%"
                 self.stateLabel.text = "No Active Downloads"
-                self.downloadTableView.reloadSections([0], with: UITableView.RowAnimation.fade)
+                self.progressRing.setProgress(0.0, animated: true)
                 
             }
             else {
                 self.Data.remove(at: indexPath.row)
                 self.SaveData()
-                self.downloadTableView.reloadSections([0], with: UITableView.RowAnimation.fade)
+                self.downloadState = .normal
+              
             }
-            
+            self.downloadTableView.reloadData()
             
         }
         
@@ -566,12 +438,12 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     }
     
     @IBAction func filesButton(_ sender: Any) {
-        
-        // let filemanager = FileBrowser()
-        // self.present(filemanager, animated: true, completion: nil)
-        
+
         let fileExplorer = FileExplorerViewController()
-        self.present(fileExplorer, animated: true, completion: nil)
+        DispatchQueue.main.async {
+            self.present(fileExplorer, animated: true, completion: nil)
+        }
+        
         
     }
     @IBAction func extractButton(_ sender: Any) {
@@ -651,8 +523,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     @IBAction func tapPauseButton(_ sender: Any) {
         
         self.stateLabel.text = "Download Paused"
-        self.Timeer?.invalidate()
-        
+        self.downloadState = .paused
         downloader.suspend()
     }
     // Main Function
@@ -667,9 +538,10 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         startButton.isHidden = true
         
         if let url = Data.first {
-            if downloader.resumeData == nil {
-                downloader.download(remoteURL: url) } else {
-                downloader.download()
+          
+            if self.downloadState == .paused {
+                downloader.download() } else {
+                downloader.download(remoteURL: url)
             }
         } else { SCLAlertView().showError("Error", subTitle:  "please use a valid download url") }
     }
@@ -737,46 +609,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         print(savedData)
     }
     
-    func calculateDownloadSpeed(){
-        if let celll = downloadTableView.cellForRow(at: index)  {
-            let cell = celll as! myTableViewCell
-            var previous : Int64 = 0
-            Timeer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true, block: { (Timer) in
-                if  self.downloadState == .downloading {
-                    if let now = self.downloader.downloadTask?.countOfBytesReceived {
-                        let speed = (now - previous)/1000
-                        var remaingTime : Int = 0
-                        if speed != 0 {
-                            remaingTime = self.remainingSize / Int(speed)
-                            
-                            let hours = Int(remaingTime) / 3600
-                            let minutes = Int(remaingTime) / 60 % 60
-                            let seconds = Int(remaingTime) % 60
-                            cell.remainLabel.text = String(format:"%02i:%02i:%02i", hours, minutes, seconds)
-                            
-                        }
-                        else {
-                            
-                            return
-                        }
-                        
-                        if speed <= 999 {
-                            self.stateLabel.text =  "Downloading With \(speed) KB/s"
-                        }
-                        else {
-                            self.stateLabel.text =  "Downloading With \(Double(speed/10)/100) MB/s"
-                        }
-                        previous = now
-                        cell.remainLabel.isHidden = false
-                        
-                        
-                    }
-                }
-            })
-            
-            
-        }
-    }
+    
     func ChangeColor()  {
         cellColor1 = UIColor(patternImage: #imageLiteral(resourceName: "r3"))
         deleteColor = UIColor(red: 70/255, green: 88/255, blue: 109/255, alpha: 1)

@@ -25,7 +25,7 @@
         var downloadTask : URLSessionDataTask?
         var resumeData : Data?
         var downloadURL : URL?
-        var state : State = .paused
+        var state : State = .normal
         var expectedContentLength = 0
         var now = Date()
         var buffer:NSMutableData = NSMutableData()
@@ -44,7 +44,8 @@
         
         func download(remoteURL: URL? = nil) {
             calculteSpeed()
-            
+            self.state = .waiting
+            self.delegate?.stateDidChange(state: state)
             if let remoteURL = remoteURL {
                 downloadURL = remoteURL
                 downloadTask = downloadSession.dataTask(with: remoteURL)
@@ -59,14 +60,20 @@
         func resume() {
             
             downloadTask?.resume()
+            self.state = .waiting
+            self.delegate?.stateDidChange(state: state)
         }
         
         func suspend() {
             downloadTask?.suspend()
+            self.state = .paused
+            self.delegate?.stateDidChange(state: state)
             
         }
         func cancel() {
             downloadTask?.cancel()
+            self.state = .normal
+            self.delegate?.stateDidChange(state: state)
             
         }
         
@@ -75,31 +82,53 @@
         
         
         func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
+         
+            let documentsURL = try! FileManager.default.url(for: .documentDirectory, in: .userDomainMask, appropriateFor: nil, create: false)
             DispatchQueue.main.async { [self] in
                 timer.invalidate()
+           
                 if let error = error {
                     print("download failed:", error.localizedDescription)
                 } else
                 {
                     print("finished download:")
                     do {
-                        //download complete, rename the .downloading file to the correct file name
-                        let documentsURL = try FileManager.default.url(for: .documentDirectory, in: .userDomainMask, appropriateFor: nil, create: false)
+            
                         if task.response?.suggestedFilename != "videoplayback" {
                             let savedURL = documentsURL.appendingPathComponent((task.response?.suggestedFilename!)!)
+                            var finalSavedURL = documentsURL.appendingPathComponent((task.response?.suggestedFilename!)!)
+                            var count = 1
+                            while FileManager.default.fileExists(atPath: finalSavedURL.path) {
+                                finalSavedURL = documentsURL.appendingPathComponent("\(count)\(task.response?.suggestedFilename! ?? "")")
+                                count = count + 1
+                            }
+                                
                             
-                            try FileManager.default.moveItem(at: savedURL.appendingPathExtension("downloading") , to: savedURL)
+                            
+                            try FileManager.default.moveItem(at: savedURL.appendingPathExtension("downloading") , to: finalSavedURL)
+                            self.state = .done
+                            self.delegate?.stateDidChange(state: state)
+                            buffer = NSMutableData()
                             // remove the empty file file.download
                         } else {
                             if let ext = UserDefaults.standard.string(forKey: task.originalRequest?.url?.absoluteString ?? "") {
                                 let savedURL = documentsURL.appendingPathComponent((task.response?.suggestedFilename!)!)
                                 try FileManager.default.moveItem(at: savedURL.appendingPathExtension("downloading") , to: savedURL.appendingPathExtension(ext))
                                 UserDefaults.standard.set(nil, forKey: task.originalRequest?.url?.absoluteString ?? "")
+                                self.state = .done
+                                self.delegate?.stateDidChange(state: state)
+                                buffer = NSMutableData()
                             }
+                            
                         }
                     }
                     catch {
-                        print(error.localizedDescription)
+                        if let error = error as? NSError {
+                            let savedURL = documentsURL.appendingPathComponent((task.response?.suggestedFilename!)!)
+                            SCLAlertView().showError("Error \(error.code)", subTitle: error.localizedDescription)
+                            try! FileManager.default.removeItem(at: savedURL.appendingPathExtension("downloading"))
+                        
+                    }
                     }
                 }
             }
@@ -110,13 +139,15 @@
         
         
         func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive response: URLResponse, completionHandler: @escaping (URLSession.ResponseDisposition) -> Void) {
+           
             expectedContentLength = Int(response.expectedContentLength)
-            
+      
             completionHandler(.allow)
             
         }
         func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive data: Data) {
-            
+            self.state = .downloading
+            self.delegate?.stateDidChange(state: state)
             buffer.append(data)
             let remainSize = buffer.length
             let readableRemainingSize = "\(Units(bytes: Int64(remainSize)).getReadableUnit())/\(Units(bytes: Int64(expectedContentLength)).getReadableUnit())"
@@ -151,7 +182,9 @@
                 
             }
             catch {
-                print(error.localizedDescription)
+                if let error = error as? NSError {
+                    SCLAlertView().showError("Error \(error.code)", subTitle: error.localizedDescription)
+            }
             }
         }
         
