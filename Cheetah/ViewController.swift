@@ -7,7 +7,6 @@
 //
 
 import UIKit
-import MKRingProgressView
 import ProgressHUD
 import SCLAlertView
 import SwipeCellKit
@@ -16,15 +15,32 @@ import SystemConfiguration
 import FittedSheets
 import FileExplorer
 import MobileCoreServices
+import ALProgressRing
 
 
 class ViewController : UIViewController , UITableViewDelegate , UITableViewDataSource , SwipeTableViewCellDelegate , BWWalkthroughViewControllerDelegate , ManagerDelegate {
     func progressDelegate(progres: Double, size: String) {
-        print("progres")
+        DispatchQueue.main.async { [self] in
+            if let cell = downloadTableView.cellForRow(at: IndexPath(row: 0, section: 0)) as? myTableViewCell {
+                cell.progressLabel.text = "%\(progres)"
+                cell.sizeLabel.text = size
+                cell.progressLabel.isHidden = false
+                self.progressLabel.text = "%\(Int(progres*100))"
+                progressRing.setProgress(Float(progres), animated: true)
+               
+            }
+        }
     }
     
     func speedDelegate(speed: String, time: String) {
-        //print(speed)
+        DispatchQueue.main.async { [self] in
+            if let _ = downloadTableView.cellForRow(at: IndexPath(row: 0, section: 0)) {
+                let cell = downloadTableView.cellForRow(at: IndexPath(row: 0, section: 0)) as! myTableViewCell
+                cell.remainLabel.isHidden = false
+                cell.remainLabel.text = time
+                self.stateLabel.text = "Cheetah is Downloading with \(speed)"
+            }
+        }
     }
     
    
@@ -60,7 +76,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
                 self.BeingDownload()
             }
             
-            self.progressCircle.progress = 0
+          
             self.progressLabel.text = "0%"
             self.stateLabel.text = "Downloaded"
             self.downloadTableView.reloadSections([0], with: UITableView.RowAnimation.fade)
@@ -84,7 +100,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
                 let progress = Float(downloadTask.countOfBytesReceived) / Float(totalBytesExpectedToWrite)
                 
                 self.progressLabel.text = String(Double(Int(progress*1000))/10) + "%"
-                self.progressCircle.progress = Double(progress)
+                
                 
                 cell.progressLabel.isHidden = false
                 cell.progressLabel.text = String(Double(Int(progress*1000))/10) + "%"
@@ -165,9 +181,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     
     let index = IndexPath(row: 0, section: 0)
     let settingVC = UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "setting")
-    
-    let progressCircle = RingProgressView(frame: CGRect(x: 0, y: 0, width: 130, height: 130))
-    let progressCircle2 = CircularProgressBar(frame: CGRect(x: 0, y: 0, width: 130, height: 130))
+    private lazy var progressRing = ALProgressRing()
     var Data = [URL]()
     
     var savedData = [String]()
@@ -297,9 +311,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         let link = notification.userInfo?["0"] as! URL
         addLink(txt: link.absoluteString)
     }
-    @objc func cancelRequest(notification: NSNotification){
-        
-    }
+
     
     
     
@@ -310,7 +322,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     }
     override func viewDidLoad() {
         super.viewDidLoad()
-        
+        configureRing()
         NotificationCenter.default.addObserver(self, selector: #selector(youtubeList), name: NSNotification.Name(rawValue: "youtube"), object: nil)
         NotificationCenter.default.addObserver(self,selector: #selector(self.mlinkCame),name: NSNotification.Name(rawValue: "reload"),object: nil)
         NotificationCenter.default.addObserver(self,selector: #selector(self.rjAddLink(notification:)),name: NSNotification.Name(rawValue: "rjWebReload"),object: nil)
@@ -351,15 +363,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
             
         }
         
-        
-        // Progress Circle Customization
-        
-        progressCircle.startColor = UIColor(red: 40/255, green: 37/255, blue: 57/255, alpha: 1)
-        progressCircle.endColor = UIColor(red: 206/255, green: 57/255, blue: 57/255, alpha: 1)
-        progressCircle.backgroundRingColor = UIColor(red: 255/255, green: 255/255, blue: 255/255, alpha: 0.25)
-        progressCircle.gradientImageScale = 0.5
-        progressCircle.ringWidth = 6
-        secondView.addSubview(progressCircle)
+  
         //TableView Delegate and DataSource and CustomCell
         
         downloadTableView.delegate = self
@@ -370,10 +374,23 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         
     }
     
-    override func didReceiveMemoryWarning() {
-        super.didReceiveMemoryWarning()
-        // Dispose of any resources that can be recreated.
+   // MARK: - ring config
+    func configureRing() {
+         secondView.addSubview(progressRing)
+        // Setup layout
+        
+        progressRing.translatesAutoresizingMaskIntoConstraints = false
+        progressRing.centerXAnchor.constraint(equalTo: secondView.centerXAnchor).isActive = true
+        progressRing.centerYAnchor.constraint(equalTo: secondView.centerYAnchor).isActive = true
+          // Make sure to set the view size
+        progressRing.widthAnchor.constraint(equalToConstant: 130).isActive = true
+        progressRing.heightAnchor.constraint(equalToConstant: 130).isActive = true
+        progressRing.timingFunction = .easeOutExpo
+        
+       
     }
+    
+    
     
     
     // MARK: -  TableView Stubs
@@ -429,7 +446,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
                 self.SaveData()
                 
                 
-                self.progressCircle.progress = 0
+            
                 self.progressLabel.text = "0%"
                 self.stateLabel.text = "No Active Downloads"
               
@@ -445,7 +462,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
                 self.Data.remove(at: indexPath.row)
                 self.SaveData()
                 
-                self.progressCircle.progress = 0
+             
                 self.progressLabel.text = "0%"
                 self.stateLabel.text = "No Active Downloads"
                 self.downloadTableView.reloadSections([0], with: UITableView.RowAnimation.fade)

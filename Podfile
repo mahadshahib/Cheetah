@@ -8,7 +8,7 @@ target 'Cheetah' do
   # Pods for Cheetah
 
 pod 'ProgressHUD'
-pod 'MKRingProgressView'
+pod 'ALProgressRing'
 pod 'SCLAlertView'
 pod 'SwipeCellKit'
 pod 'VVBlurPresentation'
@@ -19,3 +19,4 @@ pod 'SibcheStoreKit'
 pod 'Parse'
 
 end
+Ω

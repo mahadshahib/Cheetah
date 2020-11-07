@@ -118,8 +118,8 @@
         func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive data: Data) {
             
             buffer.append(data)
-            let remainSize = expectedContentLength - buffer.length
-            let readableRemainingSize = Units(bytes: Int64(remainSize)).getReadableUnit()
+            let remainSize = buffer.length
+            let readableRemainingSize = "\(Units(bytes: Int64(remainSize)).getReadableUnit())/\(Units(bytes: Int64(expectedContentLength)).getReadableUnit())"
             let progress = Double(buffer.length) / Double(expectedContentLength)
             let percentage = Double(round(100*progress)/100)
             
