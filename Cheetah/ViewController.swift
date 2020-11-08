@@ -230,7 +230,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         tabBarStack.layer.shadowColor = ColorCompatibility.systemGray2.cgColor
         tabBarStack.layer.shadowOpacity = 1
         tabBarStack.layer.shadowOffset = .zero
-        tabBarStack.layer.shadowRadius = 20
+        tabBarStack.layer.shadowRadius = 5
         tabBarStack.layer.shadowPath = UIBezierPath(rect: tabBarStack.bounds).cgPath
         tabBarStack.layer.shouldRasterize = true
         tabBarStack.layer.rasterizationScale = UIScreen.main.scale

@@ -110,22 +110,23 @@
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="JmJ-le-oIP">
                                         <rect key="frame" x="122.66666666666669" y="10" width="130" height="130"/>
                                         <subviews>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0%" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="hFV-cf-kcG">
-                                                <rect key="frame" x="52.333333333333329" y="53" width="25" height="24"/>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="%12" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="hFV-cf-kcG">
+                                                <rect key="frame" x="46.999999999999986" y="58" width="35.666666666666671" height="24"/>
                                                 <fontDescription key="fontDescription" name="IRANSansMobile-Medium" family="IRANSansMobile" pointSize="19"/>
                                                 <color key="textColor" red="0.99999600649999998" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                 <nil key="highlightedColor"/>
                                             </label>
                                         </subviews>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <constraints>
-                                            <constraint firstItem="hFV-cf-kcG" firstAttribute="centerY" secondItem="JmJ-le-oIP" secondAttribute="centerY" id="09a-cL-cuS"/>
                                             <constraint firstAttribute="width" constant="130" id="Jar-g5-lFl"/>
                                             <constraint firstAttribute="height" constant="130" id="e5C-Vx-giH"/>
                                             <constraint firstItem="hFV-cf-kcG" firstAttribute="centerX" secondItem="JmJ-le-oIP" secondAttribute="centerX" id="efY-T6-cMl"/>
+                                            <constraint firstItem="hFV-cf-kcG" firstAttribute="top" secondItem="JmJ-le-oIP" secondAttribute="top" constant="58" id="kW7-Pb-VtR"/>
                                         </constraints>
                                     </view>
                                 </subviews>
-                                <color key="backgroundColor" systemColor="systemIndigoColor"/>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <constraints>
                                     <constraint firstAttribute="trailing" secondItem="2eS-Zo-GjB" secondAttribute="trailing" constant="10" id="1Iq-PV-kCs"/>
                                     <constraint firstItem="B3P-La-5Zq" firstAttribute="top" secondItem="2eS-Zo-GjB" secondAttribute="bottom" constant="8" symbolic="YES" id="BTl-GB-5Qq"/>
@@ -250,7 +251,7 @@
                                                 <rect key="frame" x="0.0" y="0.0" width="375" height="1000"/>
                                             </imageView>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="rwi-cb-tL4">
-                                                <rect key="frame" x="0.0" y="365" width="375" height="77"/>
+                                                <rect key="frame" x="0.0" y="362" width="375" height="77"/>
                                                 <constraints>
                                                     <constraint firstAttribute="width" secondItem="rwi-cb-tL4" secondAttribute="height" multiplier="375:77" id="Ces-JQ-GxE"/>
                                                 </constraints>
@@ -260,7 +261,7 @@
                                                 </connections>
                                             </button>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="0hz-T0-JH2">
-                                                <rect key="frame" x="77" y="535" width="221" height="50"/>
+                                                <rect key="frame" x="77" y="532" width="221" height="50"/>
                                                 <constraints>
                                                     <constraint firstAttribute="width" secondItem="0hz-T0-JH2" secondAttribute="height" multiplier="221:50" id="pKN-3X-F9h"/>
                                                 </constraints>
@@ -270,7 +271,7 @@
                                                 </connections>
                                             </button>
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text=" برای خرید یا فعالسازی لایسنس خریداری شده از دکمه های زیر استفاده کنید" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" minimumScaleFactor="0.80000000000000004" translatesAutoresizingMaskIntoConstraints="NO" id="Va1-do-Bce">
-                                                <rect key="frame" x="25" y="250" width="325" height="38"/>
+                                                <rect key="frame" x="25" y="250" width="325" height="35"/>
                                                 <fontDescription key="fontDescription" name="IRANSansMobile-Bold" family="IRANSansMobile" pointSize="15"/>
                                                 <color key="textColor" red="0.99999600649999998" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                 <nil key="highlightedColor"/>
@@ -278,7 +279,7 @@
                                                 <size key="shadowOffset" width="0.0" height="0.0"/>
                                             </label>
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="نکات مهم :" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" minimumScaleFactor="0.80000001192092896" translatesAutoresizingMaskIntoConstraints="NO" id="XRh-Ss-hlg">
-                                                <rect key="frame" x="25" y="593" width="325" height="23"/>
+                                                <rect key="frame" x="25" y="590" width="325" height="21"/>
                                                 <fontDescription key="fontDescription" name="IRANSansMobile-Medium" family="IRANSansMobile" pointSize="18"/>
                                                 <color key="textColor" red="0.99999600649999998" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                 <nil key="highlightedColor"/>
@@ -286,7 +287,7 @@
                                                 <size key="shadowOffset" width="0.0" height="0.0"/>
                                             </label>
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" minimumScaleFactor="0.80000001192092896" translatesAutoresizingMaskIntoConstraints="NO" id="IeM-B0-x3s">
-                                                <rect key="frame" x="8" y="718.66666666666663" width="359" height="57"/>
+                                                <rect key="frame" x="8" y="709.33333333333337" width="359" height="52.666666666666629"/>
                                                 <string key="text"> ✿ برای اطلاع از کد های تخفیف فعال و برای هرگونه سوال مشکل و پیشنهاد به کانال ما و ایدی ما در تلگرام مراجعه کنید.ایمیل ما : support@cheetateam.ir</string>
                                                 <fontDescription key="fontDescription" name="IRANSansMobile-Medium" family="IRANSansMobile" pointSize="15"/>
                                                 <color key="textColor" red="0.99999600649999998" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
@@ -295,12 +296,12 @@
                                                 <size key="shadowOffset" width="0.0" height="0.0"/>
                                             </label>
                                             <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="ایمیل خود را وارد کنید" textAlignment="center" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="JxN-Ti-fqh">
-                                                <rect key="frame" x="8" y="323" width="359" height="34"/>
+                                                <rect key="frame" x="8" y="320" width="359" height="34"/>
                                                 <fontDescription key="fontDescription" name="IRANSansMobile-Light" family="IRANSansMobile" pointSize="14"/>
                                                 <textInputTraits key="textInputTraits" returnKeyType="done" textContentType="email"/>
                                             </textField>
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" minimumScaleFactor="0.80000001192092896" translatesAutoresizingMaskIntoConstraints="NO" id="lcA-8M-tcC">
-                                                <rect key="frame" x="8" y="632.66666666666663" width="359" height="57"/>
+                                                <rect key="frame" x="8" y="627.66666666666663" width="359" height="52.666666666666629"/>
                                                 <string key="text"> ✿  لایسنس خریداری شده متعلق به شماست و برای همیشه فعال خواهد بود. در زمان حذف اپلیکیشن لایسنس خود را جدا کنید تا بتوانید دوباره فعال کنید</string>
                                                 <fontDescription key="fontDescription" name="IRANSansMobile-Medium" family="IRANSansMobile" pointSize="15"/>
                                                 <color key="textColor" red="0.99999600649999998" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
@@ -309,7 +310,7 @@
                                                 <size key="shadowOffset" width="0.0" height="0.0"/>
                                             </label>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Xjg-4K-Inc">
-                                                <rect key="frame" x="0.0" y="450" width="375" height="77"/>
+                                                <rect key="frame" x="0.0" y="447" width="375" height="77"/>
                                                 <constraints>
                                                     <constraint firstAttribute="width" secondItem="Xjg-4K-Inc" secondAttribute="height" multiplier="375:77" id="GDW-bM-Mfe"/>
                                                 </constraints>
