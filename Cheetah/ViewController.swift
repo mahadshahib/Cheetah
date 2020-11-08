@@ -159,6 +159,9 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     @IBOutlet weak var aButton: UIButton!
     @IBOutlet weak var tButton: UIButton!
     
+    @IBOutlet weak var topView: CurveView!
+    @IBOutlet weak var tabBarStack: UIStackView!
+    
     // MARK: - Life Cycle
     override func viewDidAppear(_ animated: Bool) {
         
@@ -217,6 +220,13 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     override func viewDidLoad() {
         super.viewDidLoad()
         configureRing()
+        tabBarStack.layer.cornerRadius = 10
+        tabBarStack.layer.borderWidth = 1
+        tabBarStack.layer.borderColor =
+            UIColor.white.cgColor
+        topView.heightAnchor.constraint(equalTo: self.view.heightAnchor, multiplier: 0.25).isActive = true
+    
+       
         NotificationCenter.default.addObserver(self, selector: #selector(youtubeList), name: NSNotification.Name(rawValue: "youtube"), object: nil)
         NotificationCenter.default.addObserver(self,selector: #selector(self.mlinkCame),name: NSNotification.Name(rawValue: "reload"),object: nil)
         NotificationCenter.default.addObserver(self,selector: #selector(self.rjAddLink(notification:)),name: NSNotification.Name(rawValue: "rjWebReload"),object: nil)
@@ -261,6 +271,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         downloadTableView.rowHeight = UITableView.automaticDimension
         downloadTableView.estimatedRowHeight = 65
         downloadTableView.register(UINib(nibName: "myTableViewCell", bundle: nil), forCellReuseIdentifier: "cell")
+     
         // MARK: -
         
     }

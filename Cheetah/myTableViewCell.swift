@@ -17,12 +17,14 @@ class myTableViewCell: SwipeTableViewCell {
     @IBOutlet weak var remainLabel: UILabel!
     @IBOutlet weak var typeImage: UIImageView!
     
+    @IBOutlet weak var mainStack: UIStackView!
     @IBOutlet weak var mainView: UIView!
     
     override func awakeFromNib() {
         super.awakeFromNib()
        mainView.layer.cornerRadius = 10
-    
+        mainStack.layer.cornerRadius = 10
+       
       
         
     }

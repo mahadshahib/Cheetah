@@ -35,6 +35,7 @@ class SettingViewController:  VVBlurViewController , MFMailComposeViewController
     let options: UNAuthorizationOptions = [.alert, .sound];
     let me = PFQuery(className: "Cheetah")
 
+    @IBOutlet weak var licenceButton: UIButton!
     
     
 
@@ -44,7 +45,7 @@ class SettingViewController:  VVBlurViewController , MFMailComposeViewController
         super.viewDidLoad()
     
     
-      
+        licenceButton.layer.cornerRadius = 10
         
          
      
