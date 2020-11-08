@@ -12,6 +12,7 @@ PODS:
   - SCLAlertView (0.8)
   - SibcheStoreKit (4.1.2)
   - SwipeCellKit (2.5.0)
+  - TOInsetGroupedTableView (1.1.0)
   - VVBlurPresentation (0.1.1)
 
 DEPENDENCIES:
@@ -24,6 +25,7 @@ DEPENDENCIES:
   - SCLAlertView
   - SibcheStoreKit
   - SwipeCellKit
+  - TOInsetGroupedTableView
   - VVBlurPresentation
 
 SPEC REPOS:
@@ -40,6 +42,7 @@ SPEC REPOS:
     - Bolts
     - Parse
     - SibcheStoreKit
+    - TOInsetGroupedTableView
 
 SPEC CHECKSUMS:
   ALProgressRing: 35eb82498ff29fd415e3e4e0ee77cd1cdc6f3a45
@@ -52,8 +55,9 @@ SPEC CHECKSUMS:
   SCLAlertView: 6a77bb2edfc65e04dbe57725546cb4107a506b85
   SibcheStoreKit: d9c77132326bbc8fe6e2f621344a94969d6fe552
   SwipeCellKit: d8f2617538ce3021cb0a11d1b93856a06a2f2e20
+  TOInsetGroupedTableView: 4da3c3f22fe53c474f133bdb1fcc2f25b094aff6
   VVBlurPresentation: 62c0a9d6ac22f9bed99c0c5735e7eae8156bc618
 
-PODFILE CHECKSUM: 106c045a6c4685e65afada819cc4974171b34a1f
+PODFILE CHECKSUM: e6cdeec6931be3d894bd8d12bff146579b71fdee
 
 COCOAPODS: 1.10.0

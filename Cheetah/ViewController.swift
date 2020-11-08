@@ -16,6 +16,8 @@ import FittedSheets
 import FileExplorer
 import MobileCoreServices
 import ALProgressRing
+import TOInsetGroupedTableView
+
 
 
 class ViewController : UIViewController , UITableViewDelegate , UITableViewDataSource , SwipeTableViewCellDelegate , BWWalkthroughViewControllerDelegate , ManagerDelegate {
@@ -221,11 +223,19 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         super.viewDidLoad()
         configureRing()
         tabBarStack.layer.cornerRadius = 10
-        tabBarStack.layer.borderWidth = 1
-        tabBarStack.layer.borderColor =
-            UIColor.white.cgColor
+        tabBarStack.backgroundColor = ColorCompatibility.systemIndigo
         topView.heightAnchor.constraint(equalTo: self.view.heightAnchor, multiplier: 0.25).isActive = true
-    
+
+        
+        tabBarStack.layer.shadowColor = ColorCompatibility.systemGray2.cgColor
+        tabBarStack.layer.shadowOpacity = 1
+        tabBarStack.layer.shadowOffset = .zero
+        tabBarStack.layer.shadowRadius = 20
+        tabBarStack.layer.shadowPath = UIBezierPath(rect: tabBarStack.bounds).cgPath
+        tabBarStack.layer.shouldRasterize = true
+        tabBarStack.layer.rasterizationScale = UIScreen.main.scale
+        //  tabBarStack.addBackground(color: ColorCompatibility.systemIndigo)
+        
        
         NotificationCenter.default.addObserver(self, selector: #selector(youtubeList), name: NSNotification.Name(rawValue: "youtube"), object: nil)
         NotificationCenter.default.addObserver(self,selector: #selector(self.mlinkCame),name: NSNotification.Name(rawValue: "reload"),object: nil)
@@ -271,6 +281,12 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         downloadTableView.rowHeight = UITableView.automaticDimension
         downloadTableView.estimatedRowHeight = 65
         downloadTableView.register(UINib(nibName: "myTableViewCell", bundle: nil), forCellReuseIdentifier: "cell")
+        if #available(iOS 13.0, *) {
+            print("ok")
+        } else {
+            // Fallback on earlier versions
+            //downloadTableView = InsetGroupedTableView(frame: downloadTableView.frame)
+        }
      
         // MARK: -
         
@@ -869,3 +885,19 @@ extension FileManager {
     }
 }
 
+extension UIStackView {
+    func addBackground(color: UIColor) {
+        let subView = UIView(frame: bounds)
+        subView.layer.shadowColor = ColorCompatibility.systemGray2.cgColor
+        subView.layer.shadowOpacity = 1
+        subView.layer.shadowOffset = .zero
+        subView.layer.shadowRadius = 5
+        subView.layer.shadowPath = UIBezierPath(rect: subView.bounds).cgPath
+        subView.layer.shouldRasterize = true
+        subView.layer.rasterizationScale = UIScreen.main.scale
+        subView.layer.cornerRadius = 10
+        subView.backgroundColor = color
+        subView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        insertSubview(subView, at: 0)
+    }
+}

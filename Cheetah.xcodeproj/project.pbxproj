@@ -37,6 +37,7 @@
 		0CB0536E25570C1200C9CB48 /* Volte-Regular2.otf in Resources */ = {isa = PBXBuildFile; fileRef = 0CB0536225570C1100C9CB48 /* Volte-Regular2.otf */; };
 		0CB0536F25570C1200C9CB48 /* Volte-Regular4.otf in Resources */ = {isa = PBXBuildFile; fileRef = 0CB0536325570C1100C9CB48 /* Volte-Regular4.otf */; };
 		0CB053772557BC4A00C9CB48 /* CurveView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CB053762557BC4900C9CB48 /* CurveView.swift */; };
+		0CB0537A2557D7FD00C9CB48 /* Colors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CB053792557D7FD00C9CB48 /* Colors.swift */; };
 		0CB13AAA21A4A4F0000CE94B /* YoutubeTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CB13AA921A4A4F0000CE94B /* YoutubeTableViewController.swift */; };
 		0CBBD09F217C8B8700D969F7 /* ExtractTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CBBD09E217C8B8700D969F7 /* ExtractTableViewController.swift */; };
 		0CBBD0A1217CE6D500D969F7 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0CBBD0A0217CE6D400D969F7 /* Assets.xcassets */; };
@@ -83,6 +84,7 @@
 		0CB0536225570C1100C9CB48 /* Volte-Regular2.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Volte-Regular2.otf"; sourceTree = "<group>"; };
 		0CB0536325570C1100C9CB48 /* Volte-Regular4.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Volte-Regular4.otf"; sourceTree = "<group>"; };
 		0CB053762557BC4900C9CB48 /* CurveView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CurveView.swift; sourceTree = "<group>"; };
+		0CB053792557D7FD00C9CB48 /* Colors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Colors.swift; sourceTree = "<group>"; };
 		0CB13AA921A4A4F0000CE94B /* YoutubeTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YoutubeTableViewController.swift; sourceTree = "<group>"; };
 		0CBBD09E217C8B8700D969F7 /* ExtractTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtractTableViewController.swift; sourceTree = "<group>"; };
 		0CBBD0A0217CE6D400D969F7 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -160,6 +162,7 @@
 				0C9E47512111ED9F002CECF8 /* myTableViewCell.swift */,
 				0C9E47522111ED9F002CECF8 /* myTableViewCell.xib */,
 				0CB053762557BC4900C9CB48 /* CurveView.swift */,
+				0CB053792557D7FD00C9CB48 /* Colors.swift */,
 			);
 			path = Cheetah;
 			sourceTree = "<group>";
@@ -363,6 +366,7 @@
 				0CD41E7B24A2A10A0023F12B /* InstaService.swift in Sources */,
 				0CD41E7F24A2A3A40023F12B /* User.swift in Sources */,
 				0CB05352255709BA00C9CB48 /* SoundPlayer.swift in Sources */,
+				0CB0537A2557D7FD00C9CB48 /* Colors.swift in Sources */,
 				0C154D7D236EFF2A0027E623 /* RJWebKitViewController.swift in Sources */,
 				0C9E47532111ED9F002CECF8 /* myTableViewCell.swift in Sources */,
 				0C1B0210213A286600C7628C /* BWWalkthroughViewController.swift in Sources */,

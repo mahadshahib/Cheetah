@@ -22,9 +22,17 @@ class CurveView:UIView {
 
             l.path = bb.cgPath
 
-            l.fillColor =  self.backgroundColor!.cgColor
+            l.fillColor =  ColorCompatibility.systemIndigo.cgColor
+        
 
             self.layer.insertSublayer(l,at:0)
+            self.layer.shadowColor = ColorCompatibility.systemGray2.cgColor
+            self.layer.shadowOpacity = 1
+            self.layer.shadowOffset = CGSize(width: 0, height: 5)
+            self.layer.shadowRadius = 10
+            self.layer.shadowPath =  UIBezierPath(rect: self.layer.bounds).cgPath
+            self.layer.shouldRasterize = true
+            self.layer.rasterizationScale = UIScreen.main.scale
 
             once = false
         }
