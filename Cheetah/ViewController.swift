@@ -73,7 +73,9 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     
     var savedData = [String]()
     var downloadState : State? {
+        
         didSet {
+            downloadTableView.layoutIfNeeded()
             switch downloadState {
             case  .downloading :
                 DispatchQueue.main.async {
