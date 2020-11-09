@@ -22,16 +22,8 @@ class myTableViewCell: SwipeTableViewCell {
     
     override func awakeFromNib() {
         super.awakeFromNib()
-        mainView.layer.cornerRadius = 10
-        mainStack.layer.cornerRadius = 10
-        mainView.layer.shadowColor = ColorCompatibility.label.cgColor
-        mainView.layer.shadowOpacity = 1
-        mainView.layer.shadowOffset = .zero
-        mainView.layer.shadowRadius = 5
-        mainView.layer.shadowPath = UIBezierPath(rect: mainView.bounds).cgPath
-        mainView.layer.shouldRasterize = true
-        mainView.layer.rasterizationScale = UIScreen.main.scale
-      
+        self.mainView.layer.cornerRadius = 10
+        self.mainStack.layer.cornerRadius = 10
         
     }
     

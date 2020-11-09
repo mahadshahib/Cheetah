@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="17156" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
-    <device id="retina5_9" orientation="portrait" appearance="light"/>
+    <device id="retina5_9" orientation="portrait" appearance="dark"/>
     <dependencies>
         <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="17125"/>
@@ -43,17 +43,11 @@
                         <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="hZp-NH-omi" customClass="CurveView" customModule="Cheetah" customModuleProvider="target">
-                                <rect key="frame" x="0.0" y="44" width="375" height="222"/>
+                            <view contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="hZp-NH-omi" customClass="CurveView" customModule="Cheetah" customModuleProvider="target">
+                                <rect key="frame" x="0.0" y="44" width="375" height="150"/>
                                 <subviews>
-                                    <label opaque="NO" userInteractionEnabled="NO" alpha="0.90000000000000002" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Downloads" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumScaleFactor="0.5" translatesAutoresizingMaskIntoConstraints="NO" id="B3P-La-5Zq">
-                                        <rect key="frame" x="15" y="183" width="345" height="19"/>
-                                        <fontDescription key="fontDescription" name="IRANSansMobile-Bold" family="IRANSansMobile" pointSize="15"/>
-                                        <color key="textColor" red="0.99999600649999998" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                        <nil key="highlightedColor"/>
-                                    </label>
-                                    <stackView opaque="NO" contentMode="scaleToFill" alignment="bottom" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="2eS-Zo-GjB">
-                                        <rect key="frame" x="10" y="150" width="355" height="25"/>
+                                    <stackView opaque="NO" contentMode="scaleToFill" ambiguous="YES" alignment="bottom" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="2eS-Zo-GjB">
+                                        <rect key="frame" x="10" y="120" width="355" height="25"/>
                                         <subviews>
                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Dhg-ZB-1Nk">
                                                 <rect key="frame" x="0.0" y="0.0" width="25" height="25"/>
@@ -80,7 +74,7 @@
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="No Active Downloads" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Xeu-B5-OWx">
                                                 <rect key="frame" x="35" y="2" width="285" height="23"/>
                                                 <fontDescription key="fontDescription" name="IRANSansMobile-Bold" family="IRANSansMobile" pointSize="18"/>
-                                                <color key="textColor" red="0.99999600649999998" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                 <nil key="highlightedColor"/>
                                             </label>
                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="HIE-B0-zYh">
@@ -107,49 +101,45 @@
                                             </view>
                                         </subviews>
                                     </stackView>
-                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="JmJ-le-oIP">
-                                        <rect key="frame" x="122.66666666666669" y="10" width="130" height="130"/>
+                                    <view contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="JmJ-le-oIP">
+                                        <rect key="frame" x="132.66666666666666" y="5" width="110" height="110"/>
                                         <subviews>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="%12" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="hFV-cf-kcG">
-                                                <rect key="frame" x="46.999999999999986" y="58" width="35.666666666666671" height="24"/>
-                                                <fontDescription key="fontDescription" name="IRANSansMobile-Medium" family="IRANSansMobile" pointSize="19"/>
-                                                <color key="textColor" red="0.99999600649999998" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" text="25" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="hFV-cf-kcG">
+                                                <rect key="frame" x="36.999999999999972" y="43" width="35.666666666666657" height="24"/>
+                                                <fontDescription key="fontDescription" name="IRANSansMobile-Medium" family="IRANSansMobile" pointSize="14"/>
+                                                <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                 <nil key="highlightedColor"/>
+                                                <size key="shadowOffset" width="0.0" height="0.0"/>
                                             </label>
                                         </subviews>
                                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <constraints>
-                                            <constraint firstAttribute="width" constant="130" id="Jar-g5-lFl"/>
-                                            <constraint firstAttribute="height" constant="130" id="e5C-Vx-giH"/>
-                                            <constraint firstItem="hFV-cf-kcG" firstAttribute="centerX" secondItem="JmJ-le-oIP" secondAttribute="centerX" id="efY-T6-cMl"/>
-                                            <constraint firstItem="hFV-cf-kcG" firstAttribute="top" secondItem="JmJ-le-oIP" secondAttribute="top" constant="58" id="kW7-Pb-VtR"/>
+                                            <constraint firstItem="hFV-cf-kcG" firstAttribute="centerY" secondItem="JmJ-le-oIP" secondAttribute="centerY" id="HHB-JA-pfW"/>
+                                            <constraint firstItem="hFV-cf-kcG" firstAttribute="centerX" secondItem="JmJ-le-oIP" secondAttribute="centerX" id="KEl-iU-VqF"/>
+                                            <constraint firstAttribute="width" secondItem="JmJ-le-oIP" secondAttribute="height" multiplier="1:1" id="klU-eN-FQT"/>
                                         </constraints>
                                     </view>
                                 </subviews>
                                 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <constraints>
                                     <constraint firstAttribute="trailing" secondItem="2eS-Zo-GjB" secondAttribute="trailing" constant="10" id="1Iq-PV-kCs"/>
-                                    <constraint firstItem="B3P-La-5Zq" firstAttribute="top" secondItem="2eS-Zo-GjB" secondAttribute="bottom" constant="8" symbolic="YES" id="BTl-GB-5Qq"/>
-                                    <constraint firstAttribute="bottom" secondItem="B3P-La-5Zq" secondAttribute="bottom" constant="20" symbolic="YES" id="PqJ-zV-1aB"/>
-                                    <constraint firstItem="B3P-La-5Zq" firstAttribute="leading" secondItem="hZp-NH-omi" secondAttribute="leading" constant="15" id="RN4-6a-Ynq"/>
-                                    <constraint firstItem="2eS-Zo-GjB" firstAttribute="top" secondItem="JmJ-le-oIP" secondAttribute="bottom" constant="10" id="Xed-Kc-alE"/>
+                                    <constraint firstItem="2eS-Zo-GjB" firstAttribute="top" secondItem="JmJ-le-oIP" secondAttribute="bottom" constant="5" id="Xed-Kc-alE"/>
+                                    <constraint firstAttribute="bottom" secondItem="2eS-Zo-GjB" secondAttribute="bottom" constant="5" id="Xqi-wx-t5J"/>
                                     <constraint firstItem="2eS-Zo-GjB" firstAttribute="leading" secondItem="hZp-NH-omi" secondAttribute="leading" constant="10" id="dBa-rq-HHp"/>
-                                    <constraint firstItem="JmJ-le-oIP" firstAttribute="top" secondItem="hZp-NH-omi" secondAttribute="top" constant="10" id="erL-Z9-Zak"/>
+                                    <constraint firstItem="JmJ-le-oIP" firstAttribute="top" secondItem="hZp-NH-omi" secondAttribute="top" constant="5" id="erL-Z9-Zak"/>
                                     <constraint firstItem="JmJ-le-oIP" firstAttribute="centerX" secondItem="hZp-NH-omi" secondAttribute="centerX" id="ivQ-nV-HmG"/>
-                                    <constraint firstAttribute="trailing" secondItem="B3P-La-5Zq" secondAttribute="trailing" constant="15" id="kBO-hq-9jj"/>
-                                    <constraint firstItem="B3P-La-5Zq" firstAttribute="top" secondItem="2eS-Zo-GjB" secondAttribute="bottom" constant="8" symbolic="YES" id="nJC-4C-Ij2"/>
                                 </constraints>
                             </view>
-                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" indicatorStyle="black" dataMode="prototypes" style="insetGrouped" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="18" sectionFooterHeight="18" translatesAutoresizingMaskIntoConstraints="NO" id="1Dw-ld-LfE" customClass="TOInsetGroupedTableView">
-                                <rect key="frame" x="0.0" y="274" width="375" height="419"/>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" ambiguous="YES" alwaysBounceVertical="YES" indicatorStyle="black" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="1Dw-ld-LfE">
+                                <rect key="frame" x="0.0" y="202" width="375" height="496.33333333333326"/>
                                 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <color key="separatorColor" red="0.15686274510000001" green="0.1450980392" blue="0.22352941179999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                             </tableView>
                             <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="52" translatesAutoresizingMaskIntoConstraints="NO" id="2po-HM-IJR">
-                                <rect key="frame" x="10" y="701" width="355" height="67"/>
+                                <rect key="frame" x="10" y="706.33333333333337" width="355" height="61.666666666666629"/>
                                 <subviews>
                                     <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="249" horizontalCompressionResistancePriority="749" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="MxX-ai-67g">
-                                        <rect key="frame" x="8" y="8" width="51" height="51"/>
+                                        <rect key="frame" x="8" y="8" width="45.666666666666664" height="45.666666666666664"/>
                                         <constraints>
                                             <constraint firstAttribute="width" secondItem="MxX-ai-67g" secondAttribute="height" multiplier="1:1" id="ojo-kE-H1G"/>
                                         </constraints>
@@ -159,7 +149,7 @@
                                         </connections>
                                     </button>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="rPI-j1-fVn">
-                                        <rect key="frame" x="111" y="11.666666666666629" width="44" height="44"/>
+                                        <rect key="frame" x="105.66666666666669" y="8" width="46" height="45.666666666666664"/>
                                         <constraints>
                                             <constraint firstAttribute="width" secondItem="rPI-j1-fVn" secondAttribute="height" multiplier="1:1" id="krT-iD-Mg8"/>
                                         </constraints>
@@ -171,17 +161,17 @@
                                         </connections>
                                     </button>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="NaV-jE-Ou9">
-                                        <rect key="frame" x="207" y="11.666666666666629" width="44" height="44"/>
+                                        <rect key="frame" x="203.66666666666666" y="8" width="45.666666666666657" height="45.666666666666664"/>
                                         <constraints>
                                             <constraint firstAttribute="width" secondItem="NaV-jE-Ou9" secondAttribute="height" multiplier="1:1" id="DNG-BW-H8T"/>
                                         </constraints>
-                                        <state key="normal" image="SF_folder_circle_fill"/>
+                                        <state key="normal" image="SF_archivebox"/>
                                         <connections>
                                             <action selector="filesButton:" destination="BYZ-38-t0r" eventType="touchUpInside" id="zIr-Iv-uKQ"/>
                                         </connections>
                                     </button>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="YJ9-UF-7FC">
-                                        <rect key="frame" x="303" y="11.666666666666629" width="44" height="44"/>
+                                        <rect key="frame" x="301.33333333333331" y="8" width="45.666666666666686" height="45.666666666666664"/>
                                         <constraints>
                                             <constraint firstAttribute="width" secondItem="YJ9-UF-7FC" secondAttribute="height" multiplier="1:1" id="G4d-Bk-wbC"/>
                                         </constraints>
@@ -191,13 +181,17 @@
                                         </connections>
                                     </button>
                                 </subviews>
-                                <color key="backgroundColor" systemColor="systemIndigoColor"/>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <constraints>
+                                    <constraint firstItem="NaV-jE-Ou9" firstAttribute="width" secondItem="MxX-ai-67g" secondAttribute="width" id="6xD-hd-rLs"/>
+                                    <constraint firstItem="rPI-j1-fVn" firstAttribute="width" secondItem="MxX-ai-67g" secondAttribute="width" id="JUV-6i-e4R"/>
+                                    <constraint firstItem="rPI-j1-fVn" firstAttribute="height" secondItem="MxX-ai-67g" secondAttribute="height" id="QnA-eJ-wfy"/>
+                                    <constraint firstItem="YJ9-UF-7FC" firstAttribute="width" secondItem="MxX-ai-67g" secondAttribute="width" id="myW-UZ-UrA"/>
+                                    <constraint firstItem="YJ9-UF-7FC" firstAttribute="height" secondItem="MxX-ai-67g" secondAttribute="height" id="o47-8o-bUK"/>
+                                    <constraint firstItem="NaV-jE-Ou9" firstAttribute="height" secondItem="MxX-ai-67g" secondAttribute="height" id="s30-P6-6y6"/>
+                                </constraints>
                                 <edgeInsets key="layoutMargins" top="8" left="8" bottom="8" right="8"/>
                             </stackView>
-                            <view contentMode="scaleToFill" misplaced="YES" translatesAutoresizingMaskIntoConstraints="NO" id="MJh-Yl-MWe">
-                                <rect key="frame" x="0.0" y="0.0" width="375" height="46"/>
-                                <color key="backgroundColor" systemColor="systemIndigoColor"/>
-                            </view>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
                         <color key="backgroundColor" systemColor="secondarySystemGroupedBackgroundColor"/>
@@ -205,15 +199,10 @@
                             <constraint firstItem="2po-HM-IJR" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="10" id="4Oj-PZ-XFz"/>
                             <constraint firstItem="1Dw-ld-LfE" firstAttribute="trailing" secondItem="6Tk-OE-BBY" secondAttribute="trailing" id="69R-VS-cfq"/>
                             <constraint firstItem="2po-HM-IJR" firstAttribute="top" secondItem="1Dw-ld-LfE" secondAttribute="bottom" constant="8" symbolic="YES" id="6Af-4z-9G8"/>
-                            <constraint firstItem="MJh-Yl-MWe" firstAttribute="top" secondItem="8bC-Xf-vdC" secondAttribute="top" id="9wB-xu-F4f"/>
-                            <constraint firstItem="MJh-Yl-MWe" firstAttribute="leading" secondItem="8bC-Xf-vdC" secondAttribute="leading" id="Df4-Gv-W3E"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="hZp-NH-omi" secondAttribute="trailing" id="HdG-YY-KpM"/>
                             <constraint firstItem="hZp-NH-omi" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" id="Jxe-zy-cHm"/>
-                            <constraint firstItem="1Dw-ld-LfE" firstAttribute="top" secondItem="hZp-NH-omi" secondAttribute="bottom" constant="8" symbolic="YES" id="KcU-DV-z3q"/>
                             <constraint firstItem="hZp-NH-omi" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" id="NrM-e5-zXH"/>
-                            <constraint firstItem="hZp-NH-omi" firstAttribute="top" secondItem="MJh-Yl-MWe" secondAttribute="bottom" id="bHa-lg-aad"/>
                             <constraint firstItem="1Dw-ld-LfE" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" id="oKJ-IM-iM1"/>
-                            <constraint firstAttribute="trailing" secondItem="MJh-Yl-MWe" secondAttribute="trailing" id="sJo-MP-7nQ"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="2po-HM-IJR" secondAttribute="trailing" constant="10" id="uDi-Zm-dYB"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="bottom" secondItem="2po-HM-IJR" secondAttribute="bottom" constant="10" id="xPZ-fD-WaU"/>
                         </constraints>
@@ -251,7 +240,7 @@
                                                 <rect key="frame" x="0.0" y="0.0" width="375" height="1000"/>
                                             </imageView>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="rwi-cb-tL4">
-                                                <rect key="frame" x="0.0" y="362" width="375" height="77"/>
+                                                <rect key="frame" x="0.0" y="365" width="375" height="77"/>
                                                 <constraints>
                                                     <constraint firstAttribute="width" secondItem="rwi-cb-tL4" secondAttribute="height" multiplier="375:77" id="Ces-JQ-GxE"/>
                                                 </constraints>
@@ -261,7 +250,7 @@
                                                 </connections>
                                             </button>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="0hz-T0-JH2">
-                                                <rect key="frame" x="77" y="532" width="221" height="50"/>
+                                                <rect key="frame" x="77" y="535" width="221" height="50"/>
                                                 <constraints>
                                                     <constraint firstAttribute="width" secondItem="0hz-T0-JH2" secondAttribute="height" multiplier="221:50" id="pKN-3X-F9h"/>
                                                 </constraints>
@@ -271,7 +260,7 @@
                                                 </connections>
                                             </button>
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text=" برای خرید یا فعالسازی لایسنس خریداری شده از دکمه های زیر استفاده کنید" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" minimumScaleFactor="0.80000000000000004" translatesAutoresizingMaskIntoConstraints="NO" id="Va1-do-Bce">
-                                                <rect key="frame" x="25" y="250" width="325" height="35"/>
+                                                <rect key="frame" x="25" y="250" width="325" height="38"/>
                                                 <fontDescription key="fontDescription" name="IRANSansMobile-Bold" family="IRANSansMobile" pointSize="15"/>
                                                 <color key="textColor" red="0.99999600649999998" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                 <nil key="highlightedColor"/>
@@ -279,7 +268,7 @@
                                                 <size key="shadowOffset" width="0.0" height="0.0"/>
                                             </label>
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="نکات مهم :" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" minimumScaleFactor="0.80000001192092896" translatesAutoresizingMaskIntoConstraints="NO" id="XRh-Ss-hlg">
-                                                <rect key="frame" x="25" y="590" width="325" height="21"/>
+                                                <rect key="frame" x="25" y="593" width="325" height="23"/>
                                                 <fontDescription key="fontDescription" name="IRANSansMobile-Medium" family="IRANSansMobile" pointSize="18"/>
                                                 <color key="textColor" red="0.99999600649999998" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                 <nil key="highlightedColor"/>
@@ -287,7 +276,7 @@
                                                 <size key="shadowOffset" width="0.0" height="0.0"/>
                                             </label>
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" minimumScaleFactor="0.80000001192092896" translatesAutoresizingMaskIntoConstraints="NO" id="IeM-B0-x3s">
-                                                <rect key="frame" x="8" y="709.33333333333337" width="359" height="52.666666666666629"/>
+                                                <rect key="frame" x="8" y="718.66666666666663" width="359" height="57"/>
                                                 <string key="text"> ✿ برای اطلاع از کد های تخفیف فعال و برای هرگونه سوال مشکل و پیشنهاد به کانال ما و ایدی ما در تلگرام مراجعه کنید.ایمیل ما : support@cheetateam.ir</string>
                                                 <fontDescription key="fontDescription" name="IRANSansMobile-Medium" family="IRANSansMobile" pointSize="15"/>
                                                 <color key="textColor" red="0.99999600649999998" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
@@ -296,12 +285,12 @@
                                                 <size key="shadowOffset" width="0.0" height="0.0"/>
                                             </label>
                                             <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="ایمیل خود را وارد کنید" textAlignment="center" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="JxN-Ti-fqh">
-                                                <rect key="frame" x="8" y="320" width="359" height="34"/>
+                                                <rect key="frame" x="8" y="323" width="359" height="34"/>
                                                 <fontDescription key="fontDescription" name="IRANSansMobile-Light" family="IRANSansMobile" pointSize="14"/>
                                                 <textInputTraits key="textInputTraits" returnKeyType="done" textContentType="email"/>
                                             </textField>
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" minimumScaleFactor="0.80000001192092896" translatesAutoresizingMaskIntoConstraints="NO" id="lcA-8M-tcC">
-                                                <rect key="frame" x="8" y="627.66666666666663" width="359" height="52.666666666666629"/>
+                                                <rect key="frame" x="8" y="632.66666666666663" width="359" height="57"/>
                                                 <string key="text"> ✿  لایسنس خریداری شده متعلق به شماست و برای همیشه فعال خواهد بود. در زمان حذف اپلیکیشن لایسنس خود را جدا کنید تا بتوانید دوباره فعال کنید</string>
                                                 <fontDescription key="fontDescription" name="IRANSansMobile-Medium" family="IRANSansMobile" pointSize="15"/>
                                                 <color key="textColor" red="0.99999600649999998" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
@@ -310,7 +299,7 @@
                                                 <size key="shadowOffset" width="0.0" height="0.0"/>
                                             </label>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Xjg-4K-Inc">
-                                                <rect key="frame" x="0.0" y="447" width="375" height="77"/>
+                                                <rect key="frame" x="0.0" y="450" width="375" height="77"/>
                                                 <constraints>
                                                     <constraint firstAttribute="width" secondItem="Xjg-4K-Inc" secondAttribute="height" multiplier="375:77" id="GDW-bM-Mfe"/>
                                                 </constraints>
@@ -888,8 +877,8 @@
         <image name="Arrow_simple_rightt" width="21" height="38"/>
         <image name="Close-3" width="32" height="32"/>
         <image name="Custom Preset" width="375" height="1000"/>
+        <image name="SF_archivebox" width="44" height="44"/>
         <image name="SF_circle_grid_3x3_fill" width="44" height="44"/>
-        <image name="SF_folder_circle_fill" width="44" height="44"/>
         <image name="SF_gear" width="44" height="44"/>
         <image name="SF_plus_square_on_square_fill" width="44" height="44"/>
         <image name="Screen Shot 1397-06-10 at 19.28.39" width="248" height="412"/>

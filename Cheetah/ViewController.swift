@@ -56,7 +56,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     let documentsURL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first
 
     let downloader = BackgroundDownloader.shared
-    
+    lazy var bColor = ColorCompatibility.systemBackground
     //////////////////////////////////////////////////////////////////////////////////////////////
     
     //  Variables
@@ -217,26 +217,16 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         addLink(txt: link.absoluteString)
     }
 
-    
-
+ 
     override func viewDidLoad() {
         super.viewDidLoad()
+     
+        topView.heightAnchor.constraint(equalTo: self.view.heightAnchor, multiplier: 0.20).isActive = true
         configureRing()
-        tabBarStack.layer.cornerRadius = 10
-        tabBarStack.backgroundColor = ColorCompatibility.systemIndigo
-        topView.heightAnchor.constraint(equalTo: self.view.heightAnchor, multiplier: 0.25).isActive = true
-
+        tabBarStack.addBackground()
         
-        tabBarStack.layer.shadowColor = ColorCompatibility.systemGray2.cgColor
-        tabBarStack.layer.shadowOpacity = 1
-        tabBarStack.layer.shadowOffset = .zero
-        tabBarStack.layer.shadowRadius = 5
-        tabBarStack.layer.shadowPath = UIBezierPath(rect: tabBarStack.bounds).cgPath
-        tabBarStack.layer.shouldRasterize = true
-        tabBarStack.layer.rasterizationScale = UIScreen.main.scale
-        //  tabBarStack.addBackground(color: ColorCompatibility.systemIndigo)
+    
         
-       
         NotificationCenter.default.addObserver(self, selector: #selector(youtubeList), name: NSNotification.Name(rawValue: "youtube"), object: nil)
         NotificationCenter.default.addObserver(self,selector: #selector(self.mlinkCame),name: NSNotification.Name(rawValue: "reload"),object: nil)
         NotificationCenter.default.addObserver(self,selector: #selector(self.rjAddLink(notification:)),name: NSNotification.Name(rawValue: "rjWebReload"),object: nil)
@@ -281,12 +271,8 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         downloadTableView.rowHeight = UITableView.automaticDimension
         downloadTableView.estimatedRowHeight = 65
         downloadTableView.register(UINib(nibName: "myTableViewCell", bundle: nil), forCellReuseIdentifier: "cell")
-        if #available(iOS 13.0, *) {
-            print("ok")
-        } else {
-            // Fallback on earlier versions
-            //downloadTableView = InsetGroupedTableView(frame: downloadTableView.frame)
-        }
+        downloadTableView.topAnchor.constraint(equalTo: topView.bottomAnchor , constant: 40 ).isActive = true
+   
      
         // MARK: -
         
@@ -294,16 +280,14 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     
    // MARK: - ring config
     func configureRing() {
-         secondView.addSubview(progressRing)
+        secondView.addSubview(progressRing)
+        progressRing.frame.size = CGSize(width: secondView.frame.width, height: secondView.frame.height)
+        progressRing.pin(to: progressRing.superview!)
+        progressRing.timingFunction = .easeInCirc
+        
         // Setup layout
         
-        progressRing.translatesAutoresizingMaskIntoConstraints = false
-        progressRing.centerXAnchor.constraint(equalTo: secondView.centerXAnchor).isActive = true
-        progressRing.centerYAnchor.constraint(equalTo: secondView.centerYAnchor).isActive = true
-          // Make sure to set the view size
-        progressRing.widthAnchor.constraint(equalToConstant: 130).isActive = true
-        progressRing.heightAnchor.constraint(equalToConstant: 130).isActive = true
-        progressRing.timingFunction = .easeOutExpo
+       
         
        
     }
@@ -403,6 +387,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         tableView.deselectRow(at: indexPath, animated: true)
     }
     }
+
     
     
     
@@ -886,18 +871,35 @@ extension FileManager {
 }
 
 extension UIStackView {
-    func addBackground(color: UIColor) {
-        let subView = UIView(frame: bounds)
-        subView.layer.shadowColor = ColorCompatibility.systemGray2.cgColor
-        subView.layer.shadowOpacity = 1
-        subView.layer.shadowOffset = .zero
-        subView.layer.shadowRadius = 5
-        subView.layer.shadowPath = UIBezierPath(rect: subView.bounds).cgPath
-        subView.layer.shouldRasterize = true
-        subView.layer.rasterizationScale = UIScreen.main.scale
-        subView.layer.cornerRadius = 10
-        subView.backgroundColor = color
-        subView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
-        insertSubview(subView, at: 0)
+    func addBackground() {
+        
+          let gradient = CAGradientLayer()
+          gradient.frame = self.bounds
+          gradient.colors = [ColorCompatibility.gradEnd.cgColor, ColorCompatibility.gradStart.cgColor]
+          gradient.endPoint = CGPoint(x: 0.5, y: 1)
+          gradient.startPoint = CGPoint(x: 0.5, y: 0)
+          gradient.cornerRadius = 20
+          self.layer.cornerRadius = 20
+           gradient.shadowColor = ColorCompatibility.systemBackground.cgColor
+          gradient.shadowOpacity = 0.8
+          gradient.shadowOffset = .zero
+          gradient.shadowRadius = 5
+          gradient.shadowPath = UIBezierPath(roundedRect: self.bounds, cornerRadius: 20).cgPath
+          gradient.shouldRasterize = true
+          gradient.rasterizationScale = UIScreen.main.scale
+          self.layer.insertSublayer(gradient, at: 0)
+       
     }
+}
+
+extension UIView {
+    
+    func pin(to superView: UIView){
+        translatesAutoresizingMaskIntoConstraints = false
+        topAnchor.constraint(equalTo: superView.topAnchor).isActive = true
+        leadingAnchor.constraint(equalTo: superView.leadingAnchor).isActive = true
+        bottomAnchor.constraint(equalTo: superView.bottomAnchor).isActive = true
+        trailingAnchor.constraint(equalTo: superView.trailingAnchor).isActive = true
+    }
+    
 }

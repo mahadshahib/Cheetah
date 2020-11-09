@@ -145,4 +145,26 @@ public enum ColorCompatibility {
         }
         return UIColor(red: 0.9490196078431372, green: 0.9490196078431372, blue: 0.9686274509803922, alpha: 1.0)
     }
+    public static var gradStart: UIColor {
+      
+        return UIColor(red: 0.96, green: 0.43, blue: 0.35, alpha: 1.00)
+    }
+    public static var gradMid: UIColor {
+      
+        return UIColor(red: 0.96, green: 0.51, blue: 0.27, alpha: 1.00)
+    }
+    public static var gradEnd: UIColor {
+      
+       return UIColor(red: 0.96, green: 0.56, blue: 0.22, alpha: 1.00)
+    }
+}
+
+extension CALayer {
+    func addGradient() {
+        let gradientLayer = CAGradientLayer()
+        gradientLayer.frame = self.bounds
+        gradientLayer.colors = [ColorCompatibility.gradEnd.cgColor, ColorCompatibility.gradStart.cgColor]
+        gradientLayer.locations = [0 , 1]
+        self.insertSublayer(gradientLayer, at: 0)
+    }
 }
