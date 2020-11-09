@@ -12,12 +12,11 @@ PODS:
   - SCLAlertView (0.8)
   - SibcheStoreKit (4.1.2)
   - SwipeCellKit (2.5.0)
-  - TOInsetGroupedTableView (1.1.0)
   - VVBlurPresentation (0.1.1)
 
 DEPENDENCIES:
   - ALProgressRing
-  - FileExplorer
+  - FileExplorer (from `https://github.com/mahadshahib/FileExplorer.git`)
   - FittedSheets
   - Kanna
   - Parse
@@ -25,12 +24,10 @@ DEPENDENCIES:
   - SCLAlertView
   - SibcheStoreKit
   - SwipeCellKit
-  - TOInsetGroupedTableView
   - VVBlurPresentation
 
 SPEC REPOS:
   https://github.com/CocoaPods/Specs.git:
-    - FileExplorer
     - FittedSheets
     - Kanna
     - ProgressHUD
@@ -42,12 +39,20 @@ SPEC REPOS:
     - Bolts
     - Parse
     - SibcheStoreKit
-    - TOInsetGroupedTableView
+
+EXTERNAL SOURCES:
+  FileExplorer:
+    :git: https://github.com/mahadshahib/FileExplorer.git
+
+CHECKOUT OPTIONS:
+  FileExplorer:
+    :commit: 9ca4199205533b078a71d38f520bfbb2e855fab9
+    :git: https://github.com/mahadshahib/FileExplorer.git
 
 SPEC CHECKSUMS:
   ALProgressRing: 35eb82498ff29fd415e3e4e0ee77cd1cdc6f3a45
   Bolts: 8c1e8aab2f603387b8b9924f57d1d64f43d3ffdc
-  FileExplorer: 1f7fbfa839ac391f0fb57b07eb289daa7c090a31
+  FileExplorer: 9869dc386f080fa7c05083370b07ec0c8a4ced3f
   FittedSheets: 15ee09759706a1539b08c4ae9752b035d67d3c0e
   Kanna: c60b61d72554bf04ed1ee074f9b379855cab4892
   Parse: e40fdb9c7d665823b7fe9865949cac9a53eb2ce7
@@ -55,9 +60,8 @@ SPEC CHECKSUMS:
   SCLAlertView: 6a77bb2edfc65e04dbe57725546cb4107a506b85
   SibcheStoreKit: d9c77132326bbc8fe6e2f621344a94969d6fe552
   SwipeCellKit: d8f2617538ce3021cb0a11d1b93856a06a2f2e20
-  TOInsetGroupedTableView: 4da3c3f22fe53c474f133bdb1fcc2f25b094aff6
   VVBlurPresentation: 62c0a9d6ac22f9bed99c0c5735e7eae8156bc618
 
-PODFILE CHECKSUM: e6cdeec6931be3d894bd8d12bff146579b71fdee
+PODFILE CHECKSUM: a7591786a847eb21c3b3df8512a8b89cb4e77b14
 
 COCOAPODS: 1.10.0

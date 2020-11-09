@@ -30,8 +30,8 @@ protocol Editable {
 }
 
 enum ColorPallete {
-    static let gray = UIColor(red: 200/255.0, green: 199/255.0, blue: 204/255.0, alpha: 1.0)
-    static let blue = UIColor(red: 21/255.0, green: 126/255.0, blue: 251/255, alpha: 1.0)
+    static let gray = ColorCompatibility.systemGray2
+    static let blue = ColorCompatibility.systemIndigo
 }
 
 enum LayoutConstants {
@@ -62,7 +62,7 @@ final class ItemCell: UICollectionViewCell, Editable {
     
     override init(frame: CGRect) {
         containerView = UIView()
-        containerView.backgroundColor = UIColor.white
+        containerView.backgroundColor = ColorCompatibility.secondarySystemBackground
         
         separatorView = SeparatorView()
         separatorView.backgroundColor = ColorPallete.gray
@@ -95,7 +95,7 @@ final class ItemCell: UICollectionViewCell, Editable {
 
         super.init(frame: frame)
 
-        backgroundColor = UIColor.white
+        backgroundColor = ColorCompatibility.secondarySystemBackground
 
         accessoryImageViewTapRecognizer = UITapGestureRecognizer(target: self, action: #selector(handleAccessoryImageTap))
         accessoryImageViewTapRecognizer.delegate = self

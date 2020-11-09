@@ -336,11 +336,21 @@ open class SCLAlertView: UIViewController {
         viewText.textContainer.lineFragmentPadding = 0;
         viewText.font = appearance.kTextFont
         // Colours
-        contentView.backgroundColor = appearance.contentViewColor
-        viewText.backgroundColor = appearance.contentViewColor
-        labelTitle.textColor = appearance.titleColor
-        viewText.textColor = appearance.titleColor
-        contentView.layer.borderColor = appearance.contentViewBorderColor.cgColor
+        if #available(iOS 13.0, *) {
+            contentView.backgroundColor = UIColor.secondarySystemBackground
+            viewText.backgroundColor = UIColor.secondarySystemBackground
+            labelTitle.textColor = UIColor.label
+            viewText.textColor = UIColor.label
+            contentView.layer.borderColor = UIColor.darkGray.cgColor
+        } else {
+            // Fallback on earlier versions
+            contentView.backgroundColor = UIColor(red:0, green:0, blue:0, alpha:appearance.kDefaultShadowOpacity)
+            viewText.backgroundColor = appearance.contentViewColor
+            labelTitle.textColor = appearance.titleColor
+            viewText.textColor = appearance.titleColor
+            contentView.layer.borderColor = appearance.contentViewBorderColor.cgColor
+        }
+      
         //Gesture Recognizer for tapping outside the textinput
         if appearance.disableTapGesture == false {
             let tapGesture = UITapGestureRecognizer(target: self, action: #selector(SCLAlertView.tapped(_:)))
@@ -481,6 +491,8 @@ open class SCLAlertView: UIViewController {
         // Add text field
         let txt = UITextField()
         txt.borderStyle = UITextField.BorderStyle.roundedRect
+        txt.backgroundColor = UIColor.white
+   
         txt.font = appearance.kTextFont
         txt.autocapitalizationType = UITextAutocapitalizationType.words
         txt.clearButtonMode = UITextField.ViewMode.whileEditing
@@ -489,7 +501,8 @@ open class SCLAlertView: UIViewController {
         txt.layer.borderWidth = 1.0
         
         if title != nil {
-            txt.placeholder = title!
+            txt.attributedPlaceholder = NSAttributedString(string: title!, attributes: [NSAttributedString.Key.foregroundColor: UIColor.gray])
+            
         }
         
         contentView.addSubview(txt)

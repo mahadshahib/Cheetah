@@ -25,7 +25,6 @@
 
 import Foundation
 
-
 protocol DirectoryContentViewControllerDelegate: class {
     func directoryContentViewController(_ controller: DirectoryContentViewController, didChangeEditingStatus isEditing: Bool)
     func directoryContentViewController(_ controller: DirectoryContentViewController, didSelectItem item: Item<Any>)
@@ -84,7 +83,7 @@ final class DirectoryContentViewController: UICollectionViewController {
         extendedLayoutIncludesOpaqueBars = false
         edgesForExtendedLayout = []
 
-        collectionView.backgroundColor = UIColor.white
+        collectionView.backgroundColor = ColorCompatibility.secondarySystemBackground
         collectionView.registerCell(ofClass: ItemCell.self)
         collectionView.registerHeader(ofClass: CollectionViewHeader.self)
         collectionView.registerFooter(ofClass: CollectionViewFooter.self)
@@ -146,7 +145,7 @@ final class DirectoryContentViewController: UICollectionViewController {
             selectActionButton,
             UIBarButtonItem(barButtonSystemItem: .flexibleSpace, target: nil, action: nil),
             deleteActionButton
-            ].compactMap { $0 }
+        ].compactMap { $0 }
     }
 
     // MARK: Actions
@@ -158,25 +157,16 @@ final class DirectoryContentViewController: UICollectionViewController {
     }
 
     @objc func handleDeleteButtonTap() {
- 
-        
-      //  print("shittt")
-      //  print(viewModel.indexPathsOfSelectedCells[0].row ?? "no")
-        // print(viewModel.indexPathsOfSelectedCells[1].row ?? "no")
+        showLoadingIndicator()
         viewModel.deleteItems(at: viewModel.indexPathsOfSelectedCells) { [weak self] result in
-            print(result)
-            print("1")
             guard let strongSelf = self else { return }
+            strongSelf.hideLoadingIndicator()
             
-            
-            print("2")
             if case .error(let error) = result {
                 UIAlertController.presentAlert(for: error, in: strongSelf)
-                 print("3")
             }
 
             strongSelf.viewModel.isEditing = false
-             print("4")
             strongSelf.delegate?.directoryContentViewController(strongSelf, didChangeEditingStatus: strongSelf.viewModel.isEditing)
         }
     }

@@ -14,9 +14,8 @@ pod 'SwipeCellKit'
 pod 'VVBlurPresentation'
 pod 'Kanna'
 pod 'FittedSheets'
-pod 'FileExplorer'
+pod 'FileExplorer', :git => 'https://github.com/mahadshahib/FileExplorer.git'
 pod 'SibcheStoreKit'
 pod 'Parse'
-pod 'TOInsetGroupedTableView'
 end
 

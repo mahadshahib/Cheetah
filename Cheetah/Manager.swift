@@ -84,19 +84,23 @@
             
             downloadTask?.resume()
             self.state = .waiting
-            self.delegate?.stateDidChange(state: state)
+            self.delegate?.stateDidChange(state: .waiting)
+            calculteSpeed()
+            
         }
         
         func suspend() {
             downloadTask?.suspend()
             self.state = .paused
-            self.delegate?.stateDidChange(state: state)
+            self.delegate?.stateDidChange(state: .paused)
+            timer.invalidate()
             
         }
         func cancel() {
             downloadTask?.cancel()
             self.state = .normal
-            self.delegate?.stateDidChange(state: state)
+            self.delegate?.stateDidChange(state: .normal)
+            timer.invalidate()
             
         }
         

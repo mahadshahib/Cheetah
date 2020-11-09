@@ -219,10 +219,10 @@
                                 <rect key="frame" x="0.0" y="0.0" width="375" height="734"/>
                                 <subviews>
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="tl2-le-VNE">
-                                        <rect key="frame" x="0.0" y="0.0" width="375" height="680.66666666666663"/>
+                                        <rect key="frame" x="0.0" y="0.0" width="375" height="692.66666666666663"/>
                                         <subviews>
                                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="13" translatesAutoresizingMaskIntoConstraints="NO" id="ztc-33-Azy">
-                                                <rect key="frame" x="10" y="240.00000000000003" width="355" height="420.66666666666674"/>
+                                                <rect key="frame" x="10" y="240.00000000000003" width="355" height="432.66666666666674"/>
                                                 <subviews>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="دانلود منیجر چیتا بهترین دانلود منیجر آیفون" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="iBJ-Xd-jQQ">
                                                         <rect key="frame" x="55" y="0.0" width="245" height="17.666666666666668"/>
@@ -244,11 +244,14 @@
                                                             <constraint firstAttribute="height" constant="30" id="khj-N4-vSL"/>
                                                         </constraints>
                                                         <fontDescription key="fontDescription" name="IRANSansMobile-Light" family="IRANSansMobile" pointSize="14"/>
-                                                        <textInputTraits key="textInputTraits" returnKeyType="done" textContentType="email"/>
+                                                        <textInputTraits key="textInputTraits" returnKeyType="done" secureTextEntry="YES" textContentType="email"/>
                                                     </textField>
                                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="rwi-cb-tL4">
-                                                        <rect key="frame" x="10" y="100.66666666666669" width="335" height="34"/>
+                                                        <rect key="frame" x="10" y="100.66666666666669" width="335" height="40"/>
                                                         <color key="backgroundColor" systemColor="systemIndigoColor"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="40" id="RAN-wo-XJ4"/>
+                                                        </constraints>
                                                         <fontDescription key="fontDescription" name="IRANSansMobile-Bold" family="IRANSansMobile" pointSize="17"/>
                                                         <state key="normal" title="خرید"/>
                                                         <connections>
@@ -256,7 +259,7 @@
                                                         </connections>
                                                     </button>
                                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Xjg-4K-Inc">
-                                                        <rect key="frame" x="10" y="147.66666666666669" width="335" height="34"/>
+                                                        <rect key="frame" x="10" y="153.66666666666669" width="335" height="40"/>
                                                         <color key="backgroundColor" systemColor="systemIndigoColor"/>
                                                         <fontDescription key="fontDescription" name="IRANSansMobile-Bold" family="IRANSansMobile" pointSize="17"/>
                                                         <state key="normal" title="فعالسازی مجدد"/>
@@ -265,21 +268,21 @@
                                                         </connections>
                                                     </button>
                                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="0hz-T0-JH2">
-                                                        <rect key="frame" x="67" y="194.66666666666669" width="221" height="50"/>
+                                                        <rect key="frame" x="67" y="206.66666666666669" width="221" height="50"/>
                                                         <state key="normal" image="telegram"/>
                                                         <connections>
                                                             <action selector="telegramButton:" destination="tc6-UZ-mBV" eventType="touchUpInside" id="1ck-FH-nK7"/>
                                                         </connections>
                                                     </button>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="نکات مهم :" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" minimumScaleFactor="0.80000001192092896" translatesAutoresizingMaskIntoConstraints="NO" id="XRh-Ss-hlg">
-                                                        <rect key="frame" x="138.33333333333334" y="257.66666666666669" width="78.666666666666657" height="23"/>
+                                                        <rect key="frame" x="138.33333333333334" y="269.66666666666669" width="78.666666666666657" height="23"/>
                                                         <fontDescription key="fontDescription" name="IRANSansMobile-Medium" family="IRANSansMobile" pointSize="18"/>
                                                         <nil key="highlightedColor"/>
                                                         <color key="shadowColor" red="0.93725490199999995" green="0.53333333329999999" blue="0.46274509800000002" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                         <size key="shadowOffset" width="0.0" height="0.0"/>
                                                     </label>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="right" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" minimumScaleFactor="0.80000001192092896" translatesAutoresizingMaskIntoConstraints="NO" id="lcA-8M-tcC">
-                                                        <rect key="frame" x="3.6666666666666572" y="293.66666666666663" width="348" height="57"/>
+                                                        <rect key="frame" x="3.6666666666666572" y="305.66666666666663" width="348" height="57"/>
                                                         <string key="text"> ✿  لایسنس خریداری شده متعلق به شماست و برای همیشه فعال خواهد بود. در زمان حذف اپلیکیشن لایسنس خود را جدا کنید تا بتوانید دوباره فعال کنید</string>
                                                         <fontDescription key="fontDescription" name="IRANSansMobile-Medium" family="IRANSansMobile" pointSize="15"/>
                                                         <nil key="highlightedColor"/>
@@ -287,8 +290,8 @@
                                                         <size key="shadowOffset" width="0.0" height="0.0"/>
                                                     </label>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="right" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" minimumScaleFactor="0.80000001192092896" translatesAutoresizingMaskIntoConstraints="NO" id="IeM-B0-x3s">
-                                                        <rect key="frame" x="2.3333333333333428" y="363.66666666666663" width="350.66666666666663" height="57"/>
-                                                        <string key="text"> ✿ برای اطلاع از کد های تخفیف فعال و برای هرگونه سوال مشکل و پیشنهاد به کانال ما و ایدی ما در تلگرام مراجعه کنید.ایمیل ما : support@cheetateam.ir</string>
+                                                        <rect key="frame" x="2.3333333333333428" y="375.66666666666663" width="350.66666666666663" height="57"/>
+                                                        <string key="text"> ✿ برای اطلاع از کد های تخفیف فعال و برای هرگونه سوال مشکل و پیشنهاد به کانال ما و ایدی ما در تلگرام مراجعه کنید. ایمیل ما : support@cheetateam.ir</string>
                                                         <fontDescription key="fontDescription" name="IRANSansMobile-Medium" family="IRANSansMobile" pointSize="15"/>
                                                         <nil key="highlightedColor"/>
                                                         <color key="shadowColor" red="0.93725490199999995" green="0.53333333329999999" blue="0.46274509800000002" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
@@ -559,8 +562,14 @@
                         <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="wx3-Sg-Xov">
+                                <rect key="frame" x="0.0" y="44" width="375" height="393.66666666666669"/>
+                                <connections>
+                                    <action selector="bigDismiss:" destination="wwU-nb-OlP" eventType="touchUpInside" id="mK9-kR-kDK"/>
+                                </connections>
+                            </button>
                             <view alpha="0.90000000000000002" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="44w-km-Dw0">
-                                <rect key="frame" x="3" y="455.66666666666674" width="369" height="356.33333333333326"/>
+                                <rect key="frame" x="3" y="445.66666666666674" width="369" height="366.33333333333326"/>
                                 <subviews>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="bny-wz-907">
                                         <rect key="frame" x="166.66666666666666" y="8" width="36" height="22"/>
@@ -683,7 +692,7 @@
                                         </subviews>
                                     </stackView>
                                     <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="20" translatesAutoresizingMaskIntoConstraints="NO" id="XCl-It-2JC">
-                                        <rect key="frame" x="10" y="196.33333333333331" width="349" height="140"/>
+                                        <rect key="frame" x="10" y="196.33333333333331" width="349" height="150"/>
                                         <subviews>
                                             <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="J4t-yd-vax">
                                                 <rect key="frame" x="10" y="0.0" width="329" height="30"/>
@@ -713,10 +722,10 @@
                                                 </constraints>
                                             </stackView>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="7PG-AJ-JV8">
-                                                <rect key="frame" x="10" y="50" width="329" height="30"/>
+                                                <rect key="frame" x="10" y="50" width="329" height="40"/>
                                                 <color key="backgroundColor" systemColor="systemIndigoColor"/>
                                                 <constraints>
-                                                    <constraint firstAttribute="height" constant="30" id="01b-AJ-fbD"/>
+                                                    <constraint firstAttribute="height" constant="40" id="01b-AJ-fbD"/>
                                                 </constraints>
                                                 <fontDescription key="fontDescription" name="IRANSansMobile-Medium" family="IRANSansMobile" pointSize="17"/>
                                                 <state key="normal" title="جداسازی لایسنس">
@@ -727,7 +736,7 @@
                                                 </connections>
                                             </button>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="xHM-KA-1Md">
-                                                <rect key="frame" x="99.666666666666686" y="100" width="150" height="40"/>
+                                                <rect key="frame" x="99.666666666666686" y="110" width="150" height="40"/>
                                                 <constraints>
                                                     <constraint firstAttribute="height" constant="40" id="KH5-H0-gUz"/>
                                                     <constraint firstAttribute="width" secondItem="xHM-KA-1Md" secondAttribute="height" multiplier="15:4" id="dTC-qN-fcf"/>
@@ -773,12 +782,6 @@
                                     <action selector="startSwitch:" destination="wwU-nb-OlP" eventType="touchUpInside" id="6Y2-UJ-8XY"/>
                                 </connections>
                             </button>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="wx3-Sg-Xov">
-                                <rect key="frame" x="0.0" y="44" width="375" height="403.66666666666669"/>
-                                <connections>
-                                    <action selector="bigDismiss:" destination="wwU-nb-OlP" eventType="touchUpInside" id="mK9-kR-kDK"/>
-                                </connections>
-                            </button>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="xgs-XN-XJQ"/>
                         <color key="backgroundColor" systemColor="scrollViewTexturedBackgroundColor"/>
@@ -802,6 +805,7 @@
                         <outlet property="nextSwitch" destination="ELL-6t-Zch" id="ldc-bv-Im4"/>
                         <outlet property="notifSwitch" destination="mCL-At-vUl" id="92e-DW-Zer"/>
                         <outlet property="themeControll" destination="tOt-ei-mOH" id="gEG-Ki-pbG"/>
+                        <outlet property="themeStack" destination="J4t-yd-vax" id="rbw-Wt-OZR"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="REt-uT-qhU" userLabel="First Responder" sceneMemberID="firstResponder"/>

@@ -32,7 +32,7 @@
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="fPk-Qx-Uog">
                                         <rect key="frame" x="5" y="10.5" width="50" height="50"/>
                                         <subviews>
-                                            <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Icon MP3" translatesAutoresizingMaskIntoConstraints="NO" id="CBn-CO-mZZ">
+                                            <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="CBn-CO-mZZ">
                                                 <rect key="frame" x="0.0" y="-5" width="50" height="60"/>
                                                 <constraints>
                                                     <constraint firstAttribute="width" secondItem="CBn-CO-mZZ" secondAttribute="height" multiplier="5:6" id="Eh9-J7-SdO"/>
@@ -167,7 +167,6 @@
         </tableViewCell>
     </objects>
     <resources>
-        <image name="Icon MP3" width="17" height="21"/>
         <systemColor name="tertiarySystemGroupedBackgroundColor">
             <color red="0.94901960784313721" green="0.94901960784313721" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>

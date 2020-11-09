@@ -98,12 +98,9 @@ final class DirectoryContentViewModel {
 
     var indexPathsOfSelectedCells: [IndexPath] {
         var indexPaths = [IndexPath]()
-        /*
         for item in selectedItems {
             indexPaths.append(index(for: item))
         }
- */
-        indexPaths = indexPathes
         return indexPaths
     }
 
@@ -165,7 +162,6 @@ final class DirectoryContentViewModel {
     private let configuration: Configuration
     private let fileSpecifications: FileSpecifications
     private let fileService: FileService
-    private var indexPathes = [IndexPath]()
 
     init(item: LoadedDirectoryItem, fileSpecifications: FileSpecifications, configuration: Configuration, fileService: FileService = LocalStorageFileService()) {
         self.url = item.url
@@ -185,8 +181,6 @@ final class DirectoryContentViewModel {
     func select(at indexPath: IndexPath) {
         let item = self.item(for: indexPath)
         if isEditing {
-            print(indexPath.row)
-            indexPathes.append(indexPath)
             selectedItems.append(item)
         } else {
             delegate?.directoryViewModel(self, didSelectItem: item)
@@ -207,8 +201,7 @@ final class DirectoryContentViewModel {
     }
 
     func deleteItems(at indexPaths: [IndexPath], completionBlock: @escaping (Result<Void>) -> Void) {
-        let items = indexPaths.flatMap { item(for: $0) }
-      
+        let items = indexPaths.compactMap { item(for: $0) }
         fileService.delete(items: items) { result, removedItems, itemsNotRemovedDueToFailure in
             completionBlock(result)
             self.delegate?.directoryViewModelDidChange(self)

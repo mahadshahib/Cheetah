@@ -68,25 +68,34 @@ class SettingViewController:  VVBlurViewController , MFMailComposeViewController
     @IBOutlet weak var licenceButton: UIButton!
     
     @IBOutlet weak var themeControll: UISegmentedControl!
+    @IBOutlet weak var themeStack: UIStackView!
     
 
     @IBOutlet weak var settingTableView: UITableView!
     @IBOutlet weak var cardView: UIView!
     override func viewDidLoad() {
         super.viewDidLoad()
-        let font = UIFont(name: Fonts.iRS, size: 15)
-        themeControll.setTitleTextAttributes([NSAttributedString.Key.font: font!], for: .normal)
-        themeControll.setTitleTextAttributes([NSAttributedString.Key.foregroundColor: UIColor.white], for: .selected)
-        themeControll.setTitleTextAttributes([NSAttributedString.Key.foregroundColor: UIColor.gray], for: .normal)
-        switch UserDefaults.standard.theme {
-        case .dark:
-            themeControll.selectedSegmentIndex = 1
-        case .light:
-            themeControll.selectedSegmentIndex = 0
-        case .device:
-            themeControll.selectedSegmentIndex = 2
-      
+        if #available(iOS 13.0, *) {
+            let font = UIFont(name: Fonts.iRS, size: 15)
+            themeControll.setTitleTextAttributes([NSAttributedString.Key.font: font!], for: .normal)
+            themeControll.setTitleTextAttributes([NSAttributedString.Key.foregroundColor: UIColor.white], for: .selected)
+            themeControll.setTitleTextAttributes([NSAttributedString.Key.foregroundColor: UIColor.gray], for: .normal)
+            switch UserDefaults.standard.theme {
+            case .dark:
+                themeControll.selectedSegmentIndex = 1
+            case .light:
+                themeControll.selectedSegmentIndex = 0
+            case .device:
+                themeControll.selectedSegmentIndex = 2
+          
+            }
+        } else {
+            // Fallback on earlier versions
+            themeStack.isHidden = true
+            
         }
+      
+        
     
         licenceButton.layer.cornerRadius = 10
         cardView.layer.cornerRadius = 25
@@ -100,6 +109,7 @@ class SettingViewController:  VVBlurViewController , MFMailComposeViewController
       
     }
 
+    
     @available(iOS 13.0, *)
     @IBAction func themeChanged(_ sender: UISegmentedControl) {
         switch themeControll.selectedSegmentIndex {
@@ -114,6 +124,7 @@ class SettingViewController:  VVBlurViewController , MFMailComposeViewController
             UIApplication.shared.keyWindow!.overrideUserInterfaceStyle = .unspecified
         }
     }
+    
     override func didReceiveMemoryWarning() {
         super.didReceiveMemoryWarning()
         // Dispose of any resources that can be recreated.

@@ -16,7 +16,6 @@ import FittedSheets
 import FileExplorer
 import MobileCoreServices
 import ALProgressRing
-import TOInsetGroupedTableView
 
 
 
@@ -75,7 +74,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     var downloadState : State? {
         
         didSet {
-            downloadTableView.layoutIfNeeded()
+         
             switch downloadState {
             case  .downloading :
                 DispatchQueue.main.async {
@@ -118,8 +117,9 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
                         self.pauseButton.isHidden = true
                     }}
             case .paused :
-                self.stateLabel.text = "Download Paused"
+                
                 DispatchQueue.main.async {
+                    self.stateLabel.text = "Download Paused"
                     self.startButton.isHidden = false
                     self.pauseButton.isHidden = true
                 }
@@ -168,7 +168,8 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     
     // MARK: - Life Cycle
     override func viewDidAppear(_ animated: Bool) {
-        
+        downloadTableView.reloadData()
+        downloadTableView.layoutIfNeeded()
         
         if defualts.bool(forKey: "licenseState") != true && defualts.bool(forKey: "firstTime") != true {
             
@@ -285,7 +286,8 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         progressRing.frame.size = CGSize(width: secondView.frame.width, height: secondView.frame.height)
         progressRing.pin(to: progressRing.superview!)
         progressRing.timingFunction = .easeInCirc
-        
+        progressRing.startColor = ColorCompatibility.systemIndigo
+        progressRing.endColor = ColorCompatibility.systemIndigo
         // Setup layout
         
        
@@ -367,7 +369,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         
         // customize the action appearance
         
-        deleteAction.backgroundColor = deleteColor
+        deleteAction.backgroundColor = ColorCompatibility.secondarySystemBackground
         
         deleteAction.image = UIImage(named: "47-512")
         

@@ -38,7 +38,7 @@ final class FileViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        view.backgroundColor = UIColor.white
+        view.backgroundColor = ColorCompatibility.secondarySystemBackground
         extendedLayoutIncludesOpaqueBars = false
         edgesForExtendedLayout = []
 
@@ -114,7 +114,7 @@ final class ImageView: UIView {
         super.init(frame: frame)
 
         addSubview(customImageView)
-        customImageView.backgroundColor = UIColor.white
+        customImageView.backgroundColor = ColorCompatibility.secondarySystemBackground
         customImageView.contentMode = .scaleAspectFit
         customImageView.centerXAnchor.constraint(equalTo: centerXAnchor).isActive = true
         customImageView.centerYAnchor.constraint(equalTo: centerYAnchor).isActive = true
@@ -230,7 +230,7 @@ final class AttributesView: UIView {
                 label.translatesAutoresizingMaskIntoConstraints = false
                 label.textAlignment = .left
                 label.font = UIFont.systemFont(ofSize: 15.0)
-                label.textColor = UIColor.black
+                label.textColor = ColorCompatibility.label
             }
         }
     }
