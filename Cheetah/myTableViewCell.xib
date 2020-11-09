@@ -53,7 +53,7 @@
                                                 <rect key="frame" x="0.0" y="0.0" width="50" height="50"/>
                                                 <subviews>
                                                     <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Icon MP3" translatesAutoresizingMaskIntoConstraints="NO" id="CBn-CO-mZZ">
-                                                        <rect key="frame" x="10" y="7" width="30" height="36"/>
+                                                        <rect key="frame" x="0.0" y="-5" width="50" height="60"/>
                                                         <constraints>
                                                             <constraint firstAttribute="width" secondItem="CBn-CO-mZZ" secondAttribute="height" multiplier="5:6" id="Eh9-J7-SdO"/>
                                                             <constraint firstAttribute="width" secondItem="CBn-CO-mZZ" secondAttribute="height" multiplier="5:6" id="NDX-Zg-5AT"/>
@@ -65,7 +65,7 @@
                                                     <constraint firstItem="CBn-CO-mZZ" firstAttribute="centerX" secondItem="fPk-Qx-Uog" secondAttribute="centerX" id="53E-Bl-YgR"/>
                                                     <constraint firstItem="CBn-CO-mZZ" firstAttribute="centerY" secondItem="fPk-Qx-Uog" secondAttribute="centerY" id="ECb-GV-3mf"/>
                                                     <constraint firstAttribute="width" secondItem="fPk-Qx-Uog" secondAttribute="height" multiplier="1:1" id="fDz-Pr-fk8"/>
-                                                    <constraint firstAttribute="trailing" secondItem="CBn-CO-mZZ" secondAttribute="trailing" constant="10" id="lYs-ad-V7c"/>
+                                                    <constraint firstAttribute="trailing" secondItem="CBn-CO-mZZ" secondAttribute="trailing" id="lYs-ad-V7c"/>
                                                     <constraint firstAttribute="height" constant="50" id="z7a-wc-zWq"/>
                                                 </constraints>
                                             </view>
