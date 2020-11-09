@@ -19,14 +19,17 @@ class PurchaseViewController: UIViewController  , UITextFieldDelegate {
     let me2 = PFQuery(className: "Sibche")
     let defualts = UserDefaults.standard
     
+    @IBOutlet weak var firstButton: UIButton!
     
+    @IBOutlet weak var secondButton: UIButton!
     
     @IBOutlet weak var scrollView: UIView!
     
     @objc func payment(notification: NSNotification){
         //load data here
         sucessfulPayment()
-        
+        firstButton.makeRound()
+        secondButton.makeRound()
     }
     
     
@@ -35,8 +38,8 @@ class PurchaseViewController: UIViewController  , UITextFieldDelegate {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        
-        
+        firstButton.makeRound()
+        secondButton.makeRound()
         
         
         NotificationCenter.default.addObserver(self, selector: #selector(payment(notification:)), name: NSNotification.Name(rawValue: "load"), object: nil)
@@ -48,7 +51,7 @@ class PurchaseViewController: UIViewController  , UITextFieldDelegate {
     }
     override func viewDidAppear(_ animated: Bool) {
         emailTextField.delegate = self
-        emailTextField.backgroundColor = .white
+
         emailTextField.returnKeyType = .done
         
     }
@@ -328,3 +331,16 @@ extension UIViewController {
     }
 }
 
+extension UIButton {
+    func makeRound()  {
+        self.contentEdgeInsets = UIEdgeInsets(top: 5, left: 5, bottom: 5, right: 5)
+        self.layer.cornerRadius = 20
+        self.layer.shadowColor = UIColor.black.cgColor
+        self.layer.shadowOffset = .zero
+        self.layer.shadowOpacity = 1.0
+        self.layer.shadowRadius = 3
+        self.layer.masksToBounds = false
+        self.layer.cornerRadius = 4.0
+    
+    }
+}
