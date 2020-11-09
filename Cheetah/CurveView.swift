@@ -37,9 +37,9 @@ class CurveView:UIView {
                let shadowLayer = CALayer()
             shadowLayer.frame = l.bounds
             shadowLayer.shadowOpacity = 1
-            shadowLayer.shadowColor = ColorCompatibility.systemBackground.cgColor
+            shadowLayer.shadowColor = UIColor.black.cgColor
             shadowLayer.shadowOffset = CGSize(width: 0, height: 2)
-            shadowLayer.shadowRadius = 10
+            shadowLayer.shadowRadius = 5
             shadowLayer.shadowPath =  bb.cgPath
             shadowLayer.shouldRasterize = true
             shadowLayer.rasterizationScale = UIScreen.main.scale

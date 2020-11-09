@@ -10,10 +10,10 @@ import UIKit
 
 enum Fonts {
     
-    static let iRSBlack = "IRANSansMobile_Black.ttf"
-    static let iRSMedium = "IRANSansMobile_Medium.ttf"
-    static let iRSUltraLight = "IRANSansMobile_UltraLight.ttf"
-    static let iRS = "IRANSansMobile.ttf"
-    static let iRSBold = "IRANSansMobile_Bold.ttf"
-    static let iRSLight = "IRANSansMobile_Light.ttf"
+    static let iRSBlack = "IRANSansMobile_Black"
+    static let iRSMedium = "IRANSansMobile_Medium"
+    static let iRSUltraLight = "IRANSansMobile_UltraLight"
+    static let iRS = "IRANSansMobile"
+    static let iRSBold = "IRANSansMobile_Bold"
+    static let iRSLight = "IRANSansMobile_Light"
 }

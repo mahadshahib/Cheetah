@@ -15,6 +15,35 @@ import SCLAlertView
 import ProgressHUD
 import Parse
 
+enum Theme: Int {
+  case device
+  case light
+  case dark
+}
+extension Theme {
+  var userInterfaceStyle: UIUserInterfaceStyle {
+    switch self {
+      case .device:
+        return .unspecified
+      case .light:
+        return .light
+      case .dark:
+        return .dark
+    }
+  }
+}
+
+extension UserDefaults {
+  var theme: Theme {
+    get {
+      register(defaults: [#function: Theme.device.rawValue])
+      return Theme(rawValue: integer(forKey: #function)) ?? .device
+    }
+    set {
+      set(newValue.rawValue, forKey: #function)
+    }
+  }
+}
 class SettingViewController:  VVBlurViewController , MFMailComposeViewControllerDelegate , BWWalkthroughViewControllerDelegate  {
 
     
@@ -34,22 +63,32 @@ class SettingViewController:  VVBlurViewController , MFMailComposeViewController
     let center = UNUserNotificationCenter.current()
     let options: UNAuthorizationOptions = [.alert, .sound];
     let me = PFQuery(className: "Cheetah")
-
+    
+    
     @IBOutlet weak var licenceButton: UIButton!
     
+    @IBOutlet weak var themeControll: UISegmentedControl!
     
 
     @IBOutlet weak var settingTableView: UITableView!
     @IBOutlet weak var cardView: UIView!
     override func viewDidLoad() {
         super.viewDidLoad()
-    
+        let font = UIFont(name: Fonts.iRS, size: 15)
+        themeControll.setTitleTextAttributes([NSAttributedString.Key.font: font!], for: .normal)
+        themeControll.setTitleTextAttributes([NSAttributedString.Key.foregroundColor: UIColor.white], for: .selected)
+        themeControll.setTitleTextAttributes([NSAttributedString.Key.foregroundColor: UIColor.gray], for: .normal)
+        switch UserDefaults.standard.theme {
+        case .dark:
+            themeControll.selectedSegmentIndex = 1
+        case .light:
+            themeControll.selectedSegmentIndex = 0
+        case .device:
+            themeControll.selectedSegmentIndex = 2
+      
+        }
     
         licenceButton.layer.cornerRadius = 10
-        
-         
-     
-    
         cardView.layer.cornerRadius = 25
         cardView.layer.masksToBounds = false
         backSwitch.isOn = defualts.bool(forKey: "backState")
@@ -57,14 +96,24 @@ class SettingViewController:  VVBlurViewController , MFMailComposeViewController
         nextSwitch.isOn = defualts.bool(forKey: "nextstate")
         addSwitch.isOn = defualts.bool(forKey: "resumeFeature")
         // Do any additional setup after loading the view.
-        
-        
-
-    
     
       
     }
 
+    @available(iOS 13.0, *)
+    @IBAction func themeChanged(_ sender: UISegmentedControl) {
+        switch themeControll.selectedSegmentIndex {
+        case 0:
+            UserDefaults.standard.theme = .light
+            UIApplication.shared.keyWindow!.overrideUserInterfaceStyle = .light
+        case 1:
+            UserDefaults.standard.theme = .dark
+            UIApplication.shared.keyWindow!.overrideUserInterfaceStyle = .dark
+        default:
+            UserDefaults.standard.theme = .device
+            UIApplication.shared.keyWindow!.overrideUserInterfaceStyle = .unspecified
+        }
+    }
     override func didReceiveMemoryWarning() {
         super.didReceiveMemoryWarning()
         // Dispose of any resources that can be recreated.

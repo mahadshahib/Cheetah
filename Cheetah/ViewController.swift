@@ -271,7 +271,6 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         downloadTableView.delegate = self
         downloadTableView.dataSource = self
         downloadTableView.rowHeight = UITableView.automaticDimension
-        downloadTableView.estimatedRowHeight = 65
         downloadTableView.register(UINib(nibName: "myTableViewCell", bundle: nil), forCellReuseIdentifier: "cell")
         downloadTableView.topAnchor.constraint(equalTo: topView.bottomAnchor , constant: 40 ).isActive = true
    
@@ -882,7 +881,7 @@ extension UIStackView {
           gradient.startPoint = CGPoint(x: 0.5, y: 0)
           gradient.cornerRadius = 20
           self.layer.cornerRadius = 20
-           gradient.shadowColor = ColorCompatibility.systemBackground.cgColor
+        gradient.shadowColor = UIColor.black.cgColor
           gradient.shadowOpacity = 0.8
           gradient.shadowOffset = .zero
           gradient.shadowRadius = 5
