@@ -51,11 +51,11 @@ class TableViewController: UITableViewController {
         if indexPath.row == 0 {
             cell.textLabel?.numberOfLines = 1
             cell.textLabel?.text = "Use VPN for YouTube Download"
-            cell.textLabel?.textColor = .red
+            cell.textLabel?.textColor = .systemRed
         } else if indexPath.row == 1 {
                  cell.textLabel?.numberOfLines = 2
                    cell.textLabel?.text = dataModel?.title ?? ""
-            cell.textLabel?.textColor = .black
+            cell.textLabel?.textColor = ColorCompatibility.label
         } else {
         let fileSize = dataModel?.formats?[indexPath.row - 1].filesize
         let readableFileSize = Units(bytes: fileSize ?? 0).getReadableUnit()

@@ -50,7 +50,7 @@
 		<true/>
 	</dict>
 	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>Cheetah needs permission to Access photos...</string>
+	<string>Cheetah needs permission to Access Photos...</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>IRANSansMobile_Bold.ttf</string>

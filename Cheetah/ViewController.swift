@@ -39,8 +39,35 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
                 let cell = downloadTableView.cellForRow(at: IndexPath(row: 0, section: 0)) as! myTableViewCell
                 cell.remainLabel.isHidden = false
                 cell.remainLabel.text = time
-                cell.nameLabel.text = name
+                if cell.nameLabel.text != name {
+                    cell.nameLabel.text = name
+                    let nsName = name as NSString
+                    switch nsName.pathExtension  {
+                    case "mp3" , "ogg" , "m4a" , "wav":
+                        cell.typeImage.image = #imageLiteral(resourceName: "sound")
+                    case "mp4" , "mkv" , "avi" , "flv" , "mov" , "3gp" :
+                        cell.typeImage.image = #imageLiteral(resourceName: "video")
+                    case "rar" , "7z" :
+                        cell.typeImage.image = #imageLiteral(resourceName: "rar")
+                    case "zip" :
+                        cell.typeImage.image = #imageLiteral(resourceName: "zip")
+                    case "jpg" , "jpeg" , "gif"  , "psd" , "tiff" , "hevc" :
+                        cell.typeImage.image = #imageLiteral(resourceName: "jpg")
+                    case "pdf" :
+                        cell.typeImage.image = #imageLiteral(resourceName: "pdf")
+                    case "doc" :
+                        cell.typeImage.image = #imageLiteral(resourceName: "doc")
+                    case "png" :
+                        cell.typeImage.image = #imageLiteral(resourceName: "png")
+                    default:
+                        cell.typeImage.image = #imageLiteral(resourceName: "file")
+                    }
+                    }
+                   
+                
+               
                 self.stateLabel.text = "Downloading with \(speed)"
+                
             }
         }
     }
@@ -103,6 +130,15 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
                         self.pauseButton.isHidden = true
                     }
                     self.downloadTableView.reloadData()
+                    if self.nextState {
+                        if self.isNetworkReachable() == true {
+                            self.BeingDownload()
+                            
+                        }
+                        else {
+                            SCLAlertView().showError("Connection Error", subTitle: "No Internet Connection Avaliable")
+                        }
+                    }
                 }
             case .normal :
                 DispatchQueue.main.async {
@@ -170,6 +206,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     override func viewDidAppear(_ animated: Bool) {
         downloadTableView.reloadData()
         downloadTableView.layoutIfNeeded()
+        tabBarStack.addBackground()
         
         if defualts.bool(forKey: "licenseState") != true && defualts.bool(forKey: "firstTime") != true {
             
@@ -226,7 +263,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
      
         topView.heightAnchor.constraint(equalTo: self.view.heightAnchor, multiplier: 0.20).isActive = true
         configureRing()
-        tabBarStack.addBackground()
+        
         
     
         
@@ -329,8 +366,6 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
             cell.typeImage.image = #imageLiteral(resourceName: "doc")
         case "png" :
             cell.typeImage.image = #imageLiteral(resourceName: "png")
-        case "pdf" :
-            cell.typeImage.image = #imageLiteral(resourceName: "pdf")
         default:
             cell.typeImage.image = #imageLiteral(resourceName: "file")
         }
@@ -369,7 +404,8 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         
         // customize the action appearance
         
-        deleteAction.backgroundColor = ColorCompatibility.secondarySystemBackground
+        deleteAction.backgroundColor = self.view.backgroundColor
+        deleteAction.textColor = ColorCompatibility.label
         
         deleteAction.image = UIImage(named: "47-512")
         
@@ -877,7 +913,7 @@ extension UIStackView {
     func addBackground() {
         
           let gradient = CAGradientLayer()
-          gradient.frame = self.bounds
+        gradient.frame = self.layer.bounds
           gradient.colors = [ColorCompatibility.gradEnd.cgColor, ColorCompatibility.gradStart.cgColor]
           gradient.endPoint = CGPoint(x: 0.5, y: 1)
           gradient.startPoint = CGPoint(x: 0.5, y: 0)

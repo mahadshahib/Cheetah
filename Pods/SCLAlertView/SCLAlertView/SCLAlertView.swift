@@ -344,11 +344,11 @@ open class SCLAlertView: UIViewController {
             contentView.layer.borderColor = UIColor.darkGray.cgColor
         } else {
             // Fallback on earlier versions
-            contentView.backgroundColor = UIColor(red:0, green:0, blue:0, alpha:appearance.kDefaultShadowOpacity)
-            viewText.backgroundColor = appearance.contentViewColor
-            labelTitle.textColor = appearance.titleColor
-            viewText.textColor = appearance.titleColor
-            contentView.layer.borderColor = appearance.contentViewBorderColor.cgColor
+            contentView.backgroundColor = UIColor.white
+            viewText.backgroundColor = UIColor.white
+            labelTitle.textColor = UIColor.black
+            viewText.textColor = UIColor.black
+            contentView.layer.borderColor = UIColor.darkGray.cgColor
         }
       
         //Gesture Recognizer for tapping outside the textinput
@@ -492,6 +492,7 @@ open class SCLAlertView: UIViewController {
         let txt = UITextField()
         txt.borderStyle = UITextField.BorderStyle.roundedRect
         txt.backgroundColor = UIColor.white
+        txt.textColor = UIColor.black
    
         txt.font = appearance.kTextFont
         txt.autocapitalizationType = UITextAutocapitalizationType.words

@@ -22,7 +22,6 @@
 		0C8A27E923BCED0300D72407 /* Units.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C8A27E823BCED0300D72407 /* Units.swift */; };
 		0C9E47532111ED9F002CECF8 /* myTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C9E47512111ED9F002CECF8 /* myTableViewCell.swift */; };
 		0C9E47542111ED9F002CECF8 /* myTableViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 0C9E47522111ED9F002CECF8 /* myTableViewCell.xib */; };
-		0CB053482557073200C9CB48 /* 21.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 0CB053472557073200C9CB48 /* 21.mp3 */; };
 		0CB05352255709BA00C9CB48 /* SoundPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CB05351255709BA00C9CB48 /* SoundPlayer.swift */; };
 		0CB0536425570C1100C9CB48 /* IRANSansMobile_Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0CB0535725570C1100C9CB48 /* IRANSansMobile_Black.ttf */; };
 		0CB0536525570C1100C9CB48 /* IRANSansMobile_Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0CB0535825570C1100C9CB48 /* IRANSansMobile_Medium.ttf */; };
@@ -69,7 +68,6 @@
 		0C8A27E823BCED0300D72407 /* Units.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Units.swift; sourceTree = "<group>"; };
 		0C9E47512111ED9F002CECF8 /* myTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = myTableViewCell.swift; sourceTree = "<group>"; };
 		0C9E47522111ED9F002CECF8 /* myTableViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = myTableViewCell.xib; sourceTree = "<group>"; };
-		0CB053472557073200C9CB48 /* 21.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; name = 21.mp3; path = ../../../../Downloads/21.mp3; sourceTree = "<group>"; };
 		0CB05351255709BA00C9CB48 /* SoundPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundPlayer.swift; sourceTree = "<group>"; };
 		0CB0535725570C1100C9CB48 /* IRANSansMobile_Black.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = IRANSansMobile_Black.ttf; sourceTree = "<group>"; };
 		0CB0535825570C1100C9CB48 /* IRANSansMobile_Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = IRANSansMobile_Medium.ttf; sourceTree = "<group>"; };
@@ -153,7 +151,6 @@
 				0C154D7F236F10060027E623 /* MetaData.swift */,
 				0C56150522C3A78000325449 /* ProgressBar.swift */,
 				0C63A24C212DA8DB0094B062 /* 20.mp3 */,
-				0CB053472557073200C9CB48 /* 21.mp3 */,
 				0CB0535525570C1100C9CB48 /* Fonts */,
 				0C1E2ABD21110AD000A54CCA /* Main.storyboard */,
 				0C1E2AC221110AD200A54CCA /* LaunchScreen.storyboard */,
@@ -296,7 +293,6 @@
 				0CB0536E25570C1200C9CB48 /* Volte-Regular2.otf in Resources */,
 				0CB0536825570C1100C9CB48 /* IRANSansMobile_Bold.ttf in Resources */,
 				0CB0536625570C1100C9CB48 /* IRANSansMobile_UltraLight.ttf in Resources */,
-				0CB053482557073200C9CB48 /* 21.mp3 in Resources */,
 				0CB0536925570C1100C9CB48 /* IRANSansMobile_Light.ttf in Resources */,
 				0CB0536C25570C1100C9CB48 /* Volte-Regular.otf in Resources */,
 				0CB0536525570C1100C9CB48 /* IRANSansMobile_Medium.ttf in Resources */,
@@ -524,14 +520,14 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = sibche;
 				DEVELOPMENT_TEAM = 7NP3Y7VEZ3;
-				ENABLE_BITCODE = NO;
+				ENABLE_BITCODE = YES;
 				INFOPLIST_FILE = Cheetah/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 3.4.8;
+				MARKETING_VERSION = 4.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.mamadshahib.Cheetah;
 				PRODUCT_NAME = Cheetah;
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -549,14 +545,14 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = sibche;
 				DEVELOPMENT_TEAM = 7NP3Y7VEZ3;
-				ENABLE_BITCODE = NO;
+				ENABLE_BITCODE = YES;
 				INFOPLIST_FILE = Cheetah/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 3.4.8;
+				MARKETING_VERSION = 4.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.mamadshahib.Cheetah;
 				PRODUCT_NAME = Cheetah;
 				PROVISIONING_PROFILE_SPECIFIER = "";
