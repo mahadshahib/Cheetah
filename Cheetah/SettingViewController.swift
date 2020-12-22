@@ -315,6 +315,8 @@ class SettingViewController:  VVBlurViewController , MFMailComposeViewController
             ProgressHUD.dismiss()
                self.view.isUserInteractionEnabled = true
             if error == nil && object?.count != 0 {
+                let status = KeyChain.save(key: "paid", data: Data(from: false))
+                print("saved \(status)")
                 let object = object![0] as PFObject
                 object["state"] = "DeActive"
                 object.saveInBackground()

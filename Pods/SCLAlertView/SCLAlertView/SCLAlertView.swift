@@ -493,7 +493,7 @@ open class SCLAlertView: UIViewController {
         txt.borderStyle = UITextField.BorderStyle.roundedRect
         txt.backgroundColor = UIColor.white
         txt.textColor = UIColor.black
-   
+        txt.autocapitalizationType = .none
         txt.font = appearance.kTextFont
         txt.autocapitalizationType = UITextAutocapitalizationType.words
         txt.clearButtonMode = UITextField.ViewMode.whileEditing

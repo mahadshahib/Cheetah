@@ -77,26 +77,18 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     func stateDidChange(state: State) {
         downloadState = state
     }
-  
-    let fileManager = FileManager.default
+    
+    // MARK: - Variables
     let documentsURL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first
 
     let downloader = BackgroundDownloader.shared
-    lazy var bColor = ColorCompatibility.systemBackground
-    //////////////////////////////////////////////////////////////////////////////////////////////
-    
-    //  Variables
-    
+
     let defualts = UserDefaults.standard
     let center = UNUserNotificationCenter.current()
     let options: UNAuthorizationOptions = [.alert, .sound]
-
-    
-    let index = IndexPath(row: 0, section: 0)
     let settingVC = UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "setting")
     private lazy var progressRing = ALProgressRing()
     var Data = [URL]()
-    
     var savedData = [String]()
     var downloadState : State? {
         
@@ -178,8 +170,6 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
           
         }
     }
-    
-    fileprivate var deleteColor = UIColor(red: 39/255 , green: 37/255, blue: 56/255, alpha: 1)
     var state = false
     var nextState = false
     var firstTime : Bool?
@@ -207,22 +197,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         downloadTableView.reloadData()
         downloadTableView.layoutIfNeeded()
         tabBarStack.addBackground()
-        
-        if defualts.bool(forKey: "licenseState") != true && defualts.bool(forKey: "firstTime") != true {
-            
-            let vc = UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "license")
-            if #available(iOS 13.0, *) {
-                vc.isModalInPresentation = true
-                
-            }
-            present(vc, animated: true, completion: nil)
-        }
-        else if defualts.bool(forKey: "firstTime") == true   {
-            showWalkThrough()
-            
-        }
-        
-        
+        isAppAlreadyLaunchedOnce()
     }
     //TODO RJlist tableview reload
     @objc func loadList(notification: NSNotification){
@@ -264,28 +239,13 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         topView.heightAnchor.constraint(equalTo: self.view.heightAnchor, multiplier: 0.20).isActive = true
         configureRing()
         
-        
-    
-        
         NotificationCenter.default.addObserver(self, selector: #selector(youtubeList), name: NSNotification.Name(rawValue: "youtube"), object: nil)
         NotificationCenter.default.addObserver(self,selector: #selector(self.mlinkCame),name: NSNotification.Name(rawValue: "reload"),object: nil)
         NotificationCenter.default.addObserver(self,selector: #selector(self.rjAddLink(notification:)),name: NSNotification.Name(rawValue: "rjWebReload"),object: nil)
         
         downloadState = .normal
         downloader.delegate = self
-        
-        
-        
-        
-        
-        if isAppAlreadyLaunchedOnce() == false {
-            print("first time")
-            defualts.set(true, forKey: "firstTime")
-            
-        }
     
-        
-        
         if let s =  defualts.array(forKey: "data") {
             Data = s.compactMap { URL(string: $0 as! String) }
             
@@ -325,11 +285,6 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         progressRing.timingFunction = .easeInCirc
         progressRing.startColor = ColorCompatibility.systemIndigo
         progressRing.endColor = ColorCompatibility.systemIndigo
-        // Setup layout
-        
-       
-        
-       
     }
     
     
@@ -477,7 +432,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
             txt.text = UIPasteboard.general.string
             
             alert.addButton("Go") {
-                if var text = txt.text?.lowercased() {
+                if var text = txt.text {
                     if text.contains("https://") || text.contains("http://")  {
                         print("yes")
                     }
@@ -627,17 +582,6 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         print(savedData)
     }
     
-    
-    func ChangeColor()  {
-      
-        deleteColor = UIColor(red: 70/255, green: 88/255, blue: 109/255, alpha: 1)
-        self.downloadTableView.reloadSections([0], with: UITableView.RowAnimation.fade)
-    }
-    func ChangeColorToDefualt()  {
-        
-        deleteColor = UIColor(red: 39/255 , green: 37/255, blue: 56/255, alpha: 1)
-        self.downloadTableView.reloadSections([0], with: UITableView.RowAnimation.fade)
-    }
     func isNetworkReachable() -> Bool {
         var zeroAddress = sockaddr_in()
         zeroAddress.sin_len = UInt8(MemoryLayout.size(ofValue: zeroAddress))
@@ -679,12 +623,30 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     func isAppAlreadyLaunchedOnce()->Bool{
         if let _ = defualts.string(forKey: "isAppAlreadyLaunchedOnce"){
             print("App already launched")
+            if let receivedData = KeyChain.load(key: "paid") {
+                let result = receivedData.to(type: Bool.self)
+                print("result: ", result)
+                if result == false {
+                    let vc = UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "license")
+                    if #available(iOS 13.0, *) {
+                        vc.isModalInPresentation = true
+                        
+                    }
+                    present(vc, animated: true, completion: nil)
+                }
+                
+            }
+
             return true
         }else{
             defualts.set(true, forKey: "isAppAlreadyLaunchedOnce")
             print("App launched first time")
+            let status = KeyChain.save(key: "paid", data: Foundation.Data(from: false))
+            print("saved \(status)")
             defualts.set(true, forKey: "backState")
+            showWalkThrough()
             return false
+         
         }
     }
     
@@ -723,14 +685,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     func verifyUrl (urlString: String?) -> Bool {
         if let urlString = urlString {
             if let url = URL(string: urlString) {
-                
-                if UIApplication.shared.canOpenURL(url as URL) {
-                    let regex = "http[s]?://(([^/:.[:space:]]+(.[^/:.[:space:]]+)*)|([0-9](.[0-9]{3})))(:[0-9]+)?((/[^?#[:space:]]+)([^#[:space:]]+)?(#.+)?)?"
-                    let test = NSPredicate(format:"SELF MATCHES %@", regex)
-                    let result = test.evaluate(with: url.absoluteString.lowercased())
-                    print(result)
-                    return result
-                }
+                 return true
             }
         }
         return false

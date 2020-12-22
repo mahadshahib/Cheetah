@@ -25,6 +25,7 @@ let defualts = UserDefaults.standard
         if #available(iOS 13.0, *) {
             window?.overrideUserInterfaceStyle = UserDefaults.standard.theme.userInterfaceStyle
         }
+        
         SibcheStoreKit.initWithApiKey("VEvNjAzpY1Qm3vQGElBPMrdnqaZ5OK", withScheme: "cheetah")
         
         let configuration = ParseClientConfiguration {
@@ -109,9 +110,7 @@ let defualts = UserDefaults.standard
           
         
         if url.lastPathComponent == "ok" {
-        //    let link = url.absoluteString.replacingOccurrences(of: "/ok", with: "") as String
-          //  let link2 = link.replacingOccurrences(of: "cheetah://", with: "") as String
-           // self.defualts.set(link2, forKey: "userEmail")
+             let status = KeyChain.save(key: "paid", data: Data(from: true))
              NotificationCenter.default.post(name: NSNotification.Name(rawValue: "load"), object: nil)
         }
         else {

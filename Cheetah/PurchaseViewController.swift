@@ -98,54 +98,54 @@ class PurchaseViewController: UIViewController  , UITextFieldDelegate {
                         let alert = SCLAlertView()
                         
 //                                                // MARK: - SibChe
-
-                                                self.me2.whereKey("sibcheVar", contains: "sibcheVar")
-                                                self.me2.findObjectsInBackground { (object, error) in
-                                                       let objectt = object![0] as PFObject
-                                                    self.sibcheVar = objectt["statebool"] as! Bool
-
-                                                if self.sibcheVar == false {
-                                                alert.addButton("پرداخت با زرین پال") {
-                                                      let cheetaurl = URL.init(string: "https://cheetateam.ir/cheeta.php?Code=\(self.emailTextField.text!)")
-
-                                                                               if UIApplication.shared.canOpenURL(cheetaurl!) {
-                                                                                   UIApplication.shared.open(cheetaurl!)
-
-                                                                               } else {
-                                                                                   // Telegram is not installed.
-                                                                                   UIApplication.shared.open(cheetaurl!)
-                                                                               }
-                                                    }
-
-                                                }
-                                                if self.sibcheVar == true {
-                                                alert.addButton("پرداخت با سیبجه") {
-
-                                                    self.sibchePurchase()
-                                                                  }
-
-                                                }
-                                                 alert.showNotice("خرید", subTitle: "خرید لایسنس دانلود منیجر چیتا")
-                                                }
+//
+//                                                self.me2.whereKey("sibcheVar", contains: "sibcheVar")
+//                                                self.me2.findObjectsInBackground { (object, error) in
+//                                                       let objectt = object![0] as PFObject
+//                                                    self.sibcheVar = objectt["statebool"] as! Bool
+//
+//                                                if self.sibcheVar == false {
+//                                                alert.addButton("پرداخت با زرین پال") {
+//                                                      let cheetaurl = URL.init(string: "https://cheetateam.ir/cheeta.php?Code=\(self.emailTextField.text!)")
+//
+//                                                                               if UIApplication.shared.canOpenURL(cheetaurl!) {
+//                                                                                   UIApplication.shared.open(cheetaurl!)
+//
+//                                                                               } else {
+//                                                                                   // Telegram is not installed.
+//                                                                                   UIApplication.shared.open(cheetaurl!)
+//                                                                               }
+//                                                    }
+//
+//                                                }
+//                                                if self.sibcheVar == true {
+//                                                alert.addButton("پرداخت با سیبجه") {
+//
+//                                                    self.sibchePurchase()
+//                                                                  }
+//
+//                                                }
+//                                                 alert.showNotice("خرید", subTitle: "خرید لایسنس دانلود منیجر چیتا")
+//                                                }
 
 
 //
 //                         MARK: - ZarinPal
-//
-//                        alert.addButton("پرداخت با زرین پال") {
-//                            let cheetaurl = URL.init(string: "https://cheetateam.ir/cheeta.php?Code=\(self.emailTextField.text!)")
-//
-//                            if UIApplication.shared.canOpenURL(cheetaurl!) {
-//                                UIApplication.shared.open(cheetaurl!)
-//
-//                            } else {
-//                                // Telegram is not installed.
-//                                UIApplication.shared.open(cheetaurl!)
-//                            }
-//                        }
-//
-//
-//                        alert.showNotice("خرید", subTitle: "خرید لایسنس دانلود منیجر چیتا")
+
+                        alert.addButton("پرداخت با زرین پال") {
+                            let cheetaurl = URL.init(string: "https://cheetateam.ir/cheeta.php?Code=\(self.emailTextField.text!)")
+
+                            if UIApplication.shared.canOpenURL(cheetaurl!) {
+                                UIApplication.shared.open(cheetaurl!)
+
+                            } else {
+                                // Telegram is not installed.
+                                UIApplication.shared.open(cheetaurl!)
+                            }
+                        }
+
+
+                        alert.showNotice("خرید", subTitle: "خرید لایسنس دانلود منیجر چیتا")
 
 //
                     }
@@ -218,11 +218,11 @@ class PurchaseViewController: UIViewController  , UITextFieldDelegate {
                 ProgressHUD.dismiss()
                 self.view.isUserInteractionEnabled = true
                 if error == nil && object?.isEmpty == false {
-                    self.defualts.set(true, forKey: "buy")
-                    self.defualts.set(true, forKey: "licenseState")
+                    let status = KeyChain.save(key: "paid", data: Data(from: true))
+                    print("saved \(status)")
                     self.defualts.set(self.emailTextField.text!, forKey: "userEmail")
                     self.dismiss(animated: true, completion: nil)
-                    let object = object![0] as PFObject
+               
                     /*
                      if object["state"] as! String == "DeActive" {
                      
@@ -277,13 +277,14 @@ class PurchaseViewController: UIViewController  , UITextFieldDelegate {
         
     }
     func sucessfulPayment() {
-        self.defualts.set(true, forKey: "licenseState")
+   
         print(defualts.bool(forKey: "licenseState"))
         let appUser = PFObject(className:"Cheetah")
         appUser["Email"] = defualts.string(forKey: "userEmail")
         appUser["state"] = "Active"
         appUser.saveInBackground()
-        defualts.set(true, forKey: "buy")
+        let status = KeyChain.save(key: "paid", data: Data(from: true))
+        print("saved \(status)")
         DispatchQueue.main.async {
             let appearance = SCLAlertView.SCLAppearance(
                 showCloseButton: false
