@@ -72,6 +72,7 @@
                 } else {
                     downloadTask = downloadSession.dataTask(with: remoteURL)
                     downloadTask?.resume()
+                    
                 }
   
             } else {
