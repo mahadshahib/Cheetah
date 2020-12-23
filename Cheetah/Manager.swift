@@ -28,7 +28,7 @@
         var state : State = .normal
         var expectedContentLength = 0
         var now = Date()
-        var buffer:NSMutableData = NSMutableData()
+        var buffer = 0
         var timer = Timer()
         // MARK: - Init
         
@@ -59,8 +59,8 @@
                         let count = resumeData.count
                         var request = URLRequest(url: remoteURL)
                         request.setValue("bytes=\(count)-", forHTTPHeaderField: "Range")
-                        buffer = NSMutableData()
-                        buffer.append(resumeData)
+                        buffer = 0
+                        buffer += resumeData.count
                         downloadTask = downloadSession.dataTask(with: request)
                         downloadTask?.resume()
                     } catch  {
@@ -86,6 +86,7 @@
             downloadTask?.resume()
             self.state = .waiting
             self.delegate?.stateDidChange(state: .waiting)
+          
             calculteSpeed()
             
         }
@@ -136,7 +137,7 @@
                             try FileManager.default.moveItem(at: savedURL.appendingPathExtension("downloading") , to: finalSavedURL)
                             self.state = .done
                             self.delegate?.stateDidChange(state: state)
-                            buffer = NSMutableData()
+                            buffer = 0
                             // remove the empty file file.download
                         } else {
                             if let ext = UserDefaults.standard.string(forKey: task.originalRequest?.url?.absoluteString ?? "") {
@@ -145,7 +146,7 @@
                                 UserDefaults.standard.set(nil, forKey: task.originalRequest?.url?.absoluteString ?? "")
                                 self.state = .done
                                 self.delegate?.stateDidChange(state: state)
-                                buffer = NSMutableData()
+                                buffer = 0
                             }
                             
                         }
@@ -169,7 +170,7 @@
         
         func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive response: URLResponse, completionHandler: @escaping (URLSession.ResponseDisposition) -> Void) {
            
-            expectedContentLength = Int(response.expectedContentLength) + buffer.length
+            expectedContentLength = Int(response.expectedContentLength) + buffer
       
             completionHandler(.allow)
             
@@ -177,10 +178,11 @@
         func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive data: Data) {
             self.state = .downloading
             self.delegate?.stateDidChange(state: state)
-            buffer.append(data)
-            let remainSize = buffer.length
+           
+            buffer += data.count
+            let remainSize = buffer
             let readableRemainingSize = "\(Units(bytes: Int64(remainSize)).getReadableUnit())/\(Units(bytes: Int64(expectedContentLength)).getReadableUnit())"
-            let progress = Double(buffer.length) / Double(expectedContentLength)
+            let progress = Double(buffer) / Double(expectedContentLength)
             let percentage = Double(round(100*progress)/100)
             
             self.delegate?.progressDelegate(progres: percentage, size: readableRemainingSize)
@@ -223,10 +225,10 @@
                                             if let _ = downloadTask {
                                                 
                                                 let pre = preDownloadedBytes
-                                                let now = buffer.length
+                                                let now = buffer
                                                 let speed = now - pre
                                                 preDownloadedBytes = now
-                                                let remainSize = expectedContentLength - buffer.length
+                                                let remainSize = expectedContentLength - buffer
                                                 if speed != 0 {
                                                 let remaingTime = remainSize / speed
                                                 let hours = Int(remaingTime) / 3600
