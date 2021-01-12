@@ -98,54 +98,54 @@ class PurchaseViewController: UIViewController  , UITextFieldDelegate {
                         let alert = SCLAlertView()
                         
 //                                                // MARK: - SibChe
-
-                                                self.me2.whereKey("sibcheVar", contains: "sibcheVar")
-                                                self.me2.findObjectsInBackground { (object, error) in
-                                                       let objectt = object![0] as PFObject
-                                                    self.sibcheVar = objectt["statebool"] as! Bool
-
-                                                if self.sibcheVar == false {
-                                                alert.addButton("پرداخت با زرین پال") {
-                                                      let cheetaurl = URL.init(string: "https://cheetateam.ir/cheeta.php?Code=\(self.emailTextField.text!)")
-
-                                                                               if UIApplication.shared.canOpenURL(cheetaurl!) {
-                                                                                   UIApplication.shared.open(cheetaurl!)
-
-                                                                               } else {
-                                                                                   // Telegram is not installed.
-                                                                                   UIApplication.shared.open(cheetaurl!)
-                                                                               }
-                                                    }
-
-                                                }
-                                                if self.sibcheVar == true {
-                                                alert.addButton("پرداخت با سیبجه") {
-
-                                                    self.sibchePurchase()
-                                                                  }
-
-                                                }
-                                                 alert.showNotice("خرید", subTitle: "خرید لایسنس دانلود منیجر چیتا")
-                                                }
+//
+//                                                self.me2.whereKey("sibcheVar", contains: "sibcheVar")
+//                                                self.me2.findObjectsInBackground { (object, error) in
+//                                                       let objectt = object![0] as PFObject
+//                                                    self.sibcheVar = objectt["statebool"] as! Bool
+//
+//                                                if self.sibcheVar == false {
+//                                                alert.addButton("پرداخت با زرین پال") {
+//                                                      let cheetaurl = URL.init(string: "https://cheetateam.ir/cheeta.php?Code=\(self.emailTextField.text!)")
+//
+//                                                                               if UIApplication.shared.canOpenURL(cheetaurl!) {
+//                                                                                   UIApplication.shared.open(cheetaurl!)
+//
+//                                                                               } else {
+//                                                                                   // Telegram is not installed.
+//                                                                                   UIApplication.shared.open(cheetaurl!)
+//                                                                               }
+//                                                    }
+//
+//                                                }
+//                                                if self.sibcheVar == true {
+//                                                alert.addButton("پرداخت با سیبجه") {
+//
+//                                                    self.sibchePurchase()
+//                                                                  }
+//
+//                                                }
+//                                                 alert.showNotice("خرید", subTitle: "خرید لایسنس دانلود منیجر چیتا")
+//                                                }
 
 
 //
 //                         MARK: - ZarinPal
 
-//                        alert.addButton("پرداخت با زرین پال") {
-//                            let cheetaurl = URL.init(string: "https://cheetateam.ir/cheeta.php?Code=\(self.emailTextField.text!)")
-//
-//                            if UIApplication.shared.canOpenURL(cheetaurl!) {
-//                                UIApplication.shared.open(cheetaurl!)
-//
-//                            } else {
-//                                // Telegram is not installed.
-//                                UIApplication.shared.open(cheetaurl!)
-//                            }
-//                        }
-//
-//
-//                        alert.showNotice("خرید", subTitle: "خرید لایسنس دانلود منیجر چیتا")
+                        alert.addButton("پرداخت با زرین پال") {
+                            let cheetaurl = URL.init(string: "https://cheetateam.ir/cheeta.php?Code=\(self.emailTextField.text!)")
+
+                            if UIApplication.shared.canOpenURL(cheetaurl!) {
+                                UIApplication.shared.open(cheetaurl!)
+
+                            } else {
+                                // Telegram is not installed.
+                                UIApplication.shared.open(cheetaurl!)
+                            }
+                        }
+
+
+                        alert.showNotice("خرید", subTitle: "خرید لایسنس دانلود منیجر چیتا")
 
 //
                     }
