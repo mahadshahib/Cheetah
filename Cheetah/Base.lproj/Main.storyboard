@@ -594,12 +594,6 @@
                         <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="wx3-Sg-Xov">
-                                <rect key="frame" x="0.0" y="44" width="375" height="393.66666666666669"/>
-                                <connections>
-                                    <action selector="bigDismiss:" destination="wwU-nb-OlP" eventType="touchUpInside" id="mK9-kR-kDK"/>
-                                </connections>
-                            </button>
                             <view alpha="0.90000000000000002" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="44w-km-Dw0">
                                 <rect key="frame" x="3" y="445.66666666666674" width="369" height="366.33333333333326"/>
                                 <subviews>
@@ -812,6 +806,12 @@
                                 </state>
                                 <connections>
                                     <action selector="startSwitch:" destination="wwU-nb-OlP" eventType="touchUpInside" id="6Y2-UJ-8XY"/>
+                                </connections>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="wx3-Sg-Xov">
+                                <rect key="frame" x="0.0" y="44" width="375" height="393.66666666666669"/>
+                                <connections>
+                                    <action selector="bigDismiss:" destination="wwU-nb-OlP" eventType="touchUpInside" id="mK9-kR-kDK"/>
                                 </connections>
                             </button>
                         </subviews>
