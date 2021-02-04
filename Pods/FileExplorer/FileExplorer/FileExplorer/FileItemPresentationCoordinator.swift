@@ -81,7 +81,10 @@ extension FileItemPresentationCoordinator: ActionsViewControllerDelegate {
     func actionsViewControllerDidRequestShare(_ controller: ActionsViewController) {
         
         let activityViewController = UIActivityViewController(activityItems: [item.url], applicationActivities: nil)
-        navigationController?.present(activityViewController, animated: true, completion: nil)
+        activityViewController.popoverPresentationController?.barButtonItem = controller.activeRightBarButtonItem
+        activityViewController.popoverPresentationController?.sourceView = controller.view
+        controller.present(activityViewController, animated: true, completion: nil)
+    
     }
 
     func actionsViewControllerDidRequestRemoval(_ controller: ActionsViewController) {
