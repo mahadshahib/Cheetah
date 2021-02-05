@@ -16,6 +16,7 @@
 		0C1E2ABC21110AD000A54CCA /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C1E2ABB21110AD000A54CCA /* ViewController.swift */; };
 		0C1E2ABF21110AD000A54CCA /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 0C1E2ABD21110AD000A54CCA /* Main.storyboard */; };
 		0C1E2AC421110AD200A54CCA /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 0C1E2AC221110AD200A54CCA /* LaunchScreen.storyboard */; };
+		0C2744F925CC8B3800E9D3F1 /* InstagramModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C2744F825CC8B3800E9D3F1 /* InstagramModel.swift */; };
 		0C3DE5CB24B3ACFF00A2FEEC /* YoutubeJSONModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C3DE5CA24B3ACFF00A2FEEC /* YoutubeJSONModel.swift */; };
 		0C56150622C3A78000325449 /* ProgressBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C56150522C3A78000325449 /* ProgressBar.swift */; };
 		0C63A24D212DA8DB0094B062 /* 20.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 0C63A24C212DA8DB0094B062 /* 20.mp3 */; };
@@ -63,6 +64,7 @@
 		0C1E2ABE21110AD000A54CCA /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
 		0C1E2AC321110AD200A54CCA /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		0C1E2AC521110AD200A54CCA /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		0C2744F825CC8B3800E9D3F1 /* InstagramModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstagramModel.swift; sourceTree = "<group>"; };
 		0C3DE5CA24B3ACFF00A2FEEC /* YoutubeJSONModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YoutubeJSONModel.swift; sourceTree = "<group>"; };
 		0C56150522C3A78000325449 /* ProgressBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressBar.swift; sourceTree = "<group>"; };
 		0C63A24C212DA8DB0094B062 /* 20.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = 20.mp3; sourceTree = "<group>"; };
@@ -163,6 +165,7 @@
 				0CB053762557BC4900C9CB48 /* CurveView.swift */,
 				0CB053792557D7FD00C9CB48 /* Colors.swift */,
 				0CE6A0202592451300212077 /* KeychainAccess.swift */,
+				0C2744F825CC8B3800E9D3F1 /* InstagramModel.swift */,
 			);
 			path = Cheetah;
 			sourceTree = "<group>";
@@ -354,6 +357,7 @@
 			files = (
 				0C016260212348BD00927724 /* SettingViewController.swift in Sources */,
 				0C1E2ABC21110AD000A54CCA /* ViewController.swift in Sources */,
+				0C2744F925CC8B3800E9D3F1 /* InstagramModel.swift in Sources */,
 				0C8A27E923BCED0300D72407 /* Units.swift in Sources */,
 				0CBBD09F217C8B8700D969F7 /* ExtractTableViewController.swift in Sources */,
 				0CB053772557BC4A00C9CB48 /* CurveView.swift in Sources */,

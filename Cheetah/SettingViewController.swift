@@ -44,7 +44,7 @@ extension UserDefaults {
     }
   }
 }
-class SettingViewController:  VVBlurViewController , MFMailComposeViewControllerDelegate , BWWalkthroughViewControllerDelegate  {
+class SettingViewController:  UIViewController , MFMailComposeViewControllerDelegate  {
 
     
     
@@ -54,7 +54,6 @@ class SettingViewController:  VVBlurViewController , MFMailComposeViewController
      var audioPlayer : AVAudioPlayer?
     @IBOutlet weak var backSwitch: UISwitch!
     @IBOutlet weak var notifSwitch: UISwitch!
-    @IBOutlet weak var addSwitch: UISwitch!
     @IBOutlet weak var nextSwitch: UISwitch!
     var nextState : Bool = false
     var background : Bool = false
@@ -70,9 +69,6 @@ class SettingViewController:  VVBlurViewController , MFMailComposeViewController
     @IBOutlet weak var themeControll: UISegmentedControl!
     @IBOutlet weak var themeStack: UIStackView!
     
-
-    @IBOutlet weak var settingTableView: UITableView!
-    @IBOutlet weak var cardView: UIView!
     override func viewDidLoad() {
         super.viewDidLoad()
         if #available(iOS 13.0, *) {
@@ -98,12 +94,9 @@ class SettingViewController:  VVBlurViewController , MFMailComposeViewController
         
     
         licenceButton.layer.cornerRadius = 10
-        cardView.layer.cornerRadius = 25
-        cardView.layer.masksToBounds = false
         backSwitch.isOn = defualts.bool(forKey: "backState")
         notifSwitch.isOn = defualts.bool(forKey: "notifState")
         nextSwitch.isOn = defualts.bool(forKey: "nextstate")
-        addSwitch.isOn = defualts.bool(forKey: "resumeFeature")
         // Do any additional setup after loading the view.
     
       
@@ -130,19 +123,6 @@ class SettingViewController:  VVBlurViewController , MFMailComposeViewController
         // Dispose of any resources that can be recreated.
     }
     
-    /*
-    // MARK: - Navigation
-
-    // In a storyboard-based application, you will often want to do a little preparation before navigation
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destinationViewController.
-        // Pass the selected object to the new view controller.
-    }
-    */
-    @IBAction func dismiss(_ sender: Any) {
-        self.dismiss(animated: true, completion: nil)
-    }
-    
     
     @IBAction func telegramButton(_ sender: Any) {
         let botURL = URL.init(string: "tg://resolve?domain=cheetateam")
@@ -157,39 +137,7 @@ class SettingViewController:  VVBlurViewController , MFMailComposeViewController
             UIApplication.shared.open(botURLsafari!)
         }
     }
-    
-    @IBAction func emailButton(_ sender: Any) {
-        if MFMailComposeViewController.canSendMail() {
-            let mail = MFMailComposeViewController()
-            mail.mailComposeDelegate = self
-            mail.setToRecipients(["support@cheetateam.ir"])
-            mail.setSubject("FeedBack")
-            mail.setMessageBody("<b>explain your issue</b>", isHTML: true)
-            present(mail, animated: true, completion: nil)
-        } else {
-            print("Cannot send mail")
-            // give feedback to the user
-        }
-        
-        func mailComposeController(_ controller: MFMailComposeViewController, didFinishWith result: MFMailComposeResult, error: Error?) {
-            switch result.rawValue {
-            case MFMailComposeResult.cancelled.rawValue:
-                print("Cancelled")
-            case MFMailComposeResult.saved.rawValue:
-                print("Saved")
-            case MFMailComposeResult.sent.rawValue:
-                print("Sent")
-            case MFMailComposeResult.failed.rawValue:
-                print("Error: \(String(describing: error?.localizedDescription))")
-            default:
-                break
-            }
-            controller.dismiss(animated: true, completion: nil)
-        }
-    }
-    
-    
-    
+
     @IBAction func backgroundSwitch(_ sender: Any) {
           SCLAlertView().showNotice("دانلود در پس زمینه", subTitle: "این گزینه با پخش فایل صوتی خالی مانع قطع شدن دانلود توسط سیستم میشود در زمان فعال کردن فایل صوتی دیگری پخش نکنید در غیر این صورت دانلود متوقف میشود")
         if ((sender as AnyObject).isOn == true){
@@ -206,40 +154,6 @@ class SettingViewController:  VVBlurViewController , MFMailComposeViewController
         defualts.set(background, forKey: "backState")
     }
     
-    
-    @IBAction func tapAddSwitch(_ sender: Any) {
-        SCLAlertView().showNotice("قابلیت Resume", subTitle: "با فعال کردن این ویژگی قابلیت متوقف کردن دانلود ها به دانلود های شما اضافه می شود . در نظر داشته باشید با فعال کردن این گزینه امکان خرابی در فایل های دانلود شده وجود دارد حدامکان قبل از بستن اپلیکیشن اقدام به متوقف کردن دانلود و اندکی بعد اقدام به بستن اپلیکیشن کنید. پیشنهاد ما خاموش نگه داشتن این گزینه می باشد")
-        if ((sender as AnyObject).isOn == true){
-      
-            resumeFeature = true
-            
-        }
-        else{
-            resumeFeature = false
-        }
-        defualts.set(resumeFeature, forKey: "resumeFeature")
-        
-    }
-    
-    
-    @IBAction func startSwitch(_ sender: Any) {
-        // Get view controllers and build the walkthrough
-        let stb = UIStoryboard(name: "Main", bundle: nil)
-        let walkthrough = stb.instantiateViewController(withIdentifier: "master") as! BWWalkthroughViewController
-        let page_one = stb.instantiateViewController(withIdentifier: "1") as UIViewController
-        let page_two = stb.instantiateViewController(withIdentifier: "2") as UIViewController
-        let page_three = stb.instantiateViewController(withIdentifier: "3") as UIViewController
-        let page_four = stb.instantiateViewController(withIdentifier: "4") as UIViewController
-        
-        // Attach the pages to the master
-        walkthrough.delegate = self
-        walkthrough.add(viewController:page_one)
-        walkthrough.add(viewController:page_two)
-        walkthrough.add(viewController:page_three)
-        walkthrough.add(viewController:page_four)
-        self.present(walkthrough, animated: true, completion: nil)
-        
-    }
   
     @IBAction func notifySwitch(_ sender: Any) {
         if ((sender as AnyObject).isOn == true){
@@ -299,9 +213,6 @@ class SettingViewController:  VVBlurViewController , MFMailComposeViewController
         }
     }
 
-    @IBAction func bigDismiss(_ sender: Any) {
-        self.dismiss(animated: true, completion: nil)
-    }
     
     
     

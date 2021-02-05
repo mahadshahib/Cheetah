@@ -86,7 +86,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     let defualts = UserDefaults.standard
     let center = UNUserNotificationCenter.current()
     let options: UNAuthorizationOptions = [.alert, .sound]
-    let settingVC = UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "setting")
+  //  let settingVC = UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "setting")
     private lazy var progressRing = ALProgressRing()
     var Data = [URL]()
     var savedData = [String]()
@@ -406,7 +406,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     
     
     @IBAction func settingButton(_ sender: Any) {
-        self.present(settingVC, animated: true, completion: nil)
+       
         
     }
     
@@ -726,16 +726,14 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
             SCLAlertView().showError("invalid Link", subTitle: "please check your url")
             return
         }
+        
         InstaService.getMediaPost(with: activeLink) { post in
             guard let post = post else {
                 SCLAlertView().showError("Connection Error", subTitle: "please check your connection")
                 return
             }
-            
-            if post.isVideo == true {
-                self.addLink(txt: post.videoUrl!.absoluteString)
-            } else {
-                self.addLink(txt: post.imageUrl.absoluteString)
+            post.forEach { (url) in
+                self.addLink(txt: url.absoluteString)
             }
         }
         self.view.isUserInteractionEnabled = true
@@ -896,4 +894,18 @@ extension UIView {
         trailingAnchor.constraint(equalTo: superView.trailingAnchor).isActive = true
     }
     
+}
+extension ViewController : UIPopoverPresentationControllerDelegate {
+    func adaptivePresentationStyle(for controller: UIPresentationController) -> UIModalPresentationStyle {
+            return .none
+        }
+        
+        override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+            // All popover segues should be popovers even on iPhone.
+            if let popoverController = segue.destination.popoverPresentationController, let button = sender as? UIButton {
+                popoverController.delegate = self
+                popoverController.sourceRect = button.bounds
+            }
+            
+        }
 }

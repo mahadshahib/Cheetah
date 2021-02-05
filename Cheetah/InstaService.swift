@@ -24,22 +24,24 @@ final class InstaService {
     
     }
     
-    static func getMediaPost(with link: String, completion: @escaping (Post?) -> ()) {
+    static func getMediaPost(with link: String, completion: @escaping ([URL]?) -> ()) {
         getJson(link) { json in
             guard let json = json else {
                 return DispatchQueue.main.async {
                     completion(nil)
                 }
             }
-            parseJson(json) { post in
+            parseJson(json) { (urls) in
                 DispatchQueue.main.async {
-                    completion(post)
+                 completion(urls)
                 }
             }
+                
+            
         }
     }
     
-    private static func getJson(_ link: String, completion: @escaping (Json?) -> ()) {
+    private static func getJson(_ link: String, completion: @escaping (InstagramModel?) -> ()) {
         
         let url = URL(string: "\(link)?__a=1")!
         print(url)
@@ -50,8 +52,8 @@ final class InstaService {
                 return completion(nil)
             }
            
-            if let json = (try? JSONSerialization.jsonObject(with: data)) as? Json {
-              completion(json)
+            if let instagramModel = try? JSONDecoder().decode(InstagramModel.self, from: data) {
+              completion(instagramModel)
            
             } else {
                 print("here")
@@ -69,14 +71,10 @@ final class InstaService {
                    print(String(describing: error))
                    return
                  }
-                   if let json = (try? JSONSerialization.jsonObject(with: data2)) as? [String:Any] {
-                                print(json)
-                            completion(json)
-                          } else {
-                              
-                            completion(nil)
-                          }
-                   
+                  let instagramModel = try! JSONDecoder().decode(InstagramModel.self, from: data2) 
+                             
+                         completion(instagramModel)
+                       
               
                }
                semaphore.signal()
@@ -91,7 +89,7 @@ final class InstaService {
         
     }
     
-     private static func getJsonPrivate(link: String, completion: @escaping (Json?) -> ()) {
+     private static func getJsonPrivate(link: String, completion: @escaping (InstagramModel?) -> ()) {
     
         let privateUrl = link.replacingOccurrences(of: "https://www.", with: "https://i.")
         let url = URL(string: "\(privateUrl)?__a=1")
@@ -107,9 +105,10 @@ final class InstaService {
             print(String(describing: error))
             return
           }
-            if let json = (try? JSONSerialization.jsonObject(with: data2)) as? [String:Any] {
+            
+            if  let instagramModel = try? JSONDecoder().decode(InstagramModel.self, from: data2) {
                          
-                     completion(json)
+                     completion(instagramModel)
                    } else {
                        
                      completion(nil)
@@ -122,40 +121,21 @@ final class InstaService {
         semaphore.wait()
     
     }
-    private static func parseJson(_ json: Json, completion: @escaping (Post?) -> ()) {
-        guard let graph = json["graphql"] as? Json,
-            let media = graph["shortcode_media"] as? Json,
-            let owner = media["owner"] as? Json else {
-                return completion(nil)
-        }
+    private static func parseJson(_ json: InstagramModel, completion: @escaping ([URL]) -> ()) {
+        var urls = [URL]()
+        let count = json.graphql?.shortcodeMedia?.edgeSidecarToChildren?.edges
         
-        guard let username = owner["username"] as? String,
-            let avatarUrl = (owner["profile_pic_url"] as? String)?.url else {
-                return completion(nil)
-        }
-        
-        let user = User(username: username, avatarUrl: avatarUrl)
-        
-        URLSession.getImage(url: avatarUrl) { avatarImage in
-            user.avatarImage = avatarImage
-            
-            guard let imageUrl = (media["display_url"] as? String)?.url else {
-                return completion(nil)
+        count?.forEach({ (post) in
+            if post.node?.isVideo == true {
+                urls.append((post.node?.videoURL?.url!)!)
+            } else {
+                urls.append((post.node?.displayURL?.url)!)
             }
-            
-            URLSession.getImage(url: imageUrl) { image in
-                guard let image = image else {
-                    return completion(nil)
-                }
-                
-                let videoUrl = (media["video_url"] as? String)?.url
-                
-                let post = Post(user: user, imageUrl: imageUrl, videoUrl: videoUrl)
-                post.image = image
-                
-                completion(post)
-            }
-        }
+        })
+    print(urls)
+        completion(urls)
     }
 }
+
+
 

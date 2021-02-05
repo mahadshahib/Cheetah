@@ -11,11 +11,11 @@ pod 'ProgressHUD'
 pod 'ALProgressRing'
 pod 'SCLAlertView'
 pod 'SwipeCellKit'
-pod 'VVBlurPresentation'
 pod 'Kanna'
 pod 'FittedSheets'
 pod 'FileExplorer', :git => 'https://github.com/mahadshahib/FileExplorer.git'
 pod 'SibcheStoreKit'
 pod 'Parse'
+
 end
 
