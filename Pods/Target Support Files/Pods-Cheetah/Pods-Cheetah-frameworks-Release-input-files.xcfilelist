@@ -9,4 +9,3 @@ ${BUILT_PRODUCTS_DIR}/ProgressHUD/ProgressHUD.framework
 ${BUILT_PRODUCTS_DIR}/SCLAlertView/SCLAlertView.framework
 ${PODS_ROOT}/SibcheStoreKit/SibcheStoreKit/Framework/SibcheStoreKit.framework
 ${BUILT_PRODUCTS_DIR}/SwipeCellKit/SwipeCellKit.framework
-${BUILT_PRODUCTS_DIR}/VVBlurPresentation/VVBlurPresentation.framework

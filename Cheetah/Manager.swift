@@ -43,6 +43,8 @@
         // Omitted properties and methods
         
         func download(remoteURL: URL? = nil) {
+            let configuration = URLSessionConfiguration.default
+            downloadSession = URLSession(configuration: configuration, delegate: self, delegateQueue: nil)
             calculteSpeed()
             self.state = .waiting
             self.delegate?.stateDidChange(state: state)
@@ -100,6 +102,7 @@
         }
         func cancel() {
             downloadTask?.cancel()
+            downloadSession.invalidateAndCancel()
             self.state = .normal
             self.delegate?.stateDidChange(state: .normal)
             timer.invalidate()

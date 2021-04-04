@@ -12,7 +12,6 @@ PODS:
   - SCLAlertView (0.8)
   - SibcheStoreKit (4.1.2)
   - SwipeCellKit (2.5.0)
-  - VVBlurPresentation (0.1.1)
 
 DEPENDENCIES:
   - ALProgressRing
@@ -24,7 +23,6 @@ DEPENDENCIES:
   - SCLAlertView
   - SibcheStoreKit
   - SwipeCellKit
-  - VVBlurPresentation
 
 SPEC REPOS:
   https://github.com/CocoaPods/Specs.git:
@@ -33,7 +31,6 @@ SPEC REPOS:
     - ProgressHUD
     - SCLAlertView
     - SwipeCellKit
-    - VVBlurPresentation
   trunk:
     - ALProgressRing
     - Bolts
@@ -60,8 +57,7 @@ SPEC CHECKSUMS:
   SCLAlertView: 6a77bb2edfc65e04dbe57725546cb4107a506b85
   SibcheStoreKit: d9c77132326bbc8fe6e2f621344a94969d6fe552
   SwipeCellKit: d8f2617538ce3021cb0a11d1b93856a06a2f2e20
-  VVBlurPresentation: 62c0a9d6ac22f9bed99c0c5735e7eae8156bc618
 
-PODFILE CHECKSUM: a7591786a847eb21c3b3df8512a8b89cb4e77b14
+PODFILE CHECKSUM: 47d52daca33738095b92eead9b62785006d86264
 
 COCOAPODS: 1.10.0

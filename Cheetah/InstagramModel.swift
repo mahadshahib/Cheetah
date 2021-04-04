@@ -27,138 +27,40 @@ class Graphql: Codable {
     }
 }
 
-// MARK: - ShortcodeMedia
-class ShortcodeMedia: Codable {
-    var edgeSidecarToChildren: EdgeSidecarToChildren?
+// MARK: - Edge
+class Edge: Codable {
+    var node: ShortcodeMedia?
 
-    enum CodingKeys: String, CodingKey {
-        case edgeSidecarToChildren = "edge_sidecar_to_children"
-
-    }
-
-    init(edgeSidecarToChildren: EdgeSidecarToChildren?) {
-    
-    
-        self.edgeSidecarToChildren = edgeSidecarToChildren
-  
-    }
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-// MARK: - NodeOwner
-class NodeOwner: Codable {
-    var id: String?
-    var isVerified: Bool?
-    var profilePicURL: String?
-    var username: String?
-
-    enum CodingKeys: String, CodingKey {
-        case id
-        case isVerified = "is_verified"
-        case profilePicURL = "profile_pic_url"
-        case username
-    }
-
-    init(id: String?, isVerified: Bool?, profilePicURL: String?, username: String?) {
-        self.id = id
-        self.isVerified = isVerified
-        self.profilePicURL = profilePicURL
-        self.username = username
-    }
-}
-
-
-
-// MARK: - EdgeSidecarToChildren
-class EdgeSidecarToChildren: Codable {
-    var edges: [EdgeSidecarToChildrenEdge]?
-
-    init(edges: [EdgeSidecarToChildrenEdge]?) {
-        self.edges = edges
-    }
-}
-
-// MARK: - EdgeSidecarToChildrenEdge
-class EdgeSidecarToChildrenEdge: Codable {
-    var node: TentacledNode?
-
-    init(node: TentacledNode?) {
+    init(node: ShortcodeMedia?) {
         self.node = node
     }
 }
 
-// MARK: - TentacledNode
-class TentacledNode: Codable {
-    
-    var displayURL: String?
+// MARK: - EdgeSidecarToChildren
+class EdgeSidecarToChildren: Codable {
+    var edges: [Edge]?
 
-    var videoURL: String?
-   
-    var isVideo: Bool?
-    
-
-    enum CodingKeys: String, CodingKey {
-     
-        case displayURL = "display_url"
-
-    
-        case videoURL = "video_url"
-   
-        case isVideo = "is_video"
-      
-    }
-
-    init(displayURL: String?, videoURL: String?, isVideo: Bool?) {
-      
-        self.displayURL = displayURL
-    
-     
-        self.videoURL = videoURL
-      
-        self.isVideo = isVideo
-        
-        
+    init(edges: [Edge]?) {
+        self.edges = edges
     }
 }
 
-// MARK: - Encode/decode helpers
+// MARK: - ShortcodeMedia
+class ShortcodeMedia: Codable {
+    var displayURL: String?
+    var videoURL: String?
+    var edgeSidecarToChildren: EdgeSidecarToChildren?
 
-class JSONNull: Codable, Hashable {
+    enum CodingKeys: String, CodingKey {
+        case displayURL = "display_url"
+        case videoURL = "video_url"
 
-    public static func == (lhs: JSONNull, rhs: JSONNull) -> Bool {
-        return true
+        case edgeSidecarToChildren = "edge_sidecar_to_children"
     }
 
-    public var hashValue: Int {
-        return 0
-    }
-
-    public func hash(into hasher: inout Hasher) {
-        // No-op
-    }
-
-    public init() {}
-
-    public required init(from decoder: Decoder) throws {
-        let container = try decoder.singleValueContainer()
-        if !container.decodeNil() {
-            throw DecodingError.typeMismatch(JSONNull.self, DecodingError.Context(codingPath: decoder.codingPath, debugDescription: "Wrong type for JSONNull"))
-        }
-    }
-
-    public func encode(to encoder: Encoder) throws {
-        var container = encoder.singleValueContainer()
-        try container.encodeNil()
+    init(displayURL: String?, videoURL: String?, edgeSidecarToChildren: EdgeSidecarToChildren?) {
+        self.displayURL = displayURL
+        self.videoURL = videoURL
+        self.edgeSidecarToChildren = edgeSidecarToChildren
     }
 }

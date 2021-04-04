@@ -7,7 +7,6 @@
 //
 
 import UIKit
-import VVBlurPresentation
 import UserNotifications
 import MessageUI
 import AVFoundation

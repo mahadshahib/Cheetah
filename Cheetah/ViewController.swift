@@ -86,7 +86,6 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     let defualts = UserDefaults.standard
     let center = UNUserNotificationCenter.current()
     let options: UNAuthorizationOptions = [.alert, .sound]
-  //  let settingVC = UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "setting")
     private lazy var progressRing = ALProgressRing()
     var Data = [URL]()
     var savedData = [String]()
@@ -122,7 +121,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
                         self.pauseButton.isHidden = true
                     }
                     self.downloadTableView.reloadData()
-                    if self.nextState {
+                    if self.nextState && !self.Data.isEmpty {
                         if self.isNetworkReachable() == true {
                             self.BeingDownload()
                             
@@ -273,8 +272,103 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         downloadTableView.topAnchor.constraint(equalTo: topView.bottomAnchor , constant: 40 ).isActive = true
    
      
-        // MARK: -
+   // MARK: - reOrder TableViewSelector
+        let longpress = UILongPressGestureRecognizer(target: self, action: #selector(self.longPressGestureRecognized(_:)))
+        downloadTableView.addGestureRecognizer(longpress)
         
+    }
+    
+    @objc func longPressGestureRecognized(_ gestureRecognizer: UIGestureRecognizer) {
+        let longPress = gestureRecognizer as! UILongPressGestureRecognizer
+        let state = longPress.state
+        let locationInView = longPress.location(in: downloadTableView)
+        let indexPath = downloadTableView.indexPathForRow(at: locationInView)
+        struct My {
+        static var cellSnapshot : UIView? = nil
+        static var cellIsAnimating : Bool = false
+        static var cellNeedToShow : Bool = false
+        }
+        struct Path {
+        static var initialIndexPath : IndexPath? = nil
+        }
+        switch state {
+        case UIGestureRecognizerState.began:
+        if indexPath != nil {
+        Path.initialIndexPath = indexPath
+            let cell = downloadTableView.cellForRow(at: indexPath!) as! myTableViewCell
+            My.cellSnapshot  = snapshotOfCell(cell)
+            var center = cell.center
+            My.cellSnapshot!.center = center
+        My.cellSnapshot!.alpha = 0.0
+            downloadTableView.addSubview(My.cellSnapshot!)
+        UIView.animate(withDuration: 0.25, animations: { () -> Void in
+            center.y = locationInView.y
+        My.cellIsAnimating = true
+            My.cellSnapshot!.center = center
+        My.cellSnapshot!.transform = CGAffineTransform(scaleX: 1.05, y: 1.05)
+        My.cellSnapshot!.alpha = 0.98
+            cell.alpha = 0.0
+        }, completion: { (finished) -> Void in
+        if finished {
+        My.cellIsAnimating = false
+        if My.cellNeedToShow {
+        My.cellNeedToShow = false
+        UIView.animate(withDuration: 0.25, animations: { () -> Void in
+            cell.alpha = 1
+        })
+        } else {
+            cell.isHidden = true
+        }
+        }
+        })
+        }
+        case UIGestureRecognizerState.changed:
+        if My.cellSnapshot != nil {
+        var center = My.cellSnapshot!.center
+        center.y = locationInView.y
+        My.cellSnapshot!.center = center
+        if ((indexPath != nil) && (indexPath != Path.initialIndexPath)) {
+        Data.insert(Data.remove(at: Path.initialIndexPath!.row), at: indexPath!.row)
+            downloadTableView.moveRow(at: Path.initialIndexPath!, to: indexPath!)
+        Path.initialIndexPath = indexPath
+        }
+        }
+        default:
+        if Path.initialIndexPath != nil {
+        let cell = downloadTableView.cellForRow(at: Path.initialIndexPath!) as! myTableViewCell
+        if My.cellIsAnimating {
+        My.cellNeedToShow = true
+        } else {
+            cell.isHidden = false
+            cell.alpha = 0.0
+        }
+        UIView.animate(withDuration: 0.25, animations: { () -> Void in
+            My.cellSnapshot!.center = (cell.center)
+        My.cellSnapshot!.transform = CGAffineTransform.identity
+        My.cellSnapshot!.alpha = 0.0
+            cell.alpha = 1.0
+        }, completion: { (finished) -> Void in
+        if finished {
+        Path.initialIndexPath = nil
+        My.cellSnapshot!.removeFromSuperview()
+        My.cellSnapshot = nil
+               }
+            })
+          }
+        }
+    }
+    func snapshotOfCell(_ inputView: UIView) -> UIView {
+    UIGraphicsBeginImageContextWithOptions(inputView.bounds.size, false, 0.0)
+    inputView.layer.render(in: UIGraphicsGetCurrentContext()!)
+    let image = UIGraphicsGetImageFromCurrentImageContext()! as UIImage
+    UIGraphicsEndImageContext()
+    let cellSnapshot : UIView = UIImageView(image: image)
+    cellSnapshot.layer.masksToBounds = false
+    cellSnapshot.layer.cornerRadius = 0.0
+    cellSnapshot.layer.shadowOffset = CGSize(width: -5.0, height: 0.0)
+    cellSnapshot.layer.shadowRadius = 5.0
+    cellSnapshot.layer.shadowOpacity = 0.4
+    return cellSnapshot
     }
     
    // MARK: - ring config
@@ -282,7 +376,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         secondView.addSubview(progressRing)
         progressRing.frame.size = CGSize(width: secondView.frame.width, height: secondView.frame.height)
         progressRing.pin(to: progressRing.superview!)
-        progressRing.timingFunction = .easeInCirc
+        progressRing.timingFunction = .linear
         progressRing.startColor = ColorCompatibility.systemIndigo
         progressRing.endColor = ColorCompatibility.systemIndigo
     }
@@ -335,12 +429,22 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         let deleteAction = SwipeAction(style: .destructive, title: "Delete") { action, indexPath in
             
             // handle action by updating model with deletion
-         
+            let documentsURL = try! FileManager.default.url(for: .documentDirectory, in: .userDomainMask, appropriateFor: nil, create: false)
+            let savedURL = documentsURL.appendingPathComponent(self.Data[indexPath.row].lastPathComponent)
+            if FileManager.default.fileExists(atPath: savedURL.appendingPathExtension("downloading").path) {
+                do {
+                   
+                    try FileManager.default.removeItem(atPath: savedURL.appendingPathExtension("downloading").path)
+                } catch  {
+                    print(error.localizedDescription)
+                }
+            }
+            
             
             if indexPath.row == 0 {
                 self.downloader.cancel()
                 self.Data.remove(at: indexPath.row)
-                self.SaveData()
+                self.SaveData(with: self.Data)
    
                 self.progressLabel.text = "0%"
                 self.stateLabel.text = "No Active Downloads"
@@ -349,7 +453,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
             }
             else {
                 self.Data.remove(at: indexPath.row)
-                self.SaveData()
+                self.SaveData(with: self.Data)
                 self.downloadState = .normal
               
             }
@@ -374,7 +478,6 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     }
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        
         if Data.count >= indexPath.row {
         UIPasteboard.general.string = Data[indexPath.row].absoluteString
         SCLAlertView().showSuccess("Link Copied", subTitle: Data[indexPath.row].lastPathComponent)
@@ -383,7 +486,10 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     }
 
     
-    
+    func tableView(_ tableView: UITableView, canMoveRowAt indexPath: IndexPath) -> Bool {
+        return true
+    }
+
     
     @IBAction func addButton(_ sender: Any) {
         
@@ -404,11 +510,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     }
     
     
-    
-    @IBAction func settingButton(_ sender: Any) {
-       
-        
-    }
+  
     
     @IBAction func filesButton(_ sender: Any) {
 
@@ -568,18 +670,11 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         
     }
     
-    
-    
-    
 
-    
-    func SaveData() {
-        savedData = Data.compactMap { $0.absoluteString }
-        
-        defualts.set(savedData , forKey: ("data"))
+    func SaveData(with url : [URL]) {
+       let urls = url.compactMap { $0.absoluteString }
+        defualts.set(urls , forKey: ("data"))
         self.downloadTableView.reloadSections([0], with: UITableView.RowAnimation.fade)
-        print(Data)
-        print(savedData)
     }
     
     func isNetworkReachable() -> Bool {
@@ -660,7 +755,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
                 
                 self.Data.append(URL(string: txt)!)
                 
-                self.SaveData()
+                self.SaveData(with: self.Data)
                 self.downloadTableView.reloadSections([0], with: UITableView.RowAnimation.fade)
                 ProgressHUD.dismiss()
                 ProgressHUD.showSuccess()
@@ -668,7 +763,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
             }
             else if  self.Data.isEmpty != true {
                 self.Data.append(URL(string: txt)!)
-                self.SaveData()
+                self.SaveData(with: self.Data)
                 self.downloadTableView.reloadSections([0], with: UITableView.RowAnimation.fade)
                 
                 ProgressHUD.showSuccess()

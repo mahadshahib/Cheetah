@@ -43,15 +43,19 @@ final class InstaService {
     
     private static func getJson(_ link: String, completion: @escaping (InstagramModel?) -> ()) {
         
-        let url = URL(string: "\(link)?__a=1")!
-        print(url)
-        URLSession.shared.dataTask(with: url) { data, response, error in
+        let url0 = URL(string: "\(link)?__a=1")!
+        var request = URLRequest(url: url0 ,timeoutInterval: Double.infinity)
+        request.addValue("ds_user_id=37343427796; ig_cb=2; mid=YGdIkQAEAAHZ3LiNauWAkr753v07; ig_did=ED9C99EE-8256-42EE-876F-2FC5E4DF7E85; csrftoken=xHzvQ0qFmBLxoImCZ8HXBX5g3drWuN6o; sessionid=37343427796%3AddlKJw54QOzFqc%3A11; shbid=19811; shbts=1617381803.2336051; rur=ATN", forHTTPHeaderField: "Cookie")
+
+        request.httpMethod = "GET"
+
+        URLSession.shared.dataTask(with: request) { data, response, error in
          
             guard let data = data, error == nil else {
                 
                 return completion(nil)
             }
-           
+        
             if let instagramModel = try? JSONDecoder().decode(InstagramModel.self, from: data) {
               completion(instagramModel)
            
@@ -62,7 +66,7 @@ final class InstaService {
                let semaphore = DispatchSemaphore (value: 0)
 
                var request = URLRequest(url: url! ,timeoutInterval: Double.infinity)
-               request.addValue("shbid=1590; ig_did=89E2129E-01D0-4591-BCB5-5E5C0F60EC5A; mid=XueAfQAEAAGV9BoTho2japBsDEIc; shbts=1592230320.1490526; rur=FRC; ds_user_id=37343427796; sessionid=37343427796%3AYIsRBYxWPj3ka0%3A22; csrftoken=gyxRWTeXycGVLaYbK1u8nRLUIU40Er0J; urlgen=\"{\\\"45.152.180.252\\\": 9009}:1jl4RA:hPV29orZt5EkPbj3dV2i06ysS8A\"", forHTTPHeaderField: "Cookie")
+                request.addValue("ds_user_id=37343427796; ig_cb=2; mid=YGdIkQAEAAHZ3LiNauWAkr753v07; ig_did=ED9C99EE-8256-42EE-876F-2FC5E4DF7E85; csrftoken=xHzvQ0qFmBLxoImCZ8HXBX5g3drWuN6o; sessionid=37343427796%3AddlKJw54QOzFqc%3A11; shbid=19811; shbts=1617381803.2336051; rur=ATN", forHTTPHeaderField: "Cookie")
 
                request.httpMethod = "GET"
 
@@ -96,7 +100,7 @@ final class InstaService {
         let semaphore = DispatchSemaphore (value: 0)
 
         var request = URLRequest(url: url! ,timeoutInterval: Double.infinity)
-        request.addValue("shbid=1590; ig_did=89E2129E-01D0-4591-BCB5-5E5C0F60EC5A; mid=XueAfQAEAAGV9BoTho2japBsDEIc; shbts=1592230320.1490526; rur=FRC; ds_user_id=37343427796; sessionid=37343427796%3AYIsRBYxWPj3ka0%3A22; csrftoken=gyxRWTeXycGVLaYbK1u8nRLUIU40Er0J; urlgen=\"{\\\"45.152.180.252\\\": 9009}:1jl4RA:hPV29orZt5EkPbj3dV2i06ysS8A\"", forHTTPHeaderField: "Cookie")
+        request.addValue("ds_user_id=37343427796; ig_cb=2; mid=YGdIkQAEAAHZ3LiNauWAkr753v07; ig_did=ED9C99EE-8256-42EE-876F-2FC5E4DF7E85; csrftoken=xHzvQ0qFmBLxoImCZ8HXBX5g3drWuN6o; sessionid=37343427796%3AddlKJw54QOzFqc%3A11; shbid=19811; shbts=1617381803.2336051; rur=ATN", forHTTPHeaderField: "Cookie")
 
         request.httpMethod = "GET"
 
@@ -122,17 +126,28 @@ final class InstaService {
     
     }
     private static func parseJson(_ json: InstagramModel, completion: @escaping ([URL]) -> ()) {
-        var urls = [URL]()
-        let count = json.graphql?.shortcodeMedia?.edgeSidecarToChildren?.edges
         
-        count?.forEach({ (post) in
-            if post.node?.isVideo == true {
-                urls.append((post.node?.videoURL?.url!)!)
-            } else {
-                urls.append((post.node?.displayURL?.url)!)
-            }
-        })
-    print(urls)
+        var urls = [URL]()
+
+        let count = json.graphql?.shortcodeMedia?.edgeSidecarToChildren?.edges
+        let videoUrl = json.graphql?.shortcodeMedia?.videoURL
+
+        if count == nil && videoUrl != nil {
+            urls.append((json.graphql?.shortcodeMedia?.videoURL?.url)!)
+        } else if count == nil && videoUrl == nil {
+            urls.append((json.graphql?.shortcodeMedia?.displayURL?.url)!)
+        } else if count != nil {
+            count?.forEach({ (post) in
+                if post.node?.videoURL != nil {
+                    urls.append((post.node?.videoURL?.url!)!)
+                } else {
+                    urls.append((post.node?.displayURL?.url)!)
+                }
+            })
+        }
+
+
+
         completion(urls)
     }
 }

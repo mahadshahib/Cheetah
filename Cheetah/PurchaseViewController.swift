@@ -98,7 +98,7 @@ class PurchaseViewController: UIViewController  , UITextFieldDelegate {
                         let alert = SCLAlertView()
                         
 //                                                // MARK: - SibChe
-//
+////
 //                                                self.me2.whereKey("sibcheVar", contains: "sibcheVar")
 //                                                self.me2.findObjectsInBackground { (object, error) in
 //                                                       let objectt = object![0] as PFObject
