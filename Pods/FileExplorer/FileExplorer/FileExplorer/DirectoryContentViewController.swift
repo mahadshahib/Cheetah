@@ -90,10 +90,10 @@ final class DirectoryContentViewController: UICollectionViewController {
         collectionView.alwaysBounceVertical = true
         collectionView.allowsMultipleSelection = true
         collectionView.addSubview(toolbar)
-
+       
         self.toolbarBottomConstraint = toolbar.pinToBottom(of: view)
         self.toolbarBottomConstraint?.constant = toolbar.bounds.height
-        
+        self.toolbar.transform = CGAffineTransform(scaleX: 0, y: 0)
         syncWithViewModel(false)
     }
 
@@ -127,6 +127,7 @@ final class DirectoryContentViewController: UICollectionViewController {
 
         collectionView.setEditing(editing, animated: animated)
         UIView.animate(withDuration: 0.2) {
+            self.toolbar.transform = .identity
             self.toolbarBottomConstraint?.constant = editing ? 0.0 : self.toolbar.bounds.height
             collectionView.contentInset.bottom = editing ? self.toolbar.bounds.height : 0.0
             collectionView.scrollIndicatorInsets = collectionView.contentInset
@@ -137,12 +138,11 @@ final class DirectoryContentViewController: UICollectionViewController {
     }
 
     func syncToolbarWithViewModel() {
-        let selectActionButton = !viewModel.isSelectActionHidden ? UIBarButtonItem(title: viewModel.selectActionTitle, style: .plain, target: self, action: #selector(handleSelectButtonTap)) : nil
-        selectActionButton?.isEnabled = viewModel.isSelectActionEnabled
+        
         let deleteActionButton = !viewModel.isDeleteActionHidden ? UIBarButtonItem(title: viewModel.deleteActionTitle, style: .plain, target: self, action: #selector(handleDeleteButtonTap)) : nil
         deleteActionButton?.isEnabled = viewModel.isDeleteActionEnabled
         toolbar.items = [
-            selectActionButton,
+            
             UIBarButtonItem(barButtonSystemItem: .flexibleSpace, target: nil, action: nil),
             deleteActionButton
         ].compactMap { $0 }
@@ -172,8 +172,12 @@ final class DirectoryContentViewController: UICollectionViewController {
     }
 
     @objc func handleEditButtonTap() {
+        
         viewModel.isEditing = !viewModel.isEditing
         delegate?.directoryContentViewController(self, didChangeEditingStatus: viewModel.isEditing)
+        if viewModel.isEditing == false {
+            self.toolbar.transform = CGAffineTransform(scaleX: 0, y: 0)
+        }
     }
 }
 

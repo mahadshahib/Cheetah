@@ -279,6 +279,8 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     }
     
     @objc func longPressGestureRecognized(_ gestureRecognizer: UIGestureRecognizer) {
+        downloader.cancel()
+    
         let longPress = gestureRecognizer as! UILongPressGestureRecognizer
         let state = longPress.state
         let locationInView = longPress.location(in: downloadTableView)
@@ -292,7 +294,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         static var initialIndexPath : IndexPath? = nil
         }
         switch state {
-        case UIGestureRecognizerState.began:
+        case UIGestureRecognizer.State.began:
         if indexPath != nil {
         Path.initialIndexPath = indexPath
             let cell = downloadTableView.cellForRow(at: indexPath!) as! myTableViewCell
@@ -322,7 +324,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         }
         })
         }
-        case UIGestureRecognizerState.changed:
+        case UIGestureRecognizer.State.changed:
         if My.cellSnapshot != nil {
         var center = My.cellSnapshot!.center
         center.y = locationInView.y
@@ -841,12 +843,12 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     func getYoutubeLink (url : String) {
         
         self.view.isUserInteractionEnabled = false
-        if let link = URL(string: "https://cheetateam.herokuapp.com/json?url=\(url)") {
+        if let link = URL(string: "https://cheeta.herokuapp.com/json?url=\(url)") {
             ProgressHUD.show()
             
             
             var request = URLRequest(url: link ,timeoutInterval: Double.infinity)
-            request.addValue("PHPSESSID=gcicj08ebr5kumnbtmdhavu52bkfupej", forHTTPHeaderField: "Cookie")
+           // request.addValue("PHPSESSID=gcicj08ebr5kumnbtmdhavu52bkfupej", forHTTPHeaderField: "Cookie")
             
             request.httpMethod = "GET"
             
@@ -869,7 +871,12 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
                 }
                     
                 catch {
-                    SCLAlertView().showError("Error", subTitle:  "\(error.localizedDescription)")
+                    ProgressHUD.dismiss()
+                    self.view.isUserInteractionEnabled = true
+                    DispatchQueue.main.async {
+                        SCLAlertView().showError("Error", subTitle:  "\(error.localizedDescription)")
+                    }
+                
                 }
                 
                 

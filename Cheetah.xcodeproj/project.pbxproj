@@ -48,6 +48,7 @@
 		0CD41E8124A2A5A70023F12B /* Helper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CD41E8024A2A5A70023F12B /* Helper.swift */; };
 		0CE6A0212592451300212077 /* KeychainAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CE6A0202592451300212077 /* KeychainAccess.swift */; };
 		0CF668172517BAF400DF7F9A /* Manager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CF668162517BAF400DF7F9A /* Manager.swift */; };
+		0CFEB570264187F300E8A973 /* CookieManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CFEB56F264187F300E8A973 /* CookieManager.swift */; };
 		B053B02CCD46ADE8F6F9C5AE /* Pods_Cheetah.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5DBF0B096F7ABED8D6265197 /* Pods_Cheetah.framework */; };
 /* End PBXBuildFile section */
 
@@ -96,6 +97,7 @@
 		0CD41E8024A2A5A70023F12B /* Helper.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Helper.swift; sourceTree = "<group>"; };
 		0CE6A0202592451300212077 /* KeychainAccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainAccess.swift; sourceTree = "<group>"; };
 		0CF668162517BAF400DF7F9A /* Manager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Manager.swift; sourceTree = "<group>"; };
+		0CFEB56F264187F300E8A973 /* CookieManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CookieManager.swift; sourceTree = "<group>"; };
 		3E9AA6E313981EA8110D1408 /* Pods-Cheetah.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Cheetah.debug.xcconfig"; path = "Pods/Target Support Files/Pods-Cheetah/Pods-Cheetah.debug.xcconfig"; sourceTree = "<group>"; };
 		5DBF0B096F7ABED8D6265197 /* Pods_Cheetah.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Cheetah.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		A1613270BF468B48A1959009 /* Pods-Cheetah.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Cheetah.release.xcconfig"; path = "Pods/Target Support Files/Pods-Cheetah/Pods-Cheetah.release.xcconfig"; sourceTree = "<group>"; };
@@ -141,6 +143,7 @@
 				0CF668162517BAF400DF7F9A /* Manager.swift */,
 				0CD41E7C24A2A38D0023F12B /* Post.swift */,
 				0CD41E7E24A2A3A40023F12B /* User.swift */,
+				0CFEB56F264187F300E8A973 /* CookieManager.swift */,
 				0C01625F212348BD00927724 /* SettingViewController.swift */,
 				0CC5079A2130250A00593656 /* PurchaseViewController.swift */,
 				0CD41E8024A2A5A70023F12B /* Helper.swift */,
@@ -366,6 +369,7 @@
 				0CD41E8124A2A5A70023F12B /* Helper.swift in Sources */,
 				0CB0536A25570C1100C9CB48 /* Fonts.swift in Sources */,
 				0C1E2ABA21110AD000A54CCA /* AppDelegate.swift in Sources */,
+				0CFEB570264187F300E8A973 /* CookieManager.swift in Sources */,
 				0CD41E7B24A2A10A0023F12B /* InstaService.swift in Sources */,
 				0CD41E7F24A2A3A40023F12B /* User.swift in Sources */,
 				0CB05352255709BA00C9CB48 /* SoundPlayer.swift in Sources */,
@@ -530,14 +534,14 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 7NP3Y7VEZ3;
-				ENABLE_BITCODE = YES;
+				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = Cheetah/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 4.3;
+				MARKETING_VERSION = 4.5;
 				PRODUCT_BUNDLE_IDENTIFIER = com.mamadshahib.Cheetah;
 				PRODUCT_NAME = Cheetah;
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -555,14 +559,14 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 7NP3Y7VEZ3;
-				ENABLE_BITCODE = YES;
+				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = Cheetah/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 4.3;
+				MARKETING_VERSION = 4.5;
 				PRODUCT_BUNDLE_IDENTIFIER = com.mamadshahib.Cheetah;
 				PRODUCT_NAME = Cheetah;
 				PROVISIONING_PROFILE_SPECIFIER = "";

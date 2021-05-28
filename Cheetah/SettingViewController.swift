@@ -68,6 +68,7 @@ class SettingViewController:  UIViewController , MFMailComposeViewControllerDele
     @IBOutlet weak var themeControll: UISegmentedControl!
     @IBOutlet weak var themeStack: UIStackView!
     
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         if #available(iOS 13.0, *) {
@@ -89,7 +90,7 @@ class SettingViewController:  UIViewController , MFMailComposeViewControllerDele
             themeStack.isHidden = true
             
         }
-      
+     
         
     
         licenceButton.layer.cornerRadius = 10
@@ -100,7 +101,6 @@ class SettingViewController:  UIViewController , MFMailComposeViewControllerDele
     
       
     }
-
     
     @available(iOS 13.0, *)
     @IBAction func themeChanged(_ sender: UISegmentedControl) {
@@ -138,7 +138,7 @@ class SettingViewController:  UIViewController , MFMailComposeViewControllerDele
     }
 
     @IBAction func backgroundSwitch(_ sender: Any) {
-          SCLAlertView().showNotice("دانلود در پس زمینه", subTitle: "این گزینه با پخش فایل صوتی خالی مانع قطع شدن دانلود توسط سیستم میشود در زمان فعال کردن فایل صوتی دیگری پخش نکنید در غیر این صورت دانلود متوقف میشود")
+          SCLAlertView().showNotice("دانلود در پس زمینه", subTitle: "هرگونه پخش صدا و تماس و فعال کردن میکروفن باعث اختلال در مکانیسم دانلود در پس زمینه میشود")
         if ((sender as AnyObject).isOn == true){
             let filePath = Bundle.main.path(forResource: "20", ofType: "mp3")
             

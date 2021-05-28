@@ -29,14 +29,21 @@ import Foundation
 extension UIView {
     @discardableResult
     func pinToBottom(of view: UIView) -> NSLayoutConstraint {
-        let constraint = bottomAnchor.constraint(equalTo: view.bottomAnchor)
+        let constraint = bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor)
         constraint.isActive = true
         leadingAnchor.constraint(equalTo: view.leadingAnchor).isActive = true
         trailingAnchor.constraint(equalTo: view.trailingAnchor).isActive = true
         heightAnchor.constraint(equalToConstant: self.bounds.height).isActive = true
         return constraint
     }
-
+    func pinToBottomNS(of view: UIView) -> NSLayoutConstraint {
+        let constraint = bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor , constant: 0)
+        constraint.isActive = true
+        leadingAnchor.constraint(equalTo: view.leadingAnchor).isActive = true
+        trailingAnchor.constraint(equalTo: view.trailingAnchor).isActive = true
+        heightAnchor.constraint(equalToConstant: self.bounds.height).isActive = true
+        return constraint
+    }
     func edges(equalTo view: UIView, insets: UIEdgeInsets = UIEdgeInsets.zero) {
         leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: insets.left).isActive = true
         trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: insets.right).isActive = true

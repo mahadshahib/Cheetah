@@ -42,10 +42,10 @@ final class InstaService {
     }
     
     private static func getJson(_ link: String, completion: @escaping (InstagramModel?) -> ()) {
-        
+        if let cookie = UserDefaults.standard.string(forKey: "cookie") {
         let url0 = URL(string: "\(link)?__a=1")!
         var request = URLRequest(url: url0 ,timeoutInterval: Double.infinity)
-        request.addValue("ds_user_id=37343427796; ig_cb=2; mid=YGdIkQAEAAHZ3LiNauWAkr753v07; ig_did=ED9C99EE-8256-42EE-876F-2FC5E4DF7E85; csrftoken=xHzvQ0qFmBLxoImCZ8HXBX5g3drWuN6o; sessionid=37343427796%3AddlKJw54QOzFqc%3A11; shbid=19811; shbts=1617381803.2336051; rur=ATN", forHTTPHeaderField: "Cookie")
+        request.addValue(cookie, forHTTPHeaderField: "Cookie")
 
         request.httpMethod = "GET"
 
@@ -66,7 +66,7 @@ final class InstaService {
                let semaphore = DispatchSemaphore (value: 0)
 
                var request = URLRequest(url: url! ,timeoutInterval: Double.infinity)
-                request.addValue("ds_user_id=37343427796; ig_cb=2; mid=YGdIkQAEAAHZ3LiNauWAkr753v07; ig_did=ED9C99EE-8256-42EE-876F-2FC5E4DF7E85; csrftoken=xHzvQ0qFmBLxoImCZ8HXBX5g3drWuN6o; sessionid=37343427796%3AddlKJw54QOzFqc%3A11; shbid=19811; shbts=1617381803.2336051; rur=ATN", forHTTPHeaderField: "Cookie")
+                request.addValue(cookie, forHTTPHeaderField: "Cookie")
 
                request.httpMethod = "GET"
 
@@ -90,41 +90,9 @@ final class InstaService {
         
 
         
-        
+    }
     }
     
-     private static func getJsonPrivate(link: String, completion: @escaping (InstagramModel?) -> ()) {
-    
-        let privateUrl = link.replacingOccurrences(of: "https://www.", with: "https://i.")
-        let url = URL(string: "\(privateUrl)?__a=1")
-        let semaphore = DispatchSemaphore (value: 0)
-
-        var request = URLRequest(url: url! ,timeoutInterval: Double.infinity)
-        request.addValue("ds_user_id=37343427796; ig_cb=2; mid=YGdIkQAEAAHZ3LiNauWAkr753v07; ig_did=ED9C99EE-8256-42EE-876F-2FC5E4DF7E85; csrftoken=xHzvQ0qFmBLxoImCZ8HXBX5g3drWuN6o; sessionid=37343427796%3AddlKJw54QOzFqc%3A11; shbid=19811; shbts=1617381803.2336051; rur=ATN", forHTTPHeaderField: "Cookie")
-
-        request.httpMethod = "GET"
-
-        let task = URLSession.shared.dataTask(with: request) { data, response, error in
-          guard let data2 = data else {
-            print(String(describing: error))
-            return
-          }
-            
-            if  let instagramModel = try? JSONDecoder().decode(InstagramModel.self, from: data2) {
-                         
-                     completion(instagramModel)
-                   } else {
-                       
-                     completion(nil)
-                   }
-            
-       
-        }
-        semaphore.signal()
-        task.resume()
-        semaphore.wait()
-    
-    }
     private static func parseJson(_ json: InstagramModel, completion: @escaping ([URL]) -> ()) {
         
         var urls = [URL]()

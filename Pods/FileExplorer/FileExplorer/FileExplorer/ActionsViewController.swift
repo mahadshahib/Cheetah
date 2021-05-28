@@ -53,18 +53,20 @@ final class ActionsViewController: UIViewController {
         extendedLayoutIncludesOpaqueBars = false
         edgesForExtendedLayout = []
 
+  
+
+        addContentChildViewController(contentViewController, insets: UIEdgeInsets(top: 0, left: 0, bottom: 70, right: 0))
+        navigationItem.title = contentViewController.navigationItem.title
         view.addSubview(toolbar)
+        view.bringSubviewToFront(toolbar)
         toolbar.translatesAutoresizingMaskIntoConstraints = false
         toolbar.sizeToFit()
-        toolbar.pinToBottom(of: view)
+        toolbar.pinToBottomNS(of: view)
         toolbar.items = [
             UIBarButtonItem(barButtonSystemItem: .action, target: self, action: #selector(handleShareButtonTap)),
             UIBarButtonItem(barButtonSystemItem: .flexibleSpace, target: self, action: nil),
             UIBarButtonItem(barButtonSystemItem: .trash, target: self, action: #selector(handleTrashButtonTap))
         ]
-
-        addContentChildViewController(contentViewController, insets: UIEdgeInsets(top: 0, left: 0, bottom: toolbar.bounds.height, right: 0))
-        navigationItem.title = contentViewController.navigationItem.title
     }
 
     // MARK: Actions

@@ -10,22 +10,29 @@ import UIKit
 
 class TableViewController: UITableViewController {
 
-  //  var clipLinks : [String] = UserDefaults.standard.array(forKey: "clipLinks") as! [String]
-  //  var clipQualitys : [String] = UserDefaults.standard.array(forKey: "clipQualitys") as! [String]
+
     var dataModel : YouTube?
-    
+    var items = [Format]()
     
   
     
     override func viewDidLoad() {
         super.viewDidLoad()
-     
+    
+        dataModel?.formats?.forEach({ (format) in
+            if format.filesize != nil {
+                items.append(format)
+                
+            }
+        })
+        print(items)
         tableView.reloadData()
+        self.view.backgroundColor = ColorCompatibility.secondarySystemBackground
+        self.tableView.backgroundColor = ColorCompatibility.secondarySystemBackground
         
-       
         // Uncomment the following line to preserve selection between presentations
         // self.clearsSelectionOnViewWillAppear = false
-        
+       
         // Uncomment the following line to display an Edit button in the navigation bar for this view controller.
         // self.navigationItem.rightBarButtonItem = self.editButtonItem
     }
@@ -35,12 +42,19 @@ class TableViewController: UITableViewController {
     
     override func numberOfSections(in tableView: UITableView) -> Int {
         // #warning Incomplete implementation, return the number of sections
-        return 1
+        return 3
     }
     
     override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         // #warning Incomplete implementation, return the number of rows
-        return dataModel?.formats?.count ?? -1 + 1
+        switch section {
+        case 0:
+           return 1
+        case 1:
+            return 1
+        default:
+           return items.count
+        }
     }
     
     
@@ -48,26 +62,29 @@ class TableViewController: UITableViewController {
         
         let cell = tableView.dequeueReusableCell(withIdentifier: "cell2", for: indexPath)
    
-        if indexPath.row == 0 {
+        switch indexPath.section {
+        case 0:
             cell.textLabel?.numberOfLines = 1
             cell.textLabel?.text = "Use VPN for YouTube Download"
             cell.textLabel?.textColor = .systemRed
-        } else if indexPath.row == 1 {
-                 cell.textLabel?.numberOfLines = 2
-                   cell.textLabel?.text = dataModel?.title ?? ""
-            cell.textLabel?.textColor = ColorCompatibility.label
-        } else {
-        let fileSize = dataModel?.formats?[indexPath.row - 1].filesize
+        case 1:
+            cell.textLabel?.numberOfLines = 2
+              cell.textLabel?.text = dataModel?.title ?? ""
+       cell.textLabel?.textColor = ColorCompatibility.label
+        default:
+            let fileSize = items[indexPath.row].filesize
         let readableFileSize = Units(bytes: fileSize ?? 0).getReadableUnit()
         print(readableFileSize)
-        cell.textLabel?.text = "\(dataModel?.formats?[indexPath.row - 1].format ?? "") - \(readableFileSize) - \(dataModel?.formats?[indexPath.row - 1].ext ?? "")"
+            cell.textLabel?.text = "\(items[indexPath.row].format ?? "") - \(readableFileSize) - \(items[indexPath.row].ext ?? "")"
             cell.textLabel?.textColor = .systemGreen
-       
-       
-    }
+        }
+  
          cell.textLabel?.textAlignment = .center
+        
+
         // Configure the cell...
                return cell
+ 
     }
     
 
@@ -75,9 +92,9 @@ class TableViewController: UITableViewController {
     
     override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         if indexPath.row >= 2 {
-            if let url = dataModel?.formats?[indexPath.row - 1].url {
+            if let url = items[indexPath.row - 1].url {
             let link:[String: String] = ["link": url]
-                UserDefaults.standard.set(dataModel?.formats?[indexPath.row - 1].ext, forKey: url)
+                UserDefaults.standard.set(items[indexPath.row - 1].ext, forKey: url)
         NotificationCenter.default.post(name: NSNotification.Name(rawValue: "youtube"), object: nil, userInfo: link)
             } }
         tableView.deselectRow(at: indexPath, animated: true)

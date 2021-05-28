@@ -101,6 +101,7 @@
             
         }
         func cancel() {
+            downloadSession.invalidateAndCancel()
             downloadTask?.cancel()
             downloadSession.invalidateAndCancel()
             self.state = .normal
@@ -156,11 +157,10 @@
                     }
                     catch {
                         if let error = error as? NSError {
-                            let savedURL = documentsURL.appendingPathComponent(task.originalRequest?.url?.lastPathComponent ?? "")
                                                                                
                             SCLAlertView().showError("Error \(error.code)", subTitle: error.localizedDescription)
-                            try! FileManager.default.removeItem(at: savedURL.appendingPathExtension("downloading"))
-                        
+                            self.state = .done
+                            self.delegate?.stateDidChange(state: state)
                     }
                     }
                 }

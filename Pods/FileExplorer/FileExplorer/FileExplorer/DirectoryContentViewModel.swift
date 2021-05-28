@@ -151,10 +151,6 @@ final class DirectoryContentViewModel {
         return !fileService.isDeletionInProgress && selectedItemsAreAllowedToBeSelected && numberOfSelectedItemsIsAllowed
     }
 
-    var selectActionTitle: String {
-        return NSLocalizedString("Choose", comment: "")
-    }
-
     private var selectedItems = Items()
     private var allItems: Items
     private var itemsToDisplay: Items
