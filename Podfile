@@ -17,5 +17,6 @@ pod 'FileExplorer', :git => 'https://github.com/mahadshahib/FileExplorer.git'
 pod 'SibcheStoreKit'
 pod 'Parse'
 
+
 end
 

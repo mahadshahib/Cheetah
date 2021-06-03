@@ -23,6 +23,7 @@
 		0C8A27E923BCED0300D72407 /* Units.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C8A27E823BCED0300D72407 /* Units.swift */; };
 		0C9E47532111ED9F002CECF8 /* myTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C9E47512111ED9F002CECF8 /* myTableViewCell.swift */; };
 		0C9E47542111ED9F002CECF8 /* myTableViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 0C9E47522111ED9F002CECF8 /* myTableViewCell.xib */; };
+		0CA75FDD2662B21000A721DB /* DownloadModel.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 0CA75FDB2662B20F00A721DB /* DownloadModel.xcdatamodeld */; };
 		0CB05352255709BA00C9CB48 /* SoundPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CB05351255709BA00C9CB48 /* SoundPlayer.swift */; };
 		0CB0536425570C1100C9CB48 /* IRANSansMobile_Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0CB0535725570C1100C9CB48 /* IRANSansMobile_Black.ttf */; };
 		0CB0536525570C1100C9CB48 /* IRANSansMobile_Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0CB0535825570C1100C9CB48 /* IRANSansMobile_Medium.ttf */; };
@@ -41,6 +42,7 @@
 		0CB13AAA21A4A4F0000CE94B /* YoutubeTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CB13AA921A4A4F0000CE94B /* YoutubeTableViewController.swift */; };
 		0CBBD09F217C8B8700D969F7 /* ExtractTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CBBD09E217C8B8700D969F7 /* ExtractTableViewController.swift */; };
 		0CBBD0A1217CE6D500D969F7 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0CBBD0A0217CE6D400D969F7 /* Assets.xcassets */; };
+		0CBC30172666D4D300321D26 /* NetworkManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CBC30162666D4D300321D26 /* NetworkManager.swift */; };
 		0CC5079B2130250A00593656 /* PurchaseViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CC5079A2130250A00593656 /* PurchaseViewController.swift */; };
 		0CD41E7B24A2A10A0023F12B /* InstaService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CD41E7A24A2A10A0023F12B /* InstaService.swift */; };
 		0CD41E7D24A2A38E0023F12B /* Post.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CD41E7C24A2A38D0023F12B /* Post.swift */; };
@@ -72,6 +74,7 @@
 		0C8A27E823BCED0300D72407 /* Units.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Units.swift; sourceTree = "<group>"; };
 		0C9E47512111ED9F002CECF8 /* myTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = myTableViewCell.swift; sourceTree = "<group>"; };
 		0C9E47522111ED9F002CECF8 /* myTableViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = myTableViewCell.xib; sourceTree = "<group>"; };
+		0CA75FDC2662B21000A721DB /* DownloadModel.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = DownloadModel.xcdatamodel; sourceTree = "<group>"; };
 		0CB05351255709BA00C9CB48 /* SoundPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundPlayer.swift; sourceTree = "<group>"; };
 		0CB0535725570C1100C9CB48 /* IRANSansMobile_Black.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = IRANSansMobile_Black.ttf; sourceTree = "<group>"; };
 		0CB0535825570C1100C9CB48 /* IRANSansMobile_Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = IRANSansMobile_Medium.ttf; sourceTree = "<group>"; };
@@ -90,6 +93,7 @@
 		0CB13AA921A4A4F0000CE94B /* YoutubeTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YoutubeTableViewController.swift; sourceTree = "<group>"; };
 		0CBBD09E217C8B8700D969F7 /* ExtractTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtractTableViewController.swift; sourceTree = "<group>"; };
 		0CBBD0A0217CE6D400D969F7 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		0CBC30162666D4D300321D26 /* NetworkManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkManager.swift; sourceTree = "<group>"; };
 		0CC5079A2130250A00593656 /* PurchaseViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurchaseViewController.swift; sourceTree = "<group>"; };
 		0CD41E7A24A2A10A0023F12B /* InstaService.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = InstaService.swift; sourceTree = "<group>"; };
 		0CD41E7C24A2A38D0023F12B /* Post.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Post.swift; sourceTree = "<group>"; };
@@ -136,41 +140,75 @@
 		0C1E2AB821110AD000A54CCA /* Cheetah */ = {
 			isa = PBXGroup;
 			children = (
+				0CA75FD826610D0600A721DB /* Helpers */,
+				0CA75FD726610CFD00A721DB /* Controllers */,
+				0CA75FD626610CF400A721DB /* Views */,
+				0CA75FD426610CDB00A721DB /* Models */,
 				0C16986F212B503F0080DF90 /* Cheetah.entitlements */,
-				0C1E2AB921110AD000A54CCA /* AppDelegate.swift */,
-				0CB05351255709BA00C9CB48 /* SoundPlayer.swift */,
-				0C1E2ABB21110AD000A54CCA /* ViewController.swift */,
-				0CF668162517BAF400DF7F9A /* Manager.swift */,
-				0CD41E7C24A2A38D0023F12B /* Post.swift */,
-				0CD41E7E24A2A3A40023F12B /* User.swift */,
-				0CFEB56F264187F300E8A973 /* CookieManager.swift */,
-				0C01625F212348BD00927724 /* SettingViewController.swift */,
-				0CC5079A2130250A00593656 /* PurchaseViewController.swift */,
-				0CD41E8024A2A5A70023F12B /* Helper.swift */,
-				0CBBD09E217C8B8700D969F7 /* ExtractTableViewController.swift */,
-				0C154D7C236EFF2A0027E623 /* RJWebKitViewController.swift */,
-				0CB13AA921A4A4F0000CE94B /* YoutubeTableViewController.swift */,
-				0C3DE5CA24B3ACFF00A2FEEC /* YoutubeJSONModel.swift */,
-				0C1B020D213A286600C7628C /* BWWalkthroughPageViewController.swift */,
-				0CD41E7A24A2A10A0023F12B /* InstaService.swift */,
-				0C8A27E823BCED0300D72407 /* Units.swift */,
-				0C1B020E213A286600C7628C /* BWWalkthroughViewController.swift */,
-				0C154D7F236F10060027E623 /* MetaData.swift */,
-				0C56150522C3A78000325449 /* ProgressBar.swift */,
 				0C63A24C212DA8DB0094B062 /* 20.mp3 */,
-				0CB0535525570C1100C9CB48 /* Fonts */,
-				0C1E2ABD21110AD000A54CCA /* Main.storyboard */,
-				0C1E2AC221110AD200A54CCA /* LaunchScreen.storyboard */,
 				0C1E2AC521110AD200A54CCA /* Info.plist */,
 				0CBBD0A0217CE6D400D969F7 /* Assets.xcassets */,
+			);
+			path = Cheetah;
+			sourceTree = "<group>";
+		};
+		0CA75FD426610CDB00A721DB /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				0CB053792557D7FD00C9CB48 /* Colors.swift */,
+				0C2744F825CC8B3800E9D3F1 /* InstagramModel.swift */,
+				0CD41E7C24A2A38D0023F12B /* Post.swift */,
+				0CD41E7E24A2A3A40023F12B /* User.swift */,
+				0C3DE5CA24B3ACFF00A2FEEC /* YoutubeJSONModel.swift */,
+				0C8A27E823BCED0300D72407 /* Units.swift */,
+				0C154D7F236F10060027E623 /* MetaData.swift */,
+				0CA75FDB2662B20F00A721DB /* DownloadModel.xcdatamodeld */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		0CA75FD626610CF400A721DB /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				0C1E2ABD21110AD000A54CCA /* Main.storyboard */,
+				0C1E2AC221110AD200A54CCA /* LaunchScreen.storyboard */,
 				0C9E47512111ED9F002CECF8 /* myTableViewCell.swift */,
 				0C9E47522111ED9F002CECF8 /* myTableViewCell.xib */,
 				0CB053762557BC4900C9CB48 /* CurveView.swift */,
-				0CB053792557D7FD00C9CB48 /* Colors.swift */,
-				0CE6A0202592451300212077 /* KeychainAccess.swift */,
-				0C2744F825CC8B3800E9D3F1 /* InstagramModel.swift */,
+				0CB0535525570C1100C9CB48 /* Fonts */,
+				0C56150522C3A78000325449 /* ProgressBar.swift */,
 			);
-			path = Cheetah;
+			path = Views;
+			sourceTree = "<group>";
+		};
+		0CA75FD726610CFD00A721DB /* Controllers */ = {
+			isa = PBXGroup;
+			children = (
+				0C1E2AB921110AD000A54CCA /* AppDelegate.swift */,
+				0C1E2ABB21110AD000A54CCA /* ViewController.swift */,
+				0C01625F212348BD00927724 /* SettingViewController.swift */,
+				0CC5079A2130250A00593656 /* PurchaseViewController.swift */,
+				0CBBD09E217C8B8700D969F7 /* ExtractTableViewController.swift */,
+				0C154D7C236EFF2A0027E623 /* RJWebKitViewController.swift */,
+				0CB13AA921A4A4F0000CE94B /* YoutubeTableViewController.swift */,
+				0C1B020D213A286600C7628C /* BWWalkthroughPageViewController.swift */,
+				0C1B020E213A286600C7628C /* BWWalkthroughViewController.swift */,
+			);
+			path = Controllers;
+			sourceTree = "<group>";
+		};
+		0CA75FD826610D0600A721DB /* Helpers */ = {
+			isa = PBXGroup;
+			children = (
+				0CE6A0202592451300212077 /* KeychainAccess.swift */,
+				0CB05351255709BA00C9CB48 /* SoundPlayer.swift */,
+				0CF668162517BAF400DF7F9A /* Manager.swift */,
+				0CFEB56F264187F300E8A973 /* CookieManager.swift */,
+				0CD41E8024A2A5A70023F12B /* Helper.swift */,
+				0CD41E7A24A2A10A0023F12B /* InstaService.swift */,
+				0CBC30162666D4D300321D26 /* NetworkManager.swift */,
+			);
+			path = Helpers;
 			sourceTree = "<group>";
 		};
 		0CB0535525570C1100C9CB48 /* Fonts */ = {
@@ -375,12 +413,14 @@
 				0CB05352255709BA00C9CB48 /* SoundPlayer.swift in Sources */,
 				0CE6A0212592451300212077 /* KeychainAccess.swift in Sources */,
 				0CB0537A2557D7FD00C9CB48 /* Colors.swift in Sources */,
+				0CA75FDD2662B21000A721DB /* DownloadModel.xcdatamodeld in Sources */,
 				0C154D7D236EFF2A0027E623 /* RJWebKitViewController.swift in Sources */,
 				0C9E47532111ED9F002CECF8 /* myTableViewCell.swift in Sources */,
 				0C1B0210213A286600C7628C /* BWWalkthroughViewController.swift in Sources */,
 				0C1B020F213A286600C7628C /* BWWalkthroughPageViewController.swift in Sources */,
 				0CD41E7D24A2A38E0023F12B /* Post.swift in Sources */,
 				0CB13AAA21A4A4F0000CE94B /* YoutubeTableViewController.swift in Sources */,
+				0CBC30172666D4D300321D26 /* NetworkManager.swift in Sources */,
 				0C56150622C3A78000325449 /* ProgressBar.swift in Sources */,
 				0C154D81236F10060027E623 /* MetaData.swift in Sources */,
 				0CC5079B2130250A00593656 /* PurchaseViewController.swift in Sources */,
@@ -597,6 +637,19 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCVersionGroup section */
+		0CA75FDB2662B20F00A721DB /* DownloadModel.xcdatamodeld */ = {
+			isa = XCVersionGroup;
+			children = (
+				0CA75FDC2662B21000A721DB /* DownloadModel.xcdatamodel */,
+			);
+			currentVersion = 0CA75FDC2662B21000A721DB /* DownloadModel.xcdatamodel */;
+			path = DownloadModel.xcdatamodeld;
+			sourceTree = "<group>";
+			versionGroupType = wrapper.xcdatamodel;
+		};
+/* End XCVersionGroup section */
 	};
 	rootObject = 0C1E2AAE21110AD000A54CCA /* Project object */;
 }
