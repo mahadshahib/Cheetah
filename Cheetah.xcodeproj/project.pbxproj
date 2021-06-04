@@ -24,6 +24,7 @@
 		0C9E47532111ED9F002CECF8 /* myTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C9E47512111ED9F002CECF8 /* myTableViewCell.swift */; };
 		0C9E47542111ED9F002CECF8 /* myTableViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 0C9E47522111ED9F002CECF8 /* myTableViewCell.xib */; };
 		0CA75FDD2662B21000A721DB /* DownloadModel.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 0CA75FDB2662B20F00A721DB /* DownloadModel.xcdatamodeld */; };
+		0CAF73E1266A9B4C004EF4D9 /* CoreDataManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CAF73E0266A9B4C004EF4D9 /* CoreDataManager.swift */; };
 		0CB05352255709BA00C9CB48 /* SoundPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CB05351255709BA00C9CB48 /* SoundPlayer.swift */; };
 		0CB0536425570C1100C9CB48 /* IRANSansMobile_Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0CB0535725570C1100C9CB48 /* IRANSansMobile_Black.ttf */; };
 		0CB0536525570C1100C9CB48 /* IRANSansMobile_Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0CB0535825570C1100C9CB48 /* IRANSansMobile_Medium.ttf */; };
@@ -49,7 +50,6 @@
 		0CD41E7F24A2A3A40023F12B /* User.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CD41E7E24A2A3A40023F12B /* User.swift */; };
 		0CD41E8124A2A5A70023F12B /* Helper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CD41E8024A2A5A70023F12B /* Helper.swift */; };
 		0CE6A0212592451300212077 /* KeychainAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CE6A0202592451300212077 /* KeychainAccess.swift */; };
-		0CF668172517BAF400DF7F9A /* Manager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CF668162517BAF400DF7F9A /* Manager.swift */; };
 		0CFEB570264187F300E8A973 /* CookieManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CFEB56F264187F300E8A973 /* CookieManager.swift */; };
 		B053B02CCD46ADE8F6F9C5AE /* Pods_Cheetah.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5DBF0B096F7ABED8D6265197 /* Pods_Cheetah.framework */; };
 /* End PBXBuildFile section */
@@ -75,6 +75,7 @@
 		0C9E47512111ED9F002CECF8 /* myTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = myTableViewCell.swift; sourceTree = "<group>"; };
 		0C9E47522111ED9F002CECF8 /* myTableViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = myTableViewCell.xib; sourceTree = "<group>"; };
 		0CA75FDC2662B21000A721DB /* DownloadModel.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = DownloadModel.xcdatamodel; sourceTree = "<group>"; };
+		0CAF73E0266A9B4C004EF4D9 /* CoreDataManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreDataManager.swift; sourceTree = "<group>"; };
 		0CB05351255709BA00C9CB48 /* SoundPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundPlayer.swift; sourceTree = "<group>"; };
 		0CB0535725570C1100C9CB48 /* IRANSansMobile_Black.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = IRANSansMobile_Black.ttf; sourceTree = "<group>"; };
 		0CB0535825570C1100C9CB48 /* IRANSansMobile_Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = IRANSansMobile_Medium.ttf; sourceTree = "<group>"; };
@@ -100,7 +101,6 @@
 		0CD41E7E24A2A3A40023F12B /* User.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = User.swift; sourceTree = "<group>"; };
 		0CD41E8024A2A5A70023F12B /* Helper.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Helper.swift; sourceTree = "<group>"; };
 		0CE6A0202592451300212077 /* KeychainAccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainAccess.swift; sourceTree = "<group>"; };
-		0CF668162517BAF400DF7F9A /* Manager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Manager.swift; sourceTree = "<group>"; };
 		0CFEB56F264187F300E8A973 /* CookieManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CookieManager.swift; sourceTree = "<group>"; };
 		3E9AA6E313981EA8110D1408 /* Pods-Cheetah.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Cheetah.debug.xcconfig"; path = "Pods/Target Support Files/Pods-Cheetah/Pods-Cheetah.debug.xcconfig"; sourceTree = "<group>"; };
 		5DBF0B096F7ABED8D6265197 /* Pods_Cheetah.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Cheetah.framework; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -202,11 +202,11 @@
 			children = (
 				0CE6A0202592451300212077 /* KeychainAccess.swift */,
 				0CB05351255709BA00C9CB48 /* SoundPlayer.swift */,
-				0CF668162517BAF400DF7F9A /* Manager.swift */,
 				0CFEB56F264187F300E8A973 /* CookieManager.swift */,
 				0CD41E8024A2A5A70023F12B /* Helper.swift */,
 				0CD41E7A24A2A10A0023F12B /* InstaService.swift */,
 				0CBC30162666D4D300321D26 /* NetworkManager.swift */,
+				0CAF73E0266A9B4C004EF4D9 /* CoreDataManager.swift */,
 			);
 			path = Helpers;
 			sourceTree = "<group>";
@@ -403,7 +403,6 @@
 				0CBBD09F217C8B8700D969F7 /* ExtractTableViewController.swift in Sources */,
 				0CB053772557BC4A00C9CB48 /* CurveView.swift in Sources */,
 				0C3DE5CB24B3ACFF00A2FEEC /* YoutubeJSONModel.swift in Sources */,
-				0CF668172517BAF400DF7F9A /* Manager.swift in Sources */,
 				0CD41E8124A2A5A70023F12B /* Helper.swift in Sources */,
 				0CB0536A25570C1100C9CB48 /* Fonts.swift in Sources */,
 				0C1E2ABA21110AD000A54CCA /* AppDelegate.swift in Sources */,
@@ -423,6 +422,7 @@
 				0CBC30172666D4D300321D26 /* NetworkManager.swift in Sources */,
 				0C56150622C3A78000325449 /* ProgressBar.swift in Sources */,
 				0C154D81236F10060027E623 /* MetaData.swift in Sources */,
+				0CAF73E1266A9B4C004EF4D9 /* CoreDataManager.swift in Sources */,
 				0CC5079B2130250A00593656 /* PurchaseViewController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

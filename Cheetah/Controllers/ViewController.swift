@@ -28,7 +28,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     let options: UNAuthorizationOptions = [.alert, .sound]
     let filemanager = FileManager.default
     var downloadList: [NSManagedObject] = []
-    
+    let core = CoreDataStack()
     
     
     // Outlets
@@ -116,18 +116,14 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
 
 // MARK: - CoreData
     func fetchData() {
-        //1
-        guard let appDelegate =
-          UIApplication.shared.delegate as? AppDelegate else {
-            return
-        }
+     
         
-        let managedContext =
-          appDelegate.persistentContainer.viewContext
+        let managedContext =  core.managedContext
+          
         
         //2
         let fetchRequest =
-          NSFetchRequest<NSManagedObject>(entityName: "Download")
+          NSFetchRequest<NSManagedObject>(entityName: "DL")
         
         //3
         do {
@@ -138,18 +134,14 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         }
     }
     func saveData(url:String) {
-        guard let appDelegate =
-          UIApplication.shared.delegate as? AppDelegate else {
-          return
-        }
+       
         
         // 1
-        let managedContext =
-          appDelegate.persistentContainer.viewContext
+        let managedContext = core.managedContext
         
         // 2
         let entity =
-          NSEntityDescription.entity(forEntityName: "Download",
+          NSEntityDescription.entity(forEntityName: "DL",
                                      in: managedContext)!
         
         let sandboxDownload = NSManagedObject(entity: entity,
@@ -158,18 +150,21 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         // 3
         let remoteUrl = URL(string: url)!
         let mimeType = remoteUrl.pathExtension
-        
+        let resumeDataUrl = "\(remoteUrl.lastPathComponent).cheetah"
+        FileManager.default.createFile(atPath: FileManager.default.DocumentDir().appendingPathComponent(resumeDataUrl).path, contents: nil, attributes: nil)
         sandboxDownload.setValue(remoteUrl.absoluteString, forKey: "remoteUrl")
-        
+        sandboxDownload.setValue(resumeDataUrl, forKey: "resumeData")
         sandboxDownload.setValue(mimeType, forKey: "mimeType")
         sandboxDownload.setValue(remoteUrl.lastPathComponent, forKey: "name")
         sandboxDownload.setValue(0, forKey: "size")
-        sandboxDownload.setValue(0, forKey: "localFizeSize")
+        sandboxDownload.setValue(0, forKey: "localFileSize")
         
         // 4
         do {
           try managedContext.save()
           downloadList.append(sandboxDownload)
+            ProgressHUD.dismiss()
+            fetchData()
         } catch let error as NSError {
           print("Could not save. \(error), \(error.userInfo)")
         }
@@ -246,14 +241,15 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         if let url = URL(string: downloadList[indexPath.row].value(forKey: "remoteUrl") as! String) {
-            DownloadManager.shared.dataTask(with: url) { data, response, error in
+            print("oj")
+            DownloadManager.shared.createTaskResume(remoteURL: url)
         
         }
         tableView.deselectRow(at: indexPath, animated: true)
     
     }
 
-    }
+    
     func tableView(_ tableView: UITableView, canMoveRowAt indexPath: IndexPath) -> Bool {
         return true
     }
@@ -710,4 +706,11 @@ extension ViewController : UIPopoverPresentationControllerDelegate {
             }
             
         }
+}
+
+extension FileManager {
+    func DocumentDir() -> URL {
+        return  FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first!
+
+    }
 }

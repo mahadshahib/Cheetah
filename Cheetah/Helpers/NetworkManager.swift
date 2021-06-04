@@ -12,38 +12,55 @@ import CoreData
 class DownloadManager : NSObject , URLSessionDataDelegate , URLSessionDelegate  {
     
     static let shared = DownloadManager()
-    let session = URLSession(configuration: .default)
+    private var session: URLSession!
+    let core = CoreDataStack()
+    private override init() {
+               super.init()
+               
+               let configuration = URLSessionConfiguration.default
+        let queue = OperationQueue()
+        queue.maxConcurrentOperationCount = 10
+        session = URLSession(configuration: configuration, delegate: self, delegateQueue: queue)
+           }
     
     func createTaskResume(remoteURL: URL? = nil) {
         if let remoteURL = remoteURL {
-            // Write the current data to the temp file as it gets downloaded
-            guard let appDelegate =
-                    UIApplication.shared.delegate as? AppDelegate else {
-                return
-            }
+  
             
-            let managedContext =
-                appDelegate.persistentContainer.viewContext
+            let managedContext = core.managedContext
             
             //2
             let fetchRequest =
-                NSFetchRequest<NSManagedObject>(entityName: "Download")
+                NSFetchRequest<NSManagedObject>(entityName: "DL")
             
             //3
             do {
+                
+                
+                
+                
                 let list = try managedContext.fetch(fetchRequest)
                 if let object = list.filter({ $0.value(forKey: "remoteUrl") as! String == remoteURL.absoluteString }).first {
                     let dataPath = object.value(forKey: "resumeData") as! String
-                    let count  = try FileManager.default.attributesOfItem(atPath: dataPath)[.size]
+                    let count  = try FileManager.default.attributesOfItem(atPath: FileManager.default.DocumentDir().appendingPathComponent(dataPath).path)[.size]
+                    print(count as! Int)
                     var request = URLRequest(url: remoteURL)
-                    request.setValue("bytes=\(count)-", forHTTPHeaderField: "Range")
-                    session.dataTask(with: request).resume()
+                    if count as! Int == 0 {
+                        session.dataTask(with: request).resume()
+                    } else {
+                        request.setValue("bytes=\(count ?? 0)-", forHTTPHeaderField: "Range")
+                        session.dataTask(with: request).resume()
+                    }
+                
                     
-                    
-                } else {
-                    let request = URLRequest(url: remoteURL)
-                    session.dataTask(with: request).resume()
                 }
+                    
+                
+                
+                
+                
+                
+                
                 
             } catch let error as NSError {
                 print("Could not fetch. \(error), \(error.userInfo)")
@@ -53,28 +70,12 @@ class DownloadManager : NSObject , URLSessionDataDelegate , URLSessionDelegate  
     }
     
     func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive data: Data) {
+       
         let url = dataTask.originalRequest?.url
-        
-        guard let appDelegate =
-                UIApplication.shared.delegate as? AppDelegate else {
-            return
-        }
-        
-        let managedContext =
-            appDelegate.persistentContainer.viewContext
-        
-        //2
-        let fetchRequest =
-            NSFetchRequest<NSManagedObject>(entityName: "Download")
-        
-        //3
-        do {
-            let list = try managedContext.fetch(fetchRequest)
-            if let object = list.filter({ $0.value(forKey: "remoteUrl") as! String == url!.absoluteString }).first {
-                
-                if FileManager.default.fileExists(atPath: object.value(forKey: "resumeData") as! String) {
-                    let err:NSError?
-                    if let fileHandle = try? FileHandle(forUpdating: URL(string: object.value(forKey: "resumeData") as! String)! ) {
+        let resumeDataUrl  = FileManager.default.DocumentDir().appendingPathComponent(url!.lastPathComponent).appendingPathExtension("cheetah")
+            if FileManager.default.fileExists(atPath: resumeDataUrl.path) {
+                let _:NSError?
+                if let fileHandle =  FileHandle(forUpdatingAtPath: resumeDataUrl.path ) {
                         fileHandle.seekToEndOfFile()
                         fileHandle.write(data)
                         fileHandle.closeFile()
@@ -82,20 +83,9 @@ class DownloadManager : NSObject , URLSessionDataDelegate , URLSessionDelegate  
                     else {
                         print("Can't open fileHandle ")
                     }
-                }
-                
-                
             }
-        } catch {
-            
-        }
-        
-        
-        
-        
-        
-        
     }
+    
     
     
     
