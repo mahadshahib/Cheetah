@@ -26,6 +26,7 @@
 		0CA75FDD2662B21000A721DB /* DownloadModel.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 0CA75FDB2662B20F00A721DB /* DownloadModel.xcdatamodeld */; };
 		0CAF73E1266A9B4C004EF4D9 /* CoreDataManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CAF73E0266A9B4C004EF4D9 /* CoreDataManager.swift */; };
 		0CAF73E3266B7BCB004EF4D9 /* Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CAF73E2266B7BCB004EF4D9 /* Extensions.swift */; };
+		0CAF73E5266CF1B7004EF4D9 /* CellGradientView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CAF73E4266CF1B7004EF4D9 /* CellGradientView.swift */; };
 		0CB05352255709BA00C9CB48 /* SoundPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CB05351255709BA00C9CB48 /* SoundPlayer.swift */; };
 		0CB0536425570C1100C9CB48 /* IRANSansMobile_Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0CB0535725570C1100C9CB48 /* IRANSansMobile_Black.ttf */; };
 		0CB0536525570C1100C9CB48 /* IRANSansMobile_Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0CB0535825570C1100C9CB48 /* IRANSansMobile_Medium.ttf */; };
@@ -78,6 +79,7 @@
 		0CA75FDC2662B21000A721DB /* DownloadModel.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = DownloadModel.xcdatamodel; sourceTree = "<group>"; };
 		0CAF73E0266A9B4C004EF4D9 /* CoreDataManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreDataManager.swift; sourceTree = "<group>"; };
 		0CAF73E2266B7BCB004EF4D9 /* Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Extensions.swift; sourceTree = "<group>"; };
+		0CAF73E4266CF1B7004EF4D9 /* CellGradientView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CellGradientView.swift; sourceTree = "<group>"; };
 		0CB05351255709BA00C9CB48 /* SoundPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundPlayer.swift; sourceTree = "<group>"; };
 		0CB0535725570C1100C9CB48 /* IRANSansMobile_Black.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = IRANSansMobile_Black.ttf; sourceTree = "<group>"; };
 		0CB0535825570C1100C9CB48 /* IRANSansMobile_Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = IRANSansMobile_Medium.ttf; sourceTree = "<group>"; };
@@ -177,8 +179,9 @@
 				0C9E47512111ED9F002CECF8 /* myTableViewCell.swift */,
 				0C9E47522111ED9F002CECF8 /* myTableViewCell.xib */,
 				0CB053762557BC4900C9CB48 /* CurveView.swift */,
-				0CB0535525570C1100C9CB48 /* Fonts */,
 				0C56150522C3A78000325449 /* ProgressBar.swift */,
+				0CAF73E4266CF1B7004EF4D9 /* CellGradientView.swift */,
+				0CB0535525570C1100C9CB48 /* Fonts */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -423,6 +426,7 @@
 				0C1B020F213A286600C7628C /* BWWalkthroughPageViewController.swift in Sources */,
 				0CD41E7D24A2A38E0023F12B /* Post.swift in Sources */,
 				0CB13AAA21A4A4F0000CE94B /* YoutubeTableViewController.swift in Sources */,
+				0CAF73E5266CF1B7004EF4D9 /* CellGradientView.swift in Sources */,
 				0CBC30172666D4D300321D26 /* NetworkManager.swift in Sources */,
 				0C56150622C3A78000325449 /* ProgressBar.swift in Sources */,
 				0C154D81236F10060027E623 /* MetaData.swift in Sources */,

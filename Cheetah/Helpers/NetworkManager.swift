@@ -31,6 +31,28 @@ class DownloadManager : NSObject , URLSessionDataDelegate , URLSessionDelegate  
             }
         }
     }
+    func handleDelete(remoteURL: URL) {
+        session.getAllTasks { [self] tasks in
+            if let task = tasks.filter({ $0.originalRequest?.url == remoteURL }).first {
+                task.cancel()
+            }
+        }
+        do {
+            let managedContext = core.objectContext
+            let fetchRequest = NSFetchRequest<NSManagedObject>(entityName: "DL")
+            let list = try managedContext.fetch(fetchRequest)
+            if let object = list.filter({ $0.value(forKey: "remoteUrl") as? String == remoteURL.absoluteString }).first {
+                try FileManager.default.removeItem(at: FileManager.default.DownloadDir().appendingPathComponent(object.value(forKey: "resumeData") as! String))
+                
+                managedContext.delete(object)
+                try managedContext.save()
+            }
+            
+        } catch {
+            print(error.localizedDescription)
+        }
+    }
+    
     
     func createTaskResume(remoteURL: URL? = nil) {
         if let remoteURL = remoteURL {
@@ -137,58 +159,58 @@ class DownloadManager : NSObject , URLSessionDataDelegate , URLSessionDelegate  
         let fetchRequest = NSFetchRequest<NSManagedObject>(entityName: "DL")
         let list = try! managedContext.fetch(fetchRequest)
         if let object = list.filter({ $0.value(forKey: "remoteUrl") as? String == task.originalRequest?.url?.absoluteString }).first {
-        do {
-            
+            do {
+                
                 if let error = error as? NSError {
-                object.setValue(false, forKey: "isDownloading")
-                object.setValue("Download Paused", forKey: "time")
-                object.setValue(0, forKey: "speed")
-                
-                try managedContext.save()
-                
-                
+                    object.setValue(false, forKey: "isDownloading")
+                    object.setValue(error.localizedDescription, forKey: "time")
+                    object.setValue(0, forKey: "speed")
+                    
+                    try managedContext.save()
+                    
+                    
                 } else {
-                
-                let dataPath = object.value(forKey: "resumeData") as! String
-                
-                let resumeDataUrl  = FileManager.default.DownloadDir().appendingPathComponent(dataPath)
-                if FileManager.default.fileExists(atPath: resumeDataUrl.path) {
-                    let finalPath = resumeDataUrl.deletingPathExtension().lastPathComponent
-                    try FileManager.default.moveItem(at: resumeDataUrl, to: FileManager.default.DocumentDir().appendingPathComponent(task.response?.suggestedFilename ?? finalPath))
-       
-                    managedContext.delete(object)
-                    try managedContext.save()
+                    
+                    let dataPath = object.value(forKey: "resumeData") as! String
+                    
+                    let resumeDataUrl  = FileManager.default.DownloadDir().appendingPathComponent(dataPath)
+                    if FileManager.default.fileExists(atPath: resumeDataUrl.path) {
+                        let finalPath = resumeDataUrl.deletingPathExtension().lastPathComponent
+                        try FileManager.default.moveItem(at: resumeDataUrl, to: FileManager.default.DocumentDir().appendingPathComponent(task.response?.suggestedFilename ?? finalPath))
+                        
+                        managedContext.delete(object)
+                        try managedContext.save()
+                    }
+                    
                 }
                 
-                }
-   
-            
-            
-        }
-        catch {
-            let error = error as! NSError
-            print(error.code)
-            switch error.code {
-            case 516: //FileAlreadyExist
-                let dataPath = object.value(forKey: "resumeData") as! String
                 
-                let resumeDataUrl  = FileManager.default.DownloadDir().appendingPathComponent(dataPath)
-                if FileManager.default.fileExists(atPath: resumeDataUrl.path) {
-                    do {
-                    let finalPath = resumeDataUrl.deletingPathExtension().lastPathComponent
-                        let name = "\(arc4random())\(task.response?.suggestedFilename ?? finalPath)"
-                    try FileManager.default.moveItem(at: resumeDataUrl, to: FileManager.default.DocumentDir().appendingPathComponent(name))
-       
-                    managedContext.delete(object)
-                    try managedContext.save()
-                    } catch {}
-                }
                 
-            default:
-                print(error.localizedDescription)
             }
-        }
-        
+            catch {
+                let error = error as! NSError
+                print(error.code)
+                switch error.code {
+                case 516: //FileAlreadyExist
+                    let dataPath = object.value(forKey: "resumeData") as! String
+                    
+                    let resumeDataUrl  = FileManager.default.DownloadDir().appendingPathComponent(dataPath)
+                    if FileManager.default.fileExists(atPath: resumeDataUrl.path) {
+                        do {
+                            let finalPath = resumeDataUrl.deletingPathExtension().lastPathComponent
+                            let name = "\(arc4random())\(task.response?.suggestedFilename ?? finalPath)"
+                            try FileManager.default.moveItem(at: resumeDataUrl, to: FileManager.default.DocumentDir().appendingPathComponent(name))
+                            
+                            managedContext.delete(object)
+                            try managedContext.save()
+                        } catch {}
+                    }
+                    
+                default:
+                    print(error.localizedDescription)
+                }
+            }
+            
         }
         
     }

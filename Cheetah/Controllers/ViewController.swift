@@ -33,25 +33,14 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     
     // Outlets
     @IBOutlet weak var stateLabel: UILabel!
-    @IBOutlet weak var progressLabel: UILabel!
-    @IBOutlet weak var pauseButton: UIButton!
-    @IBOutlet weak var startButton: UIButton!
-    @IBOutlet weak var secondView: UIView!
     @IBOutlet weak var downloadTableView: UITableView!
-    @IBOutlet weak var topRectangle: UIImageView!
-    @IBOutlet weak var sButton: UIButton!
-    @IBOutlet weak var fButton: UIButton!
-    @IBOutlet weak var aButton: UIButton!
-    @IBOutlet weak var tButton: UIButton!
-    
     @IBOutlet weak var topView: CurveView!
-    @IBOutlet weak var tabBarStack: UIStackView!
+
     
     // MARK: - Life Cycle
     override func viewDidAppear(_ animated: Bool) {
         downloadTableView.reloadData()
         downloadTableView.layoutIfNeeded()
-        tabBarStack.addBackground()
         isAppAlreadyLaunchedOnce()
     }
     //TODO RJlist tableview reload
@@ -95,7 +84,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         coreDataNotificationSetup()
         fetchData()
         
-        topView.heightAnchor.constraint(equalTo: self.view.heightAnchor, multiplier: 0.20).isActive = true
+    
        
         NotificationCenter.default.addObserver(self, selector: #selector(youtubeList), name: NSNotification.Name(rawValue: "youtube"), object: nil)
         NotificationCenter.default.addObserver(self,selector: #selector(self.mlinkCame),name: NSNotification.Name(rawValue: "reload"),object: nil)
@@ -200,6 +189,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let download = downloadList[indexPath.row]
         let cell =  downloadTableView.dequeueReusableCell(withIdentifier: "cell", for: indexPath) as! myTableViewCell
+        cell.delegate = self
         cell.backgroundColor = downloadTableView.backgroundColor
         cell.nameLabel.text = download.value(forKey: "name") as? String
         let size = Units(bytes: download.value(forKey: "size") as! Int64).getReadableUnit()
@@ -210,8 +200,15 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         cell.sizeLabel.text = "\(remainSize) of \(size)"
         cell.progressLabel.text = speed
         cell.remainLabel.text = remainTime
-        
-        
+        if download.value(forKey: "isDownloading") as! Bool {
+            UIView.animate(withDuration:0.3) {
+        cell.mainView.addProgress(Float(progress/100))
+            }
+        } else {
+            UIView.animate(withDuration:0.3) {
+                cell.mainView.removeGradient()
+            }
+        }
         
         
         switch download.value(forKey: "mimeType") as? String  {
@@ -242,10 +239,18 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     func tableView(_ tableView: UITableView, editActionsForRowAt indexPath: IndexPath, for orientation: SwipeActionsOrientation) -> [SwipeAction]? {
         guard orientation == .right else { return nil }
         
-        let deleteAction = SwipeAction(style: .destructive, title: "Delete") { action, indexPath in
+        let deleteAction = SwipeAction(style: .destructive, title: "Delete") { [self] action, indexPath in
             
-            // handle action by updating model with deletion
-           
+            if let url = URL(string: downloadList[indexPath.row].value(forKey: "remoteUrl") as! String) {
+                DownloadManager.shared.handleDelete(remoteURL: url)
+            }
+            
+        }
+        let copyAction = SwipeAction(style: .default, title: "Copy") { [self] action, indexPath in
+            
+            if let url = URL(string: downloadList[indexPath.row].value(forKey: "remoteUrl") as! String) {
+                UIPasteboard.general.string = url.absoluteString
+            }
             
         }
         
@@ -253,10 +258,13 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         
         deleteAction.backgroundColor = self.view.backgroundColor
         deleteAction.textColor = ColorCompatibility.label
+        copyAction.backgroundColor = self.view.backgroundColor
+        copyAction.textColor = ColorCompatibility.label
         
-        deleteAction.image = UIImage(named: "47-512")
+        deleteAction.image = UIImage(named: "Delete")
+        copyAction.image = UIImage(named: "Copy")
         
-        return [deleteAction]
+        return [deleteAction , copyAction]
     }
     func tableView(_ tableView: UITableView, editActionsOptionsForRowAt indexPath: IndexPath, for orientation: SwipeActionsOrientation) -> SwipeOptions {
         var options = SwipeOptions()
@@ -268,8 +276,12 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         if let url = URL(string: downloadList[indexPath.row].value(forKey: "remoteUrl") as! String) {
             DownloadManager.shared.handleDownload(remoteURL: url)
+            tableView.deselectRow(at: indexPath, animated: true)
+            let cell = downloadTableView.cellForRow(at: indexPath) as! myTableViewCell
+            cell.mainView.addGradient()
+            
         }
-        tableView.deselectRow(at: indexPath, animated: true)
+      
     
     }
 
@@ -502,7 +514,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     }
     func verifyUrl (urlString: String?) -> Bool {
         if let urlString = urlString {
-            if let url = URL(string: urlString) {
+            if URL(string: urlString) != nil {
                  return true
             }
         }
