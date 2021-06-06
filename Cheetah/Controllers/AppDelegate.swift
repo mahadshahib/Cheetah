@@ -28,7 +28,8 @@ let defualts = UserDefaults.standard
     
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         let coreDataManager =  CoreDataStack()
-        print(coreDataManager.managedContext)
+        print(coreDataManager.objectContext)
+        createDownloadDir()
         if #available(iOS 13.0, *) {
             window?.overrideUserInterfaceStyle = UserDefaults.standard.theme.userInterfaceStyle
         }
@@ -117,6 +118,14 @@ let defualts = UserDefaults.standard
     
     
 
+}
+func createDownloadDir() {
+    do {
+        try FileManager.default.createDirectory(at: FileManager.default.DownloadDir(), withIntermediateDirectories: true, attributes: nil)
+        print("succusfully created download directory")
+    } catch  {
+        print("creating downloadDirectry Failed")
+    }
 }
 
 

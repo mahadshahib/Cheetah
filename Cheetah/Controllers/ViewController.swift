@@ -28,8 +28,8 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     let options: UNAuthorizationOptions = [.alert, .sound]
     let filemanager = FileManager.default
     var downloadList: [NSManagedObject] = []
-    let core = CoreDataStack()
-    
+    let core = CoreDataStack.shared
+    var timer : Timer!
     
     // Outlets
     @IBOutlet weak var stateLabel: UILabel!
@@ -91,6 +91,8 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
  
     override func viewDidLoad() {
         super.viewDidLoad()
+        
+        coreDataNotificationSetup()
         fetchData()
         
         topView.heightAnchor.constraint(equalTo: self.view.heightAnchor, multiplier: 0.20).isActive = true
@@ -109,7 +111,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         downloadTableView.register(UINib(nibName: "myTableViewCell", bundle: nil), forCellReuseIdentifier: "cell")
         downloadTableView.topAnchor.constraint(equalTo: topView.bottomAnchor , constant: 40 ).isActive = true
    
-    
+        
         
     }
     
@@ -118,7 +120,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     func fetchData() {
      
         
-        let managedContext =  core.managedContext
+        let managedContext =  core.objectContext
           
         
         //2
@@ -128,7 +130,11 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         //3
         do {
           downloadList = try managedContext.fetch(fetchRequest)
-            downloadTableView.reloadData()
+            DispatchQueue.main.async {
+                
+            
+                self.downloadTableView.reloadData()
+            }
         } catch let error as NSError {
           print("Could not fetch. \(error), \(error.userInfo)")
         }
@@ -137,7 +143,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
        
         
         // 1
-        let managedContext = core.managedContext
+        let managedContext = core.objectContext
         
         // 2
         let entity =
@@ -151,17 +157,16 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         let remoteUrl = URL(string: url)!
         let mimeType = remoteUrl.pathExtension
         let resumeDataUrl = "\(remoteUrl.lastPathComponent).cheetah"
-        FileManager.default.createFile(atPath: FileManager.default.DocumentDir().appendingPathComponent(resumeDataUrl).path, contents: nil, attributes: nil)
+        FileManager.default.createFile(atPath: FileManager.default.DownloadDir().appendingPathComponent(resumeDataUrl).path, contents: nil, attributes: nil)
         sandboxDownload.setValue(remoteUrl.absoluteString, forKey: "remoteUrl")
         sandboxDownload.setValue(resumeDataUrl, forKey: "resumeData")
         sandboxDownload.setValue(mimeType, forKey: "mimeType")
         sandboxDownload.setValue(remoteUrl.lastPathComponent, forKey: "name")
-        sandboxDownload.setValue(0, forKey: "size")
-        sandboxDownload.setValue(0, forKey: "localFileSize")
+
         
         // 4
         do {
-          try managedContext.save()
+            try managedContext.save()
           downloadList.append(sandboxDownload)
             ProgressHUD.dismiss()
             fetchData()
@@ -170,10 +175,21 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         }
     }
    
+
+    // MARK: - core Data Notifications
+    func coreDataNotificationSetup() {
+       // timer = Timer.scheduledTimer(timeInterval: 1, target: self, selector: #selector(timerUpdate), userInfo: nil, repeats: true)
+        let managedObjectContext = core.objectContext
+        let notificationCenter = NotificationCenter.default
+        notificationCenter.addObserver(self, selector: #selector(managedObjectContextObjectsDidChange), name: NSNotification.Name.NSManagedObjectContextObjectsDidChange, object: managedObjectContext)
+                 
+    }
     
+    @objc func managedObjectContextObjectsDidChange(notification: NSNotification) {
+        fetchData()
+    }
     
-    
-    
+
     // MARK: -  TableView Stubs
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         return downloadList.count
@@ -186,8 +202,18 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         let cell =  downloadTableView.dequeueReusableCell(withIdentifier: "cell", for: indexPath) as! myTableViewCell
         cell.backgroundColor = downloadTableView.backgroundColor
         cell.nameLabel.text = download.value(forKey: "name") as? String
+        let size = Units(bytes: download.value(forKey: "size") as! Int64).getReadableUnit()
+        let remainSize = Units(bytes: download.value(forKey: "resumeDataCount") as! Int64).getReadableUnit()
+        let speed = Units(bytes: download.value(forKey: "speed") as! Int64).getReadableUnit()
+        let progress = download.value(forKey: "progress") as! Double
+        let remainTime = download.value(forKey: "time") as! String
+        cell.sizeLabel.text = "\(remainSize) of \(size)"
+        cell.progressLabel.text = speed
+        cell.remainLabel.text = remainTime
         
-    
+        
+        
+        
         switch download.value(forKey: "mimeType") as? String  {
         case "mp3" , "ogg" , "m4a" , "wav":
             cell.typeImage.image = #imageLiteral(resourceName: "sound")
@@ -281,6 +307,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         DispatchQueue.main.async {
             self.present(fileExplorer, animated: true, completion: nil)
         }
+        
         
         
     }
@@ -708,9 +735,4 @@ extension ViewController : UIPopoverPresentationControllerDelegate {
         }
 }
 
-extension FileManager {
-    func DocumentDir() -> URL {
-        return  FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first!
 
-    }
-}

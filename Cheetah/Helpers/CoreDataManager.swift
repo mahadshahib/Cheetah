@@ -29,38 +29,45 @@
 import Foundation
 import CoreData
 
-class CoreDataStack {
-
-  private let modelName: String
-
-  lazy var managedContext: NSManagedObjectContext = {
-    return self.storeContainer.viewContext
-  }()
-
-  init() {
-    self.modelName = "DownloadModel"
-  }
-
-  private lazy var storeContainer: NSPersistentContainer = {
-
-    let container = NSPersistentContainer(name: "DownloadModel")
-    container.loadPersistentStores {
-      (storeDescription, error) in
-      if let error = error as NSError? {
-        print("Unresolved error \(error), \(error.userInfo)")
-      }
+class CoreDataStack: NSObject {
+    let moduleName = "DownloadModel"
+    static let shared = CoreDataStack()
+    func saveToMainContext() { // Just a helper method for removing boilerplate code when you want to save. Remember this will be done on the main thread if called.
+        if objectContext.hasChanges {
+            do {
+                try objectContext.save()
+            } catch {
+                print("Error saving main ManagedObjectContext: \(error)")
+            }
+        }
     }
-    print("core data worked")
-    return container
-  }()
 
-  func saveContext () {
-    guard managedContext.hasChanges else { return }
+    lazy var managedObjectModel: NSManagedObjectModel = {
+        let modelURL = Bundle.main.url(forResource: moduleName, withExtension: "momd")!
+        return NSManagedObjectModel(contentsOf: modelURL)!
+    }()
 
-    do {
-      try managedContext.save()
-    } catch let error as NSError {
-      print("Unresolved error \(error), \(error.userInfo)")
-    }
-  }
+    lazy var applicationDocumentsDirectory: URL = {
+        return FileManager.default.urls(for: .libraryDirectory, in: .userDomainMask).last!
+    }()
+
+    lazy var persistentStoreCoordinator: NSPersistentStoreCoordinator = {
+        let coordinator = NSPersistentStoreCoordinator(managedObjectModel: self.managedObjectModel)
+
+        let persistenStoreURL = self.applicationDocumentsDirectory.appendingPathComponent("\(moduleName).sqlite")
+
+        do {
+            try coordinator.addPersistentStore(ofType: NSSQLiteStoreType, configurationName: nil, at: persistenStoreURL, options: [NSMigratePersistentStoresAutomaticallyOption: true, NSInferMappingModelAutomaticallyOption : true])
+        } catch {
+            fatalError("Persistent Store error: \(error)")
+        }
+        return coordinator
+    }()
+
+    lazy var objectContext: NSManagedObjectContext = {
+        let context = NSManagedObjectContext(concurrencyType: .privateQueueConcurrencyType) // As stated in the documentation change this depending on your need, but i recommend sticking to main thread if possible.
+
+        context.persistentStoreCoordinator = self.persistentStoreCoordinator
+        return context
+    }()
 }
