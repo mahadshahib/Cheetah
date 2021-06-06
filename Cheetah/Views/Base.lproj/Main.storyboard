@@ -6,6 +6,7 @@
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18093"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="collection view cell content view" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <customFonts key="customFonts">
@@ -23,6 +24,137 @@
         </array>
     </customFonts>
     <scenes>
+        <!--Item-->
+        <scene sceneID="OLE-cZ-RVK">
+            <objects>
+                <viewController id="t8b-vt-O5n" customClass="AddLinkViewController" customModule="Cheetah" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="P8I-TF-054">
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="ViR-ju-kIG">
+                                <rect key="frame" x="5" y="54" width="365" height="130"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="130" id="RhS-b3-rql"/>
+                                </constraints>
+                                <collectionViewFlowLayout key="collectionViewLayout" scrollDirection="horizontal" minimumLineSpacing="10" minimumInteritemSpacing="10" id="QCZ-Xx-NvL">
+                                    <size key="itemSize" width="128" height="128"/>
+                                    <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                                    <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                                    <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
+                                </collectionViewFlowLayout>
+                                <cells>
+                                    <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="serviceCell" id="44j-dl-m6u" customClass="ServiceCollectionViewCell" customModule="Cheetah" customModuleProvider="target">
+                                        <rect key="frame" x="0.0" y="1" width="128" height="128"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        <collectionViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" id="GIK-P7-bfo">
+                                            <rect key="frame" x="0.0" y="0.0" width="128" height="128"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="UmY-WK-VPg">
+                                                    <rect key="frame" x="7" y="7" width="114" height="114"/>
+                                                    <subviews>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" text="Youtube" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="2Dg-Hm-O45">
+                                                            <rect key="frame" x="15" y="87" width="84" height="17"/>
+                                                            <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                            <nil key="textColor"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" image="Copy" translatesAutoresizingMaskIntoConstraints="NO" id="MnS-HI-nlI">
+                                                            <rect key="frame" x="5" y="10" width="104" height="69"/>
+                                                        </imageView>
+                                                    </subviews>
+                                                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="trailing" secondItem="MnS-HI-nlI" secondAttribute="trailing" constant="5" id="9zR-5o-lB7"/>
+                                                        <constraint firstAttribute="trailing" secondItem="2Dg-Hm-O45" secondAttribute="trailing" constant="15" id="Dqq-5O-qQX"/>
+                                                        <constraint firstAttribute="bottom" secondItem="2Dg-Hm-O45" secondAttribute="bottom" constant="5" id="OJn-Kc-4ea"/>
+                                                        <constraint firstItem="2Dg-Hm-O45" firstAttribute="top" secondItem="MnS-HI-nlI" secondAttribute="bottom" constant="8" symbolic="YES" id="gvu-Bn-eYA"/>
+                                                        <constraint firstItem="2Dg-Hm-O45" firstAttribute="leading" secondItem="UmY-WK-VPg" secondAttribute="leading" constant="15" id="iNW-Gc-57u"/>
+                                                        <constraint firstItem="MnS-HI-nlI" firstAttribute="top" secondItem="UmY-WK-VPg" secondAttribute="top" constant="5" id="iuq-qn-Dkw"/>
+                                                        <constraint firstItem="MnS-HI-nlI" firstAttribute="leading" secondItem="UmY-WK-VPg" secondAttribute="leading" constant="5" id="wEo-m0-Zbn"/>
+                                                    </constraints>
+                                                </view>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstAttribute="trailing" secondItem="UmY-WK-VPg" secondAttribute="trailing" constant="7" id="TZG-j1-bNL"/>
+                                                <constraint firstAttribute="bottom" secondItem="UmY-WK-VPg" secondAttribute="bottom" constant="7" id="eB8-Qk-uXf"/>
+                                                <constraint firstItem="UmY-WK-VPg" firstAttribute="top" secondItem="GIK-P7-bfo" secondAttribute="top" constant="7" id="l8B-Nr-mLA"/>
+                                                <constraint firstItem="UmY-WK-VPg" firstAttribute="leading" secondItem="GIK-P7-bfo" secondAttribute="leading" constant="7" id="pJk-XN-ItY"/>
+                                            </constraints>
+                                        </collectionViewCellContentView>
+                                        <connections>
+                                            <outlet property="mainVieww" destination="UmY-WK-VPg" id="B4C-YK-VBq"/>
+                                        </connections>
+                                    </collectionViewCell>
+                                </cells>
+                                <connections>
+                                    <outlet property="dataSource" destination="t8b-vt-O5n" id="evf-Wl-Rse"/>
+                                    <outlet property="delegate" destination="t8b-vt-O5n" id="DKo-KN-G1c"/>
+                                </connections>
+                            </collectionView>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="3FH-5G-ESq">
+                                <rect key="frame" x="15" y="259" width="345" height="35"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="35" id="WqC-b0-5Br"/>
+                                </constraints>
+                                <state key="normal" title="Paste and Add"/>
+                                <connections>
+                                    <action selector="pasteButtonTapped:" destination="t8b-vt-O5n" eventType="touchUpInside" id="D4H-KY-H97"/>
+                                </connections>
+                            </button>
+                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Type your link here" minimumFontSize="17" clearButtonMode="whileEditing" translatesAutoresizingMaskIntoConstraints="NO" id="RxH-AV-hQ4">
+                                <rect key="frame" x="15" y="209" width="345" height="35"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="35" id="4Uf-jB-EPl"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                <textInputTraits key="textInputTraits" autocorrectionType="no" spellCheckingType="no" keyboardType="URL" returnKeyType="go" smartDashesType="no" smartInsertDeleteType="no" smartQuotesType="no" textContentType="url"/>
+                                <connections>
+                                    <action selector="textFieldDidEndEditing:" destination="t8b-vt-O5n" eventType="editingDidEnd" id="URn-z6-qi6"/>
+                                </connections>
+                            </textField>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="sl7-Fj-ccB">
+                                <rect key="frame" x="15" y="304" width="345" height="35"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="35" id="MzH-r9-d3E"/>
+                                </constraints>
+                                <state key="normal" title="Add Link"/>
+                                <connections>
+                                    <action selector="addButtonTapped:" destination="t8b-vt-O5n" eventType="touchUpInside" id="seo-XK-XgO"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="NA9-nL-4fl"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="ViR-ju-kIG" firstAttribute="leading" secondItem="NA9-nL-4fl" secondAttribute="leading" constant="5" id="8ZV-4g-CzS"/>
+                            <constraint firstItem="RxH-AV-hQ4" firstAttribute="leading" secondItem="NA9-nL-4fl" secondAttribute="leading" constant="15" id="8xL-Ef-JDa"/>
+                            <constraint firstItem="ViR-ju-kIG" firstAttribute="top" secondItem="NA9-nL-4fl" secondAttribute="top" constant="10" id="MdD-4d-Te1"/>
+                            <constraint firstItem="NA9-nL-4fl" firstAttribute="trailing" secondItem="3FH-5G-ESq" secondAttribute="trailing" constant="15" id="RTP-bh-q91"/>
+                            <constraint firstItem="3FH-5G-ESq" firstAttribute="top" secondItem="RxH-AV-hQ4" secondAttribute="bottom" constant="15" id="Tzs-f5-m6f"/>
+                            <constraint firstItem="3FH-5G-ESq" firstAttribute="leading" secondItem="NA9-nL-4fl" secondAttribute="leading" constant="15" id="ZkA-sw-OBu"/>
+                            <constraint firstItem="RxH-AV-hQ4" firstAttribute="top" secondItem="ViR-ju-kIG" secondAttribute="bottom" constant="25" id="beU-B6-1wm"/>
+                            <constraint firstItem="sl7-Fj-ccB" firstAttribute="top" secondItem="3FH-5G-ESq" secondAttribute="bottom" constant="10" id="fh3-Oy-jTe"/>
+                            <constraint firstItem="NA9-nL-4fl" firstAttribute="trailing" secondItem="ViR-ju-kIG" secondAttribute="trailing" constant="5" id="hKu-W7-CFb"/>
+                            <constraint firstItem="NA9-nL-4fl" firstAttribute="trailing" secondItem="RxH-AV-hQ4" secondAttribute="trailing" constant="15" id="hrZ-Hu-ZGp"/>
+                            <constraint firstItem="NA9-nL-4fl" firstAttribute="trailing" secondItem="sl7-Fj-ccB" secondAttribute="trailing" constant="15" id="sDE-VS-BPD"/>
+                            <constraint firstItem="sl7-Fj-ccB" firstAttribute="leading" secondItem="NA9-nL-4fl" secondAttribute="leading" constant="15" id="u9N-hS-9xS"/>
+                        </constraints>
+                    </view>
+                    <tabBarItem key="tabBarItem" title="Item" id="i8G-F0-lW8"/>
+                    <connections>
+                        <outlet property="addButton" destination="sl7-Fj-ccB" id="vb0-3p-Ur4"/>
+                        <outlet property="collectionView" destination="ViR-ju-kIG" id="7Cu-ME-ECZ"/>
+                        <outlet property="pasteButton" destination="3FH-5G-ESq" id="j74-84-ueq"/>
+                        <outlet property="urlTextField" destination="RxH-AV-hQ4" id="zEN-NP-Tk0"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Kwz-88-R8M" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-79.200000000000003" y="-620.68965517241384"/>
+        </scene>
         <!--Item-->
         <scene sceneID="tne-QT-ifu">
             <objects>
@@ -700,6 +832,7 @@
                     </tabBar>
                     <connections>
                         <segue destination="BYZ-38-t0r" kind="relationship" relationship="viewControllers" id="hoc-pf-FML"/>
+                        <segue destination="t8b-vt-O5n" kind="relationship" relationship="viewControllers" id="ywi-t9-PIO"/>
                     </connections>
                 </tabBarController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="ioI-3J-6eP" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -715,6 +848,7 @@
         <image name="Arrow_Simple_left" width="21" height="38"/>
         <image name="Arrow_simple_rightt" width="21" height="38"/>
         <image name="Close-3" width="32" height="32"/>
+        <image name="Copy" width="40" height="40"/>
         <image name="Group2" width="2219" height="741"/>
         <image name="telegram" width="221" height="50"/>
         <systemColor name="quaternarySystemFillColor">
