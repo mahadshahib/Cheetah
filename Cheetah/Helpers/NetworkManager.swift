@@ -22,6 +22,15 @@ class DownloadManager : NSObject , URLSessionDataDelegate , URLSessionDelegate  
         queue.maxConcurrentOperationCount = 10
         session = URLSession(configuration: configuration, delegate: self, delegateQueue: queue)
     }
+    func handleDownload(remoteURL: URL) {
+        session.getAllTasks { tasks in
+            if let task = tasks.filter({ $0.originalRequest?.url == remoteURL }).first {
+                task.cancel()
+            } else {
+                self.createTaskResume(remoteURL: remoteURL)
+            }
+        }
+    }
     
     func createTaskResume(remoteURL: URL? = nil) {
         if let remoteURL = remoteURL {
@@ -132,7 +141,7 @@ class DownloadManager : NSObject , URLSessionDataDelegate , URLSessionDelegate  
             
                 if let error = error as? NSError {
                 object.setValue(false, forKey: "isDownloading")
-                object.setValue("Interrupted Download", forKey: "time")
+                object.setValue("Download Paused", forKey: "time")
                 object.setValue(0, forKey: "speed")
                 
                 try managedContext.save()
@@ -158,8 +167,9 @@ class DownloadManager : NSObject , URLSessionDataDelegate , URLSessionDelegate  
         }
         catch {
             let error = error as! NSError
+            print(error.code)
             switch error.code {
-            case 517: //FileAlreadyExist
+            case 516: //FileAlreadyExist
                 let dataPath = object.value(forKey: "resumeData") as! String
                 
                 let resumeDataUrl  = FileManager.default.DownloadDir().appendingPathComponent(dataPath)

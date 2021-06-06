@@ -267,9 +267,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         if let url = URL(string: downloadList[indexPath.row].value(forKey: "remoteUrl") as! String) {
-            print("oj")
-            DownloadManager.shared.createTaskResume(remoteURL: url)
-        
+            DownloadManager.shared.handleDownload(remoteURL: url)
         }
         tableView.deselectRow(at: indexPath, animated: true)
     
