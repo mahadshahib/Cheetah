@@ -18,5 +18,27 @@ class ServiceCollectionViewCell: UICollectionViewCell {
         self.mainVieww.backgroundColor = ColorCompatibility.tertiarySystemGroupedBackground
         self.mainVieww.layer.cornerRadius = 10
     }
+    override var isSelected: Bool{
+      didSet{
+        if self.isSelected
+        {
+            UIView.animate(withDuration:0.3) {
+                
+                
+          self.transform = CGAffineTransform(scaleX: 1.1, y: 1.1)
+            self.mainVieww.backgroundColor = UIColor.purple
+            }
+          
+        }
+        else
+        {
+            UIView.animate(withDuration:0.3) {
+          self.transform = CGAffineTransform.identity
+          self.mainVieww.backgroundColor = ColorCompatibility.tertiarySystemGroupedBackground
+            }
+         
+        }
+      }
+    }
     
 }

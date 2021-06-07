@@ -35,7 +35,8 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     @IBOutlet weak var stateLabel: UILabel!
     @IBOutlet weak var downloadTableView: UITableView!
     @IBOutlet weak var topView: CurveView!
-
+    @IBOutlet weak var addButton: UIButton!
+    
     
     // MARK: - Life Cycle
     override func viewDidAppear(_ animated: Bool) {
@@ -80,12 +81,19 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
  
     override func viewDidLoad() {
         super.viewDidLoad()
-        
+        setupUI()
         coreDataNotificationSetup()
         fetchData()
         
     
        
+
+        
+    }
+    func setupUI() {
+        // MARK: - Change AdDButton Hight
+        addButton.heightAnchor.constraint(equalToConstant: view.frame.size.width/6).isActive = true
+        
         NotificationCenter.default.addObserver(self, selector: #selector(youtubeList), name: NSNotification.Name(rawValue: "youtube"), object: nil)
         NotificationCenter.default.addObserver(self,selector: #selector(self.mlinkCame),name: NSNotification.Name(rawValue: "reload"),object: nil)
         NotificationCenter.default.addObserver(self,selector: #selector(self.rjAddLink(notification:)),name: NSNotification.Name(rawValue: "rjWebReload"),object: nil)
@@ -101,7 +109,14 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         downloadTableView.topAnchor.constraint(equalTo: topView.bottomAnchor , constant: 40 ).isActive = true
    
         
-        
+    }
+    
+    @IBAction func addButtonTapped(_ sender: Any) {
+         let vc = UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "addLink") as! AddLinkViewController
+        vc.modalPresentationStyle = .overCurrentContext
+        vc.modalTransitionStyle = .coverVertical
+        vc.delegate = self
+        present(vc, animated: true, completion: nil)
     }
     
 
@@ -730,19 +745,30 @@ extension UIView {
     }
     
 }
-extension ViewController : UIPopoverPresentationControllerDelegate {
-    func adaptivePresentationStyle(for controller: UIPresentationController) -> UIModalPresentationStyle {
-            return .none
-        }
-        
-        override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-            // All popover segues should be popovers even on iPhone.
-            if let popoverController = segue.destination.popoverPresentationController, let button = sender as? UIButton {
-                popoverController.delegate = self
-                popoverController.sourceRect = button.bounds
-            }
-            
-        }
-}
 
+
+extension ViewController : AddLinkDelegate {
+    func didAddLink(for service: Service, url: String) {
+        switch service {
+        case .youtube:
+            if url != "" {
+                if self.verifyUrl(urlString: url) {
+                    ProgressHUD.show()
+                    self.getYoutubeLink(url: url)
+                } else {  SCLAlertView().showError("Error", subTitle:  "Enter a Valid Youtube URL") }
+            } else {  SCLAlertView().showError("Error", subTitle:  "Enter a Valid Youtube URL") }
+            
+        case .instagram:
+            ProgressHUD.show()
+            self.view.isUserInteractionEnabled = false
+            self.checkLink(url)
+        case .radiojavan:
+            self.addRJLink()
+        default:
+            self.addLink(txt: url)
+        }
+    }
+    
+    
+}
 
