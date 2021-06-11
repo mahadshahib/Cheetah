@@ -26,7 +26,7 @@ class CurveView:UIView {
             
             let gradient = CAGradientLayer()
             gradient.frame = bb.bounds
-            gradient.colors = [ColorCompatibility.gradEnd.cgColor, ColorCompatibility.gradStart.cgColor]
+            gradient.colors = [ColorCompatibility.gradMid.cgColor, ColorCompatibility.gradStart.cgColor]
             gradient.endPoint = CGPoint(x: 0.5, y: 1)
             gradient.startPoint = CGPoint(x: 0.5, y: 0)
             gradient.mask = l

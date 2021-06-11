@@ -54,6 +54,8 @@
 		0CD41E7F24A2A3A40023F12B /* User.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CD41E7E24A2A3A40023F12B /* User.swift */; };
 		0CD41E8124A2A5A70023F12B /* Helper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CD41E8024A2A5A70023F12B /* Helper.swift */; };
 		0CE6A0212592451300212077 /* KeychainAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CE6A0202592451300212077 /* KeychainAccess.swift */; };
+		0CF6B7C2267379080053C725 /* GradientTabBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CF6B7C1267379080053C725 /* GradientTabBar.swift */; };
+		0CF6B7C426737AD20053C725 /* GradientNavigationBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CF6B7C326737AD20053C725 /* GradientNavigationBar.swift */; };
 		0CFEB570264187F300E8A973 /* CookieManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CFEB56F264187F300E8A973 /* CookieManager.swift */; };
 		B053B02CCD46ADE8F6F9C5AE /* Pods_Cheetah.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5DBF0B096F7ABED8D6265197 /* Pods_Cheetah.framework */; };
 /* End PBXBuildFile section */
@@ -109,6 +111,8 @@
 		0CD41E7E24A2A3A40023F12B /* User.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = User.swift; sourceTree = "<group>"; };
 		0CD41E8024A2A5A70023F12B /* Helper.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Helper.swift; sourceTree = "<group>"; };
 		0CE6A0202592451300212077 /* KeychainAccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainAccess.swift; sourceTree = "<group>"; };
+		0CF6B7C1267379080053C725 /* GradientTabBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GradientTabBar.swift; sourceTree = "<group>"; };
+		0CF6B7C326737AD20053C725 /* GradientNavigationBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GradientNavigationBar.swift; sourceTree = "<group>"; };
 		0CFEB56F264187F300E8A973 /* CookieManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CookieManager.swift; sourceTree = "<group>"; };
 		3E9AA6E313981EA8110D1408 /* Pods-Cheetah.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Cheetah.debug.xcconfig"; path = "Pods/Target Support Files/Pods-Cheetah/Pods-Cheetah.debug.xcconfig"; sourceTree = "<group>"; };
 		5DBF0B096F7ABED8D6265197 /* Pods_Cheetah.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Cheetah.framework; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -204,6 +208,8 @@
 				0C1B020D213A286600C7628C /* BWWalkthroughPageViewController.swift */,
 				0C1B020E213A286600C7628C /* BWWalkthroughViewController.swift */,
 				0CAF73E8266D4868004EF4D9 /* AddLinkViewController.swift */,
+				0CF6B7C1267379080053C725 /* GradientTabBar.swift */,
+				0CF6B7C326737AD20053C725 /* GradientNavigationBar.swift */,
 			);
 			path = Controllers;
 			sourceTree = "<group>";
@@ -412,6 +418,7 @@
 				0C1E2ABC21110AD000A54CCA /* ViewController.swift in Sources */,
 				0C2744F925CC8B3800E9D3F1 /* InstagramModel.swift in Sources */,
 				0C8A27E923BCED0300D72407 /* Units.swift in Sources */,
+				0CF6B7C2267379080053C725 /* GradientTabBar.swift in Sources */,
 				0CBBD09F217C8B8700D969F7 /* ExtractTableViewController.swift in Sources */,
 				0CB053772557BC4A00C9CB48 /* CurveView.swift in Sources */,
 				0C3DE5CB24B3ACFF00A2FEEC /* YoutubeJSONModel.swift in Sources */,
@@ -438,6 +445,7 @@
 				0C56150622C3A78000325449 /* ProgressBar.swift in Sources */,
 				0C154D81236F10060027E623 /* MetaData.swift in Sources */,
 				0CAF73E9266D4868004EF4D9 /* AddLinkViewController.swift in Sources */,
+				0CF6B7C426737AD20053C725 /* GradientNavigationBar.swift in Sources */,
 				0CAF73E1266A9B4C004EF4D9 /* CoreDataManager.swift in Sources */,
 				0CC5079B2130250A00593656 /* PurchaseViewController.swift in Sources */,
 			);
@@ -592,7 +600,7 @@
 				DEVELOPMENT_TEAM = 7NP3Y7VEZ3;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = Cheetah/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.1;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -617,7 +625,7 @@
 				DEVELOPMENT_TEAM = 7NP3Y7VEZ3;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = Cheetah/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.1;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",

@@ -32,9 +32,8 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     var timer : Timer!
     
     // Outlets
-    @IBOutlet weak var stateLabel: UILabel!
     @IBOutlet weak var downloadTableView: UITableView!
-    @IBOutlet weak var topView: CurveView!
+
     @IBOutlet weak var addButton: UIButton!
     
     
@@ -91,8 +90,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         
     }
     func setupUI() {
-        // MARK: - Change AdDButton Hight
-        addButton.heightAnchor.constraint(equalToConstant: view.frame.size.width/6).isActive = true
+        
         
         NotificationCenter.default.addObserver(self, selector: #selector(youtubeList), name: NSNotification.Name(rawValue: "youtube"), object: nil)
         NotificationCenter.default.addObserver(self,selector: #selector(self.mlinkCame),name: NSNotification.Name(rawValue: "reload"),object: nil)
@@ -106,15 +104,19 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         downloadTableView.dataSource = self
         downloadTableView.rowHeight = UITableView.automaticDimension
         downloadTableView.register(UINib(nibName: "myTableViewCell", bundle: nil), forCellReuseIdentifier: "cell")
-        downloadTableView.topAnchor.constraint(equalTo: topView.bottomAnchor , constant: 40 ).isActive = true
-   
+        
+// MARK: - Make AdDButton Circle
+    
+        addButton.layer.cornerRadius = 0.5 * addButton.bounds.size.width
+        addButton.clipsToBounds = true
+        addButton.setRadiusWithShadow()
+        addButton.backgroundColor = ColorCompatibility.gradMid
+        
         
     }
     
     @IBAction func addButtonTapped(_ sender: Any) {
          let vc = UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "addLink") as! AddLinkViewController
-        vc.modalPresentationStyle = .overCurrentContext
-        vc.modalTransitionStyle = .coverVertical
         vc.delegate = self
         present(vc, animated: true, completion: nil)
     }
@@ -205,7 +207,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         let download = downloadList[indexPath.row]
         let cell =  downloadTableView.dequeueReusableCell(withIdentifier: "cell", for: indexPath) as! myTableViewCell
         cell.delegate = self
-        cell.backgroundColor = downloadTableView.backgroundColor
+       
         cell.nameLabel.text = download.value(forKey: "name") as? String
         let size = Units(bytes: download.value(forKey: "size") as! Int64).getReadableUnit()
         let remainSize = Units(bytes: download.value(forKey: "resumeDataCount") as! Int64).getReadableUnit()
@@ -305,37 +307,8 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         return true
     }
 
-    
-    @IBAction func addButton(_ sender: Any) {
-        
-        let alert = SCLAlertView()
-        
-        let txt = alert.addTextField("URL")
-        if self.canOpenURL(string: UIPasteboard.general.string) == true {
-            txt.insertText(UIPasteboard.general.string!)
-        }
-        alert.addButton("Add Link") {
-            self.addLink(txt: txt.text ?? "")
-            
-        }
-        
-        alert.showEdit("Add Download", subTitle: "Copy and paste link and press Add Link", closeButtonTitle: "Dismiss", colorStyle: 0x282539)
-        
-        
-    }
-    
-    
-  
-    
-    @IBAction func filesButton(_ sender: Any) {
-        let fileExplorer = FileExplorerViewController()
-        DispatchQueue.main.async {
-            self.present(fileExplorer, animated: true, completion: nil)
-        }
-        
-        
-        
-    }
+
+ 
     @IBAction func extractButton(_ sender: Any) {
         //TODO RJ And Instagram Link Adder(
         let alert = SCLAlertView()
@@ -697,54 +670,7 @@ extension String {
     
 }
 
-extension FileManager {
-    func clearTmpDirectory() {
-        do {
-            let tmpDirURL = FileManager.default.temporaryDirectory
-            let tmpDirectory = try contentsOfDirectory(atPath: tmpDirURL.path)
-            try tmpDirectory.forEach { file in
-                let fileUrl = tmpDirURL.appendingPathComponent(file)
-                try removeItem(atPath: fileUrl.path)
-            }
-        } catch {
-            //catch the error somehow
-        }
-    }
-}
 
-extension UIStackView {
-    func addBackground() {
-        
-          let gradient = CAGradientLayer()
-        gradient.frame = self.layer.bounds
-          gradient.colors = [ColorCompatibility.gradEnd.cgColor, ColorCompatibility.gradStart.cgColor]
-          gradient.endPoint = CGPoint(x: 0.5, y: 1)
-          gradient.startPoint = CGPoint(x: 0.5, y: 0)
-          gradient.cornerRadius = 20
-          self.layer.cornerRadius = 20
-        gradient.shadowColor = UIColor.black.cgColor
-          gradient.shadowOpacity = 0.8
-          gradient.shadowOffset = .zero
-          gradient.shadowRadius = 5
-          gradient.shadowPath = UIBezierPath(roundedRect: self.bounds, cornerRadius: 20).cgPath
-          gradient.shouldRasterize = true
-          gradient.rasterizationScale = UIScreen.main.scale
-          self.layer.insertSublayer(gradient, at: 0)
-       
-    }
-}
-
-extension UIView {
-    
-    func pin(to superView: UIView){
-        translatesAutoresizingMaskIntoConstraints = false
-        topAnchor.constraint(equalTo: superView.topAnchor).isActive = true
-        leadingAnchor.constraint(equalTo: superView.leadingAnchor).isActive = true
-        bottomAnchor.constraint(equalTo: superView.bottomAnchor).isActive = true
-        trailingAnchor.constraint(equalTo: superView.trailingAnchor).isActive = true
-    }
-    
-}
 
 
 extension ViewController : AddLinkDelegate {

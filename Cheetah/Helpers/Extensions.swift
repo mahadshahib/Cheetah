@@ -19,3 +19,14 @@ extension FileManager {
 
     }
 }
+extension UIView {
+    func setRadiusWithShadow(_ radius: CGFloat? = nil) {
+        self.layer.cornerRadius = radius ?? self.frame.width / 2
+        self.layer.shadowColor = UIColor.black.cgColor
+        self.layer.shadowOffset = CGSize(width: 0, height: 0)
+        self.layer.shadowRadius = radius ?? 4
+        self.layer.shadowOpacity = 0.5
+        self.layer.masksToBounds = false
+    }
+
+}

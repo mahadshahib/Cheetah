@@ -42,15 +42,31 @@ class DownloadManager : NSObject , URLSessionDataDelegate , URLSessionDelegate  
             let fetchRequest = NSFetchRequest<NSManagedObject>(entityName: "DL")
             let list = try managedContext.fetch(fetchRequest)
             if let object = list.filter({ $0.value(forKey: "remoteUrl") as? String == remoteURL.absoluteString }).first {
+         
                 try FileManager.default.removeItem(at: FileManager.default.DownloadDir().appendingPathComponent(object.value(forKey: "resumeData") as! String))
-                
+            }
+            
+        } catch {
+            let err = error as! NSError
+            print(err.code)
+        }
+        
+        do {
+            let managedContext = core.objectContext
+            let fetchRequest = NSFetchRequest<NSManagedObject>(entityName: "DL")
+            let list = try managedContext.fetch(fetchRequest)
+            if let object = list.filter({ $0.value(forKey: "remoteUrl") as? String == remoteURL.absoluteString }).first {
+         
                 managedContext.delete(object)
                 try managedContext.save()
             }
             
         } catch {
-            print(error.localizedDescription)
+            let err = error as! NSError
+            print(err.code)
         }
+        
+        
     }
     
     

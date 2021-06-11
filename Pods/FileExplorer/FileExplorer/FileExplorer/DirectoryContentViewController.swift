@@ -54,6 +54,8 @@ final class DirectoryContentViewController: UICollectionViewController {
         let layout = UICollectionViewFlowLayout()
         layout.itemSize = CGSize(width: 200, height: 64.0)
         layout.minimumLineSpacing = 0
+        
+ 
 
         super.init(collectionViewLayout: layout)
         viewModel.delegate = self

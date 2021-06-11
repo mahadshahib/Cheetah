@@ -10,6 +10,7 @@ import UIKit
 
 class ServiceCollectionViewCell: UICollectionViewCell {
     
+    @IBOutlet weak var label: UILabel!
     @IBOutlet weak var iconView: UIImageView!
     @IBOutlet weak var mainVieww: UIView!
     override func awakeFromNib() {
@@ -26,7 +27,7 @@ class ServiceCollectionViewCell: UICollectionViewCell {
                 
                 
           self.transform = CGAffineTransform(scaleX: 1.1, y: 1.1)
-            self.mainVieww.backgroundColor = UIColor.purple
+                self.mainVieww.backgroundColor = ColorCompatibility.gradMid
             }
           
         }

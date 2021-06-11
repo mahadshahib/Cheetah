@@ -17,7 +17,7 @@ class CellGradientView: UIView {
         let progressLayer : CAShapeLayer = CAShapeLayer()
         override func awakeFromNib() {
             super.awakeFromNib()
-            self.backgroundColor = ColorCompatibility.systemGray2
+            self.backgroundColor = ColorCompatibility.secondarySystemFill
             self.clipsToBounds = true
             
         }
@@ -32,9 +32,9 @@ class CellGradientView: UIView {
         gradientLayer.startPoint = CGPoint(x: 0.0, y: 0.5)
         gradientLayer.endPoint = CGPoint(x: 1.0, y: 0.5)
         let colors = [
-            UIColor(red: 0.20, green: 0.71, blue: 0.20, alpha: 1.00).cgColor,
-            UIColor(red: 0.66, green: 0.98, blue: 0.24, alpha: 1.00).cgColor,
-            UIColor(red: 0.20, green: 0.71, blue: 0.20, alpha: 1.00).cgColor
+            ColorCompatibility.gradStart.cgColor,
+            ColorCompatibility.gradMid.cgColor,
+            ColorCompatibility.gradStart.cgColor
         ]
         gradientLayer.colors = colors
         
@@ -72,7 +72,7 @@ class CellGradientView: UIView {
         
         
         progressLayer.path = path.cgPath
-        progressLayer.fillColor = ColorCompatibility.systemGray2.cgColor
+        progressLayer.fillColor = ColorCompatibility.secondarySystemGroupedBackground.cgColor
         layer.insertSublayer(progressLayer, at: 1)
 
     }

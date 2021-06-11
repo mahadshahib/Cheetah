@@ -32,7 +32,7 @@ class AddLinkViewController: UIViewController {
     var selectedService = Service.url
     override func viewDidLoad() {
         super.viewDidLoad()
-
+       
         configure()
         // Do any additional setup after loading the view.
    
@@ -45,14 +45,10 @@ class AddLinkViewController: UIViewController {
     }
     
     func configureViews() {
-        let panGestureRecognizer = UIPanGestureRecognizer(target: self, action: #selector(handleDismiss(recognizer:)))
-        panGestureRecognizer.cancelsTouchesInView = false
-        view.addGestureRecognizer(panGestureRecognizer)
-        pasteButton.backgroundColor = .green
-        addButton.backgroundColor = .blue
+
         pasteButton.layer.cornerRadius = 8
         addButton.layer.cornerRadius = 8
-        cardView.layer.cornerRadius = 8
+        cardView.setRadiusWithShadow(8)
         
         // MARK: - Notifications
         urlTextField.delegate = self
@@ -70,28 +66,7 @@ class AddLinkViewController: UIViewController {
         )
         
     }
-    @objc func handleDismiss (recognizer: UIPanGestureRecognizer) {
-       
-            switch recognizer.state {
-            case .changed:
-                viewTranslation = recognizer.translation(in: view)
-                UIView.animate(withDuration: 0.5, delay: 0, usingSpringWithDamping: 0.7, initialSpringVelocity: 1, options: .curveLinear, animations: {
-                    guard self.viewTranslation.y > 0 else {return}
-                    self.cardView.transform = CGAffineTransform(translationX: 0, y: self.viewTranslation.y)
-                })
-            case .ended:
-                if viewTranslation.y < swipeThreshold {
-                    UIView.animate(withDuration: 0.5, delay: 0, usingSpringWithDamping: 0.7, initialSpringVelocity: 1, options: .curveEaseOut, animations: {
-                        self.cardView.transform = .identity
-                        self.view.endEditing(true)
-                    })
-                } else {
-                    dismiss(animated: true, completion: nil)
-                }
-            default:
-                break
-            }
-        }
+
     
     @IBAction func pasteButtonTapped(_ sender: Any) {
         
@@ -122,7 +97,19 @@ extension AddLinkViewController : UICollectionViewDataSource , UICollectionViewD
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "serviceCell", for: indexPath as IndexPath) as! ServiceCollectionViewCell
-    
+        cell.iconView.image = UIImage(named: "\(indexPath.row)")
+        switch indexPath.row {
+        case 1:
+            cell.label.text = "Instagram"
+        case 2:
+            cell.label.text = "Youtube"
+        case 3:
+            cell.label.text = "RadioJavan"
+            
+        default:
+            cell.label.text = "URL"
+        }
+        
         return cell
     }
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
