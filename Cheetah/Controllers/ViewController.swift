@@ -9,7 +9,6 @@
 import UIKit
 import ProgressHUD
 import SCLAlertView
-import SwipeCellKit
 import UserNotifications
 import SystemConfiguration
 import FittedSheets
@@ -18,7 +17,7 @@ import MobileCoreServices
 import CoreData
 
 
-class ViewController : UIViewController , UITableViewDelegate , UITableViewDataSource , SwipeTableViewCellDelegate , BWWalkthroughViewControllerDelegate {
+class ViewController : UIViewController , UITableViewDelegate , UITableViewDataSource , BWWalkthroughViewControllerDelegate {
    
     
     // MARK: - Variables
@@ -96,7 +95,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         NotificationCenter.default.addObserver(self,selector: #selector(self.mlinkCame),name: NSNotification.Name(rawValue: "reload"),object: nil)
         NotificationCenter.default.addObserver(self,selector: #selector(self.rjAddLink(notification:)),name: NSNotification.Name(rawValue: "rjWebReload"),object: nil)
         
-
+    
   
         //TableView Delegate and DataSource and CustomCell
         
@@ -138,8 +137,13 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
           downloadList = try managedContext.fetch(fetchRequest)
             DispatchQueue.main.async {
                 
-            
-                self.downloadTableView.reloadData()
+                UIView.transition(with: self.downloadTableView, duration: 0.2, options: .transitionCrossDissolve) {
+                    self.downloadTableView.reloadData()
+                } completion: { done in
+                    print(done)
+                }
+
+                
             }
         } catch let error as NSError {
           print("Could not fetch. \(error), \(error.userInfo)")
@@ -206,7 +210,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let download = downloadList[indexPath.row]
         let cell =  downloadTableView.dequeueReusableCell(withIdentifier: "cell", for: indexPath) as! myTableViewCell
-        cell.delegate = self
+        
        
         cell.nameLabel.text = download.value(forKey: "name") as? String
         let size = Units(bytes: download.value(forKey: "size") as! Int64).getReadableUnit()
@@ -249,46 +253,44 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
             cell.typeImage.image = #imageLiteral(resourceName: "file")
         }
         
-        cell.delegate = self
+       // cell.delegate = self
         return cell
     }
     
-    func tableView(_ tableView: UITableView, editActionsForRowAt indexPath: IndexPath, for orientation: SwipeActionsOrientation) -> [SwipeAction]? {
-        guard orientation == .right else { return nil }
-        
-        let deleteAction = SwipeAction(style: .destructive, title: "Delete") { [self] action, indexPath in
-            
-            if let url = URL(string: downloadList[indexPath.row].value(forKey: "remoteUrl") as! String) {
+    func tableView(_ tableView: UITableView, canEditRowAt indexPath: IndexPath) -> Bool {
+        return true
+    }
+
+    func tableView(_ tableView: UITableView,
+                   editingStyleForRowAt indexPath: IndexPath) -> UITableViewCell.EditingStyle {
+        return .none
+    }
+    func tableView(_ tableView: UITableView, trailingSwipeActionsConfigurationForRowAt indexPath: IndexPath) -> UISwipeActionsConfiguration? {
+   
+        let delete = UIContextualAction(style: .normal, title: "Delete") { action, view, cl in
+            if let url = URL(string: self.downloadList[indexPath.row].value(forKey: "remoteUrl") as! String) {
                 DownloadManager.shared.handleDelete(remoteURL: url)
             }
-            
+        
         }
-        let copyAction = SwipeAction(style: .default, title: "Copy") { [self] action, indexPath in
-            
-            if let url = URL(string: downloadList[indexPath.row].value(forKey: "remoteUrl") as! String) {
+        
+        delete.backgroundColor = .systemRed
+        return UISwipeActionsConfiguration(actions: [delete])
+    }
+    func tableView(_ tableView: UITableView, leadingSwipeActionsConfigurationForRowAt indexPath: IndexPath) -> UISwipeActionsConfiguration? {
+        let copy = UIContextualAction(style: .normal, title: "Copy") { action, view, cl in
+            if let url = URL(string: self.downloadList[indexPath.row].value(forKey: "remoteUrl") as! String) {
                 UIPasteboard.general.string = url.absoluteString
             }
-            
+        
         }
         
-        // customize the action appearance
-        
-        deleteAction.backgroundColor = self.view.backgroundColor
-        deleteAction.textColor = ColorCompatibility.label
-        copyAction.backgroundColor = self.view.backgroundColor
-        copyAction.textColor = ColorCompatibility.label
-        
-        deleteAction.image = UIImage(named: "Delete")
-        copyAction.image = UIImage(named: "Copy")
-        
-        return [deleteAction , copyAction]
+        copy.backgroundColor = .systemYellow
+        return UISwipeActionsConfiguration(actions: [copy])
     }
-    func tableView(_ tableView: UITableView, editActionsOptionsForRowAt indexPath: IndexPath, for orientation: SwipeActionsOrientation) -> SwipeOptions {
-        var options = SwipeOptions()
-        options.expansionStyle = .none
-        options.transitionStyle = .border
-        return options
-    }
+    
+    
+  
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         if let url = URL(string: downloadList[indexPath.row].value(forKey: "remoteUrl") as! String) {
@@ -296,6 +298,8 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
             tableView.deselectRow(at: indexPath, animated: true)
             let cell = downloadTableView.cellForRow(at: indexPath) as! myTableViewCell
             cell.mainView.addGradient()
+    
+             
             
         }
       

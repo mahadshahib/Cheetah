@@ -9,7 +9,7 @@
 import UIKit
 import SwipeCellKit
 
-class myTableViewCell: SwipeTableViewCell {
+class myTableViewCell: UITableViewCell {
 
     @IBOutlet weak var progressLabel: UILabel!
     @IBOutlet weak var sizeLabel: UILabel!
