@@ -9,11 +9,6 @@ PODS:
   - Parse/Core (1.19.1):
     - Bolts/Tasks (= 1.9.1)
   - ProgressHUD (2.60)
-  - Realm (10.7.2):
-    - Realm/Headers (= 10.7.2)
-  - Realm/Headers (10.7.2)
-  - RealmSwift (10.7.2):
-    - Realm (= 10.7.2)
   - SCLAlertView (0.8)
   - SibcheStoreKit (4.1.2)
   - SwipeCellKit (2.5.0)
@@ -25,7 +20,6 @@ DEPENDENCIES:
   - Kanna
   - Parse
   - ProgressHUD
-  - RealmSwift
   - SCLAlertView
   - SibcheStoreKit
   - SwipeCellKit
@@ -41,8 +35,6 @@ SPEC REPOS:
     - ALProgressRing
     - Bolts
     - Parse
-    - Realm
-    - RealmSwift
     - SibcheStoreKit
 
 EXTERNAL SOURCES:
@@ -62,12 +54,10 @@ SPEC CHECKSUMS:
   Kanna: c60b61d72554bf04ed1ee074f9b379855cab4892
   Parse: e40fdb9c7d665823b7fe9865949cac9a53eb2ce7
   ProgressHUD: 4e4efbaf4f5de8bd32e0c4c3b6644a90ea1a8c3e
-  Realm: e523da9ade306c5ae87e85dc09fdef148d3e1cc1
-  RealmSwift: 4f6758c3adbdcc87f7b7777107226532a077f61c
   SCLAlertView: 6a77bb2edfc65e04dbe57725546cb4107a506b85
   SibcheStoreKit: d9c77132326bbc8fe6e2f621344a94969d6fe552
   SwipeCellKit: d8f2617538ce3021cb0a11d1b93856a06a2f2e20
 
-PODFILE CHECKSUM: 3bdd4a059fa36fd820fc883274f058b2689fa190
+PODFILE CHECKSUM: 6a624ff201a4346b50918fd8aaee5a98a96ec687
 
 COCOAPODS: 1.10.1

@@ -171,22 +171,100 @@
             </objects>
             <point key="canvasLocation" x="-1514" y="2252"/>
         </scene>
+        <!--Search-->
+        <scene sceneID="9ZE-OX-h06">
+            <objects>
+                <viewController title="Search" id="fVX-jP-oVN" customClass="SearchViewController" customModule="Cheetah" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="miY-zu-DKi">
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <searchBar contentMode="redraw" searchBarStyle="minimal" placeholder="Search" translatesAutoresizingMaskIntoConstraints="NO" id="CSy-3k-GLh">
+                                <rect key="frame" x="0.0" y="88" width="375" height="50"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="50" id="wOZ-jQ-aZG"/>
+                                </constraints>
+                                <textInputTraits key="textInputTraits"/>
+                            </searchBar>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="Nq9-Z9-0Nt">
+                                <rect key="frame" x="0.0" y="138" width="375" height="591"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <connections>
+                                    <outlet property="dataSource" destination="fVX-jP-oVN" id="1sg-2k-CVq"/>
+                                    <outlet property="delegate" destination="fVX-jP-oVN" id="29l-3b-MxK"/>
+                                </connections>
+                            </tableView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="aY8-yJ-JmL"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="CSy-3k-GLh" firstAttribute="leading" secondItem="aY8-yJ-JmL" secondAttribute="leading" id="CXH-w6-Gvj"/>
+                            <constraint firstItem="aY8-yJ-JmL" firstAttribute="trailing" secondItem="Nq9-Z9-0Nt" secondAttribute="trailing" id="GFX-JB-ZI0"/>
+                            <constraint firstItem="CSy-3k-GLh" firstAttribute="trailing" secondItem="aY8-yJ-JmL" secondAttribute="trailing" id="LgB-Fp-kty"/>
+                            <constraint firstItem="aY8-yJ-JmL" firstAttribute="bottom" secondItem="Nq9-Z9-0Nt" secondAttribute="bottom" id="Oyr-UZ-YpY"/>
+                            <constraint firstItem="Nq9-Z9-0Nt" firstAttribute="top" secondItem="CSy-3k-GLh" secondAttribute="bottom" id="XAl-z2-lnJ"/>
+                            <constraint firstItem="Nq9-Z9-0Nt" firstAttribute="leading" secondItem="aY8-yJ-JmL" secondAttribute="leading" id="fXC-Kf-WXc"/>
+                            <constraint firstItem="CSy-3k-GLh" firstAttribute="top" secondItem="aY8-yJ-JmL" secondAttribute="top" id="wvf-mn-GbF"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Search" id="yvG-L7-TXT"/>
+                    <simulatedNavigationBarMetrics key="simulatedTopBarMetrics" prompted="NO"/>
+                    <connections>
+                        <outlet property="searchBar" destination="CSy-3k-GLh" id="Of7-mv-zGN"/>
+                        <outlet property="searchTableView" destination="Nq9-Z9-0Nt" id="oRw-pk-yIH"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="22l-af-ECQ" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-586" y="2317"/>
+        </scene>
         <!--Files-->
         <scene sceneID="eZ4-AE-Kvr">
             <objects>
-                <viewController id="47w-Jm-8a3" customClass="FileExplorerViewController" customModule="FileExplorer" sceneMemberID="viewController">
+                <viewController id="47w-Jm-8a3" customClass="FilesViewController" customModule="Cheetah" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="SQz-y3-ehW">
                         <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <searchBar contentMode="redraw" searchBarStyle="minimal" placeholder="Search" translatesAutoresizingMaskIntoConstraints="NO" id="2Ow-ac-DGN">
+                                <rect key="frame" x="0.0" y="88" width="375" height="50"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="50" id="PlT-Cu-lub"/>
+                                </constraints>
+                                <textInputTraits key="textInputTraits"/>
+                            </searchBar>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="insetGrouped" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="18" sectionFooterHeight="18" translatesAutoresizingMaskIntoConstraints="NO" id="9Ji-dC-FRk">
+                                <rect key="frame" x="0.0" y="138" width="375" height="591"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <connections>
+                                    <outlet property="dataSource" destination="47w-Jm-8a3" id="YV7-vF-Po8"/>
+                                    <outlet property="delegate" destination="47w-Jm-8a3" id="BW6-Xk-Lka"/>
+                                </connections>
+                            </tableView>
+                        </subviews>
                         <viewLayoutGuide key="safeArea" id="v95-tK-JaE"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="9Ji-dC-FRk" firstAttribute="top" secondItem="2Ow-ac-DGN" secondAttribute="bottom" id="Gyd-OK-Izs"/>
+                            <constraint firstItem="2Ow-ac-DGN" firstAttribute="top" secondItem="v95-tK-JaE" secondAttribute="top" id="V79-IF-YgG"/>
+                            <constraint firstItem="2Ow-ac-DGN" firstAttribute="trailing" secondItem="v95-tK-JaE" secondAttribute="trailing" id="ZWt-Lb-Ljf"/>
+                            <constraint firstItem="2Ow-ac-DGN" firstAttribute="leading" secondItem="v95-tK-JaE" secondAttribute="leading" id="ZoQ-qg-QXO"/>
+                            <constraint firstItem="9Ji-dC-FRk" firstAttribute="bottom" secondItem="v95-tK-JaE" secondAttribute="bottom" id="do9-En-1zd"/>
+                            <constraint firstItem="9Ji-dC-FRk" firstAttribute="trailing" secondItem="v95-tK-JaE" secondAttribute="trailing" id="giQ-pm-LWK"/>
+                            <constraint firstItem="9Ji-dC-FRk" firstAttribute="leading" secondItem="v95-tK-JaE" secondAttribute="leading" id="vGQ-su-Bsf"/>
+                        </constraints>
                     </view>
                     <navigationItem key="navigationItem" title="Files" id="3O3-lb-bPW"/>
                     <simulatedNavigationBarMetrics key="simulatedTopBarMetrics" prompted="NO"/>
+                    <connections>
+                        <outlet property="filesTableView" destination="9Ji-dC-FRk" id="kfb-Jg-6SZ"/>
+                        <outlet property="searchBar" destination="2Ow-ac-DGN" id="Xg5-cz-sRx"/>
+                        <segue destination="fVX-jP-oVN" kind="show" identifier="searchSegue" animates="NO" id="9ao-A4-4Ai"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="ZJa-pd-1pV" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-586" y="1586"/>
+            <point key="canvasLocation" x="-586.39999999999998" y="1597.536945812808"/>
         </scene>
         <!--More-->
         <scene sceneID="8T4-x7-8HD">

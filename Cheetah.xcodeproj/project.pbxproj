@@ -56,6 +56,11 @@
 		0CE6A0212592451300212077 /* KeychainAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CE6A0202592451300212077 /* KeychainAccess.swift */; };
 		0CF6B7C2267379080053C725 /* GradientTabBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CF6B7C1267379080053C725 /* GradientTabBar.swift */; };
 		0CF6B7C426737AD20053C725 /* GradientNavigationBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CF6B7C326737AD20053C725 /* GradientNavigationBar.swift */; };
+		0CF6B7C6267514750053C725 /* FilesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CF6B7C5267514750053C725 /* FilesViewController.swift */; };
+		0CF6B7CA267516670053C725 /* SearchViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CF6B7C9267516670053C725 /* SearchViewController.swift */; };
+		0CF6B7CD267516950053C725 /* FileTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CF6B7CB267516950053C725 /* FileTableViewCell.swift */; };
+		0CF6B7CE267516950053C725 /* FileTableViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 0CF6B7CC267516950053C725 /* FileTableViewCell.xib */; };
+		0CF6B7D0267668E90053C725 /* FileModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CF6B7CF267668E90053C725 /* FileModel.swift */; };
 		0CFEB570264187F300E8A973 /* CookieManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CFEB56F264187F300E8A973 /* CookieManager.swift */; };
 		B053B02CCD46ADE8F6F9C5AE /* Pods_Cheetah.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5DBF0B096F7ABED8D6265197 /* Pods_Cheetah.framework */; };
 /* End PBXBuildFile section */
@@ -113,6 +118,11 @@
 		0CE6A0202592451300212077 /* KeychainAccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainAccess.swift; sourceTree = "<group>"; };
 		0CF6B7C1267379080053C725 /* GradientTabBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GradientTabBar.swift; sourceTree = "<group>"; };
 		0CF6B7C326737AD20053C725 /* GradientNavigationBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GradientNavigationBar.swift; sourceTree = "<group>"; };
+		0CF6B7C5267514750053C725 /* FilesViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilesViewController.swift; sourceTree = "<group>"; };
+		0CF6B7C9267516670053C725 /* SearchViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchViewController.swift; sourceTree = "<group>"; };
+		0CF6B7CB267516950053C725 /* FileTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileTableViewCell.swift; sourceTree = "<group>"; };
+		0CF6B7CC267516950053C725 /* FileTableViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = FileTableViewCell.xib; sourceTree = "<group>"; };
+		0CF6B7CF267668E90053C725 /* FileModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileModel.swift; sourceTree = "<group>"; };
 		0CFEB56F264187F300E8A973 /* CookieManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CookieManager.swift; sourceTree = "<group>"; };
 		3E9AA6E313981EA8110D1408 /* Pods-Cheetah.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Cheetah.debug.xcconfig"; path = "Pods/Target Support Files/Pods-Cheetah/Pods-Cheetah.debug.xcconfig"; sourceTree = "<group>"; };
 		5DBF0B096F7ABED8D6265197 /* Pods_Cheetah.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Cheetah.framework; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -175,6 +185,7 @@
 				0C8A27E823BCED0300D72407 /* Units.swift */,
 				0C154D7F236F10060027E623 /* MetaData.swift */,
 				0CA75FDB2662B20F00A721DB /* DownloadModel.xcdatamodeld */,
+				0CF6B7CF267668E90053C725 /* FileModel.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -184,6 +195,8 @@
 			children = (
 				0C1E2ABD21110AD000A54CCA /* Main.storyboard */,
 				0C1E2AC221110AD200A54CCA /* LaunchScreen.storyboard */,
+				0CF6B7CB267516950053C725 /* FileTableViewCell.swift */,
+				0CF6B7CC267516950053C725 /* FileTableViewCell.xib */,
 				0C9E47512111ED9F002CECF8 /* myTableViewCell.swift */,
 				0C9E47522111ED9F002CECF8 /* myTableViewCell.xib */,
 				0CB053762557BC4900C9CB48 /* CurveView.swift */,
@@ -210,6 +223,8 @@
 				0CAF73E8266D4868004EF4D9 /* AddLinkViewController.swift */,
 				0CF6B7C1267379080053C725 /* GradientTabBar.swift */,
 				0CF6B7C326737AD20053C725 /* GradientNavigationBar.swift */,
+				0CF6B7C5267514750053C725 /* FilesViewController.swift */,
+				0CF6B7C9267516670053C725 /* SearchViewController.swift */,
 			);
 			path = Controllers;
 			sourceTree = "<group>";
@@ -357,6 +372,7 @@
 				0C9E47542111ED9F002CECF8 /* myTableViewCell.xib in Resources */,
 				0CB0536E25570C1200C9CB48 /* Volte-Regular2.otf in Resources */,
 				0CB0536825570C1100C9CB48 /* IRANSansMobile_Bold.ttf in Resources */,
+				0CF6B7CE267516950053C725 /* FileTableViewCell.xib in Resources */,
 				0CB0536625570C1100C9CB48 /* IRANSansMobile_UltraLight.ttf in Resources */,
 				0CB0536925570C1100C9CB48 /* IRANSansMobile_Light.ttf in Resources */,
 				0CB0536C25570C1100C9CB48 /* Volte-Regular.otf in Resources */,
@@ -421,6 +437,7 @@
 				0CF6B7C2267379080053C725 /* GradientTabBar.swift in Sources */,
 				0CBBD09F217C8B8700D969F7 /* ExtractTableViewController.swift in Sources */,
 				0CB053772557BC4A00C9CB48 /* CurveView.swift in Sources */,
+				0CF6B7D0267668E90053C725 /* FileModel.swift in Sources */,
 				0C3DE5CB24B3ACFF00A2FEEC /* YoutubeJSONModel.swift in Sources */,
 				0CAF73E3266B7BCB004EF4D9 /* Extensions.swift in Sources */,
 				0CD41E8124A2A5A70023F12B /* Helper.swift in Sources */,
@@ -435,8 +452,10 @@
 				0CA75FDD2662B21000A721DB /* DownloadModel.xcdatamodeld in Sources */,
 				0CAF73EB266D4FCA004EF4D9 /* ServiceCollectionViewCell.swift in Sources */,
 				0C154D7D236EFF2A0027E623 /* RJWebKitViewController.swift in Sources */,
+				0CF6B7CD267516950053C725 /* FileTableViewCell.swift in Sources */,
 				0C9E47532111ED9F002CECF8 /* myTableViewCell.swift in Sources */,
 				0C1B0210213A286600C7628C /* BWWalkthroughViewController.swift in Sources */,
+				0CF6B7C6267514750053C725 /* FilesViewController.swift in Sources */,
 				0C1B020F213A286600C7628C /* BWWalkthroughPageViewController.swift in Sources */,
 				0CD41E7D24A2A38E0023F12B /* Post.swift in Sources */,
 				0CB13AAA21A4A4F0000CE94B /* YoutubeTableViewController.swift in Sources */,
@@ -444,6 +463,7 @@
 				0CBC30172666D4D300321D26 /* NetworkManager.swift in Sources */,
 				0C56150622C3A78000325449 /* ProgressBar.swift in Sources */,
 				0C154D81236F10060027E623 /* MetaData.swift in Sources */,
+				0CF6B7CA267516670053C725 /* SearchViewController.swift in Sources */,
 				0CAF73E9266D4868004EF4D9 /* AddLinkViewController.swift in Sources */,
 				0CF6B7C426737AD20053C725 /* GradientNavigationBar.swift in Sources */,
 				0CAF73E1266A9B4C004EF4D9 /* CoreDataManager.swift in Sources */,
