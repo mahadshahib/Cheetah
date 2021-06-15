@@ -54,6 +54,7 @@
 		0CD41E7F24A2A3A40023F12B /* User.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CD41E7E24A2A3A40023F12B /* User.swift */; };
 		0CD41E8124A2A5A70023F12B /* Helper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CD41E8024A2A5A70023F12B /* Helper.swift */; };
 		0CE6A0212592451300212077 /* KeychainAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CE6A0202592451300212077 /* KeychainAccess.swift */; };
+		0CE7112E2677F0D600029EEF /* UTI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CE7112D2677F0D600029EEF /* UTI.swift */; };
 		0CF6B7C2267379080053C725 /* GradientTabBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CF6B7C1267379080053C725 /* GradientTabBar.swift */; };
 		0CF6B7C426737AD20053C725 /* GradientNavigationBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CF6B7C326737AD20053C725 /* GradientNavigationBar.swift */; };
 		0CF6B7C6267514750053C725 /* FilesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CF6B7C5267514750053C725 /* FilesViewController.swift */; };
@@ -116,6 +117,7 @@
 		0CD41E7E24A2A3A40023F12B /* User.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = User.swift; sourceTree = "<group>"; };
 		0CD41E8024A2A5A70023F12B /* Helper.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Helper.swift; sourceTree = "<group>"; };
 		0CE6A0202592451300212077 /* KeychainAccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainAccess.swift; sourceTree = "<group>"; };
+		0CE7112D2677F0D600029EEF /* UTI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UTI.swift; sourceTree = "<group>"; };
 		0CF6B7C1267379080053C725 /* GradientTabBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GradientTabBar.swift; sourceTree = "<group>"; };
 		0CF6B7C326737AD20053C725 /* GradientNavigationBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GradientNavigationBar.swift; sourceTree = "<group>"; };
 		0CF6B7C5267514750053C725 /* FilesViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilesViewController.swift; sourceTree = "<group>"; };
@@ -186,6 +188,7 @@
 				0C154D7F236F10060027E623 /* MetaData.swift */,
 				0CA75FDB2662B20F00A721DB /* DownloadModel.xcdatamodeld */,
 				0CF6B7CF267668E90053C725 /* FileModel.swift */,
+				0CE7112D2677F0D600029EEF /* UTI.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -465,6 +468,7 @@
 				0C154D81236F10060027E623 /* MetaData.swift in Sources */,
 				0CF6B7CA267516670053C725 /* SearchViewController.swift in Sources */,
 				0CAF73E9266D4868004EF4D9 /* AddLinkViewController.swift in Sources */,
+				0CE7112E2677F0D600029EEF /* UTI.swift in Sources */,
 				0CF6B7C426737AD20053C725 /* GradientNavigationBar.swift in Sources */,
 				0CAF73E1266A9B4C004EF4D9 /* CoreDataManager.swift in Sources */,
 				0CC5079B2130250A00593656 /* PurchaseViewController.swift in Sources */,

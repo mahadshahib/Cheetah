@@ -7,11 +7,13 @@
 //
 
 import UIKit
+import QuickLook
 
 class FilesViewController: UIViewController {
     // MARK: - Outlets
     @IBOutlet weak var searchBar: UISearchBar!
     @IBOutlet weak var filesTableView: UITableView!
+    
     var files = [File]() {
         didSet {
             print(files)
@@ -29,6 +31,7 @@ class FilesViewController: UIViewController {
     // MARK: - Config Functions
     func configure() {
         searchBar.delegate = self
+      
         filesTableView.register(UINib(nibName: "FileTableViewCell", bundle: nil), forCellReuseIdentifier: "fileCell")
         fetchData()
     }
@@ -56,7 +59,7 @@ class FilesViewController: UIViewController {
     
 
 }
-extension FilesViewController : UITableViewDelegate , UITableViewDataSource {
+extension FilesViewController : UITableViewDelegate , UITableViewDataSource , UIDocumentInteractionControllerDelegate {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         return files.count
     }
@@ -68,27 +71,34 @@ extension FilesViewController : UITableViewDelegate , UITableViewDataSource {
         cell.dateLabel.text = file.date?.string()
         cell.sizeLabel.text = Units(bytes: file.size).getReadableUnit()
 
-        
-        switch file.mimeType  {
-        case "mp3" , "ogg" , "m4a" , "wav":
-            cell.iconView.image = #imageLiteral(resourceName: "sound")
-        case "mp4" , "mkv" , "avi" , "flv" , "mov" , "3gp" :
-            cell.iconView.image = #imageLiteral(resourceName: "video")
-        case "rar" , "7z" :
-            cell.iconView.image = #imageLiteral(resourceName: "rar")
-        case "zip" :
-            cell.iconView.image = #imageLiteral(resourceName: "zip")
-        case "jpg" , "jpeg" , "gif"  , "psd" , "tiff" , "hevc" :
-            cell.iconView.image = #imageLiteral(resourceName: "jpg")
-        case "pdf" :
-            cell.iconView.image = #imageLiteral(resourceName: "pdf")
-        case "doc" :
-            cell.iconView.image = #imageLiteral(resourceName: "doc")
-        case "png" :
-            cell.iconView.image = #imageLiteral(resourceName: "png")
+        switch file.isDirectory {
+        case true:
+            cell.iconView.image = #imageLiteral(resourceName: "folder")
+            cell.sizeLabel.text = "⟫"
         default:
-            cell.iconView.image = #imageLiteral(resourceName: "file")
+            cell.sizeLabel.text = Units(bytes: file.size).getReadableUnit()
+            switch file.mimeType  {
+            case "mp3" , "ogg" , "m4a" , "wav":
+                cell.iconView.image = #imageLiteral(resourceName: "sound")
+            case "mp4" , "mkv" , "avi" , "flv" , "mov" , "3gp" :
+                cell.iconView.image = #imageLiteral(resourceName: "video")
+            case "rar" , "7z" :
+                cell.iconView.image = #imageLiteral(resourceName: "rar")
+            case "zip" :
+                cell.iconView.image = #imageLiteral(resourceName: "zip")
+            case "jpg" , "jpeg" , "gif"  , "psd" , "tiff" , "hevc" :
+                cell.iconView.image = #imageLiteral(resourceName: "jpg")
+            case "pdf" :
+                cell.iconView.image = #imageLiteral(resourceName: "pdf")
+            case "doc" :
+                cell.iconView.image = #imageLiteral(resourceName: "doc")
+            case "png" :
+                cell.iconView.image = #imageLiteral(resourceName: "png")
+            default:
+                cell.iconView.image = #imageLiteral(resourceName: "file")
+            }
         }
+    
         
 
         return cell
@@ -96,8 +106,42 @@ extension FilesViewController : UITableViewDelegate , UITableViewDataSource {
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
         return 50
     }
-    
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        let file = files[indexPath.row]
+        switch file.isDirectory {
+        case true:
+            print("directory")
+        default:
+            // 1
+            let quickLookViewController = QLPreviewController()
+            // 2
+            quickLookViewController.dataSource = self
+            // 4
+            present(quickLookViewController, animated: true)
+     
+            
+                }
+            }
+ 
+
+
 }
+// MARK: - QLPreviewControllerDataSource
+extension FilesViewController: QLPreviewControllerDataSource {
+  func numberOfPreviewItems(in controller: QLPreviewController) -> Int {
+    return 1
+  }
+
+  func previewController(
+    _ controller: QLPreviewController,
+    previewItemAt index: Int
+  ) -> QLPreviewItem {
+    let indexPath = filesTableView.indexPathForSelectedRow
+    filesTableView.deselectRow(at: indexPath!, animated: true)
+    return files[indexPath!.row].previewItemURL! as NSURL
+  }
+}
+
 extension FilesViewController : UISearchBarDelegate {
     func searchBarShouldBeginEditing(_ searchBar: UISearchBar) -> Bool {
         performSegue(withIdentifier: "searchSegue", sender: self)

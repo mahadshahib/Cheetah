@@ -7,9 +7,12 @@
 //
 
 import UIKit
+import QuickLook
 
 
-class File  {
+class File : NSObject , QLPreviewItem {
+    var previewItemURL: URL?
+    
     var filePath : NSString!
     var size : Int64 = 0
     var type : String = ""
@@ -17,8 +20,10 @@ class File  {
     var isDirectory = false
     var name = ""
     var mimeType : String?
+    var mimeName : UTI?
     init(with path:NSString) {
         filePath = path
+        previewItemURL = FileManager.default.DocumentDir().appendingPathComponent(path.lastPathComponent)
         do {
             let attr = try FileManager.default.attributesOfItem(atPath: path as String)
             size = attr[.size] as! Int64
@@ -26,7 +31,12 @@ class File  {
             date = attr[.creationDate] as! Date
             name = path.lastPathComponent
             mimeType = path.pathExtension
-            
+            mimeName = UTI(filenameExtension: path.pathExtension)
+            if type == "NSFileTypeDirectory" {
+                isDirectory = true
+                size = 0
+            }
+            print(isDirectory)
         } catch  {
             print(error.localizedDescription)
         }
@@ -49,4 +59,5 @@ extension FileManager {
         }
         return contents
     }
+    
 }

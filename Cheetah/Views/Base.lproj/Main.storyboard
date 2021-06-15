@@ -184,9 +184,9 @@
                                 <constraints>
                                     <constraint firstAttribute="height" constant="50" id="wOZ-jQ-aZG"/>
                                 </constraints>
-                                <textInputTraits key="textInputTraits"/>
+                                <textInputTraits key="textInputTraits" returnKeyType="search"/>
                             </searchBar>
-                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="Nq9-Z9-0Nt">
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="insetGrouped" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="18" sectionFooterHeight="18" translatesAutoresizingMaskIntoConstraints="NO" id="Nq9-Z9-0Nt">
                                 <rect key="frame" x="0.0" y="138" width="375" height="591"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <connections>
@@ -212,6 +212,7 @@
                     <connections>
                         <outlet property="searchBar" destination="CSy-3k-GLh" id="Of7-mv-zGN"/>
                         <outlet property="searchTableView" destination="Nq9-Z9-0Nt" id="oRw-pk-yIH"/>
+                        <outlet property="tableViewBottomAnchor" destination="Oyr-UZ-YpY" id="hEE-Or-jzP"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="22l-af-ECQ" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
