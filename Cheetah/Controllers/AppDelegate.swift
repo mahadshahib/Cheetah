@@ -27,8 +27,20 @@ let defualts = UserDefaults.standard
     // MARK: - AppLife Cycle
     
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        let coreDataManager =  CoreDataStack()
-        print(coreDataManager.objectContext)
+        let core =  CoreDataStack.shared
+       //CoreData Cancell ALL
+        let request = NSBatchUpdateRequest(entityName: "DL")
+        request.propertiesToUpdate = ["isDownloading":false , "time":"cancelled" , "speed":0]
+        
+        do {
+            let result = try core.objectContext.execute(request)
+        } catch {
+            fatalError("Failed to execute request: \(error)")
+        }
+        //
+        
+        
+        
         createDownloadDir()
         if #available(iOS 13.0, *) {
             window?.overrideUserInterfaceStyle = UserDefaults.standard.theme.userInterfaceStyle
@@ -75,7 +87,16 @@ let defualts = UserDefaults.standard
     func applicationDidEnterBackground(_ application: UIApplication) {
         // Use this method to release shared resources, save user data, invalidate timers, and store enough application state information to restore your application to its current state in case it is terminated later.
         // If your application supports background execution, this method is called instead of applicationWillTerminate: when the user quits.
-        SoundPlayer.sharedInstance.playSound()
+      
+            let data = KeyChain.load(key: "settings")
+            let decoder = JSONDecoder()
+            if let decoded = try? decoder.decode(Settings.self, from: data!) {
+                if decoded.backgroundDownloads == true {
+                    SoundPlayer.sharedInstance.playSound()
+                }
+            }
+        
+       
             
         
     

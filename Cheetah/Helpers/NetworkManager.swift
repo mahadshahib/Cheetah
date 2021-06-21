@@ -20,8 +20,12 @@ class DownloadManager : NSObject , URLSessionDataDelegate , URLSessionDelegate  
         let configuration = URLSessionConfiguration.default
         let queue = OperationQueue()
         queue.maxConcurrentOperationCount = 10
+        
         session = URLSession(configuration: configuration, delegate: self, delegateQueue: queue)
+        
     }
+    
+    
     func handleDownload(remoteURL: URL) {
         session.getAllTasks { tasks in
             if let task = tasks.filter({ $0.originalRequest?.url == remoteURL }).first {
@@ -176,17 +180,12 @@ class DownloadManager : NSObject , URLSessionDataDelegate , URLSessionDelegate  
         let list = try! managedContext.fetch(fetchRequest)
         if let object = list.filter({ $0.value(forKey: "remoteUrl") as? String == task.originalRequest?.url?.absoluteString }).first {
             do {
-                
                 if let error = error as? NSError {
                     object.setValue(false, forKey: "isDownloading")
                     object.setValue(error.localizedDescription, forKey: "time")
                     object.setValue(0, forKey: "speed")
-                    
                     try managedContext.save()
-                    
-                    
                 } else {
-                    
                     let dataPath = object.value(forKey: "resumeData") as! String
                     
                     let resumeDataUrl  = FileManager.default.DownloadDir().appendingPathComponent(dataPath)
@@ -197,11 +196,7 @@ class DownloadManager : NSObject , URLSessionDataDelegate , URLSessionDelegate  
                         managedContext.delete(object)
                         try managedContext.save()
                     }
-                    
                 }
-                
-                
-                
             }
             catch {
                 let error = error as! NSError

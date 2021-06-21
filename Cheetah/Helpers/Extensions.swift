@@ -49,3 +49,23 @@ extension Date {
        return myStringafd
     }
 }
+
+extension Date {
+
+    // MARK: - Dates comparison
+
+    func isGreaterThanDate(dateToCompare: Date) -> Bool {
+
+        return self.compare(dateToCompare) == ComparisonResult.orderedDescending
+    }
+
+    func isLessThanDate(dateToCompare: Date) -> Bool {
+
+        return self.compare(dateToCompare) == ComparisonResult.orderedAscending
+    }
+
+    func equalToDate(dateToCompare: Date) -> Bool {
+
+        return self.compare(dateToCompare) == ComparisonResult.orderedSame
+    }
+}

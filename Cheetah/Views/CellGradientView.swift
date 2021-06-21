@@ -26,7 +26,7 @@ class CellGradientView: UIView {
      
     }
         
-    func addGradient()  {
+    func addGradient(progress:Float? = 0)  {
     
         // Configure the gradient here
         gradientLayer.startPoint = CGPoint(x: 0.0, y: 0.5)
@@ -49,34 +49,30 @@ class CellGradientView: UIView {
           y: bounds.origin.y,
           width: 3 * bounds.size.width,
           height: bounds.size.height)
-        animateGradient()
-        layer.insertSublayer(gradientLayer, at: 0)
-      
-
-    }
-    func animateGradient() {
+       
+        
         let gradientAnimation = CABasicAnimation(keyPath: "locations")
         gradientAnimation.fromValue = [0.0, 0.0, 0.25]
         gradientAnimation.toValue = [0.75, 1.0, 1.0]
         gradientAnimation.duration = 1
         gradientAnimation.repeatCount = Float.infinity
         gradientLayer.add(gradientAnimation, forKey: nil)
-    }
-    func removeGradient() {
-        gradientLayer.removeFromSuperlayer()
-    }
-    func addProgress(_ progress:Float)  {
         
-        let bounds = CGRect(x: bounds.maxX*CGFloat(progress), y: bounds.minY, width: bounds.size.width, height: bounds.size.height)
+        let bounds = CGRect(x: bounds.maxX*CGFloat(progress ?? 0), y: bounds.minY, width: bounds.size.width, height: bounds.size.height)
         let path = UIBezierPath(rect: bounds)
         
         
         progressLayer.path = path.cgPath
         progressLayer.fillColor = ColorCompatibility.secondarySystemGroupedBackground.cgColor
+        
+        layer.insertSublayer(gradientLayer, at: 0)
         layer.insertSublayer(progressLayer, at: 1)
+    }
 
     }
+   
+
     
-    }
+    
 
 

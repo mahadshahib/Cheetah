@@ -27,7 +27,10 @@ class FilesViewController: UIViewController {
         configure()
         // Do any additional setup after loading the view.
     }
-    
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(true)
+        fetchData()
+    }
     // MARK: - Config Functions
     func configure() {
         searchBar.delegate = self
@@ -41,7 +44,8 @@ class FilesViewController: UIViewController {
    
     // MARK: - FileManageer
         func fetchData() {
-            files = FileManager.default.getDocDirContent()
+            files = FileManager.default.getDirContent()
+            
 
         }
  
@@ -110,7 +114,11 @@ extension FilesViewController : UITableViewDelegate , UITableViewDataSource , UI
         let file = files[indexPath.row]
         switch file.isDirectory {
         case true:
-            print("directory")
+            tableView.deselectRow(at: indexPath, animated: true)
+            let folderVC = UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "folder") as! FolderViewController
+            folderVC.title = file.name
+            folderVC.dir = file.name
+            self.navigationController?.pushViewController(folderVC, animated: true)
         default:
             // 1
             let quickLookViewController = QLPreviewController()

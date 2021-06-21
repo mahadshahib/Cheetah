@@ -81,7 +81,8 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         super.viewDidLoad()
         setupUI()
         coreDataNotificationSetup()
-        fetchData()
+        self.fetchData()
+        
         
     
        
@@ -101,8 +102,9 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         
         downloadTableView.delegate = self
         downloadTableView.dataSource = self
-        downloadTableView.rowHeight = UITableView.automaticDimension
         downloadTableView.register(UINib(nibName: "myTableViewCell", bundle: nil), forCellReuseIdentifier: "cell")
+        let insets = UIEdgeInsets(top: 0, left: 0, bottom: 70, right: 0)
+        self.downloadTableView.contentInset = insets
         
 // MARK: - Make AdDButton Circle
     
@@ -185,7 +187,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         }
     }
    
-
+ 
     // MARK: - core Data Notifications
     func coreDataNotificationSetup() {
        // timer = Timer.scheduledTimer(timeInterval: 1, target: self, selector: #selector(timerUpdate), userInfo: nil, repeats: true)
@@ -223,11 +225,11 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         cell.remainLabel.text = remainTime
         if download.value(forKey: "isDownloading") as! Bool {
             UIView.animate(withDuration:0.3) {
-        cell.mainView.addProgress(Float(progress/100))
+                cell.mainView.addGradient(progress: Float(progress/100))
             }
         } else {
             UIView.animate(withDuration:0.3) {
-                cell.mainView.removeGradient()
+                cell.mainView.addGradient()
             }
         }
         
@@ -256,7 +258,9 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
        // cell.delegate = self
         return cell
     }
-    
+    func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
+        return 80
+    }
     func tableView(_ tableView: UITableView, canEditRowAt indexPath: IndexPath) -> Bool {
         return true
     }
@@ -295,14 +299,9 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         if let url = URL(string: downloadList[indexPath.row].value(forKey: "remoteUrl") as! String) {
             DownloadManager.shared.handleDownload(remoteURL: url)
-            tableView.deselectRow(at: indexPath, animated: true)
-            let cell = downloadTableView.cellForRow(at: indexPath) as! myTableViewCell
-            cell.mainView.addGradient()
-    
-             
-            
+ 
         }
-      
+        tableView.deselectRow(at: indexPath, animated: true)
     
     }
 
@@ -442,50 +441,22 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         let needsConnection = flags.contains(.connectionRequired)
         return (isReachable && !needsConnection)
     }
-    func showWalkThrough(){
-        // Get view controllers and build the walkthrough
-        let stb = UIStoryboard(name: "Main", bundle: nil)
-        let walkthrough = stb.instantiateViewController(withIdentifier: "master") as! BWWalkthroughViewController
-        let page_one = stb.instantiateViewController(withIdentifier: "1") as UIViewController
-        let page_two = stb.instantiateViewController(withIdentifier: "2") as UIViewController
-        let page_three = stb.instantiateViewController(withIdentifier: "3") as UIViewController
-        let page_four = stb.instantiateViewController(withIdentifier: "4") as UIViewController
-        
-        // Attach the pages to the master
-        walkthrough.delegate = self
-        walkthrough.add(viewController:page_one)
-        walkthrough.add(viewController:page_two)
-        walkthrough.add(viewController:page_three)
-        walkthrough.add(viewController:page_four)
-        walkthrough.modalPresentationStyle = .fullScreen
-        self.present(walkthrough, animated: true, completion: nil)
-    }
     
     func isAppAlreadyLaunchedOnce()->Bool{
         if let _ = defualts.string(forKey: "isAppAlreadyLaunchedOnce"){
             print("App already launched")
-            if let receivedData = KeyChain.load(key: "paid") {
-                let result = receivedData.to(type: Bool.self)
-                print("result: ", result)
-                if result == false {
-                    let vc = UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "license")
-                    if #available(iOS 13.0, *) {
-                        vc.isModalInPresentation = true
-                        
-                    }
-                    present(vc, animated: true, completion: nil)
-                }
-                
-            }
-
             return true
         }else{
             defualts.set(true, forKey: "isAppAlreadyLaunchedOnce")
             print("App launched first time")
             let status = KeyChain.save(key: "paid", data: Foundation.Data(from: false))
-            print("saved \(status)")
+            let settings = Settings()
+            let encoder = JSONEncoder()
+            if let encoded = try? encoder.encode(settings) {
+    
+                print(KeyChain.save(key: "settings", data: encoded))
+            }
             defualts.set(true, forKey: "backState")
-            showWalkThrough()
             return false
          
         }

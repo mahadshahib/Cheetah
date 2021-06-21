@@ -26,12 +26,15 @@ class SearchViewController: UIViewController {
         super.viewWillAppear(true)
         searchBar.becomeFirstResponder()
     }
-    
     override func viewDidLoad() {
         super.viewDidLoad()
-
     configure()
-        
+    }
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(true)
+        fetchData { data in
+            self.filterData(data)
+        }
     }
     // MARK: - Config Functions
     func configure() {
@@ -56,7 +59,7 @@ class SearchViewController: UIViewController {
     }
     // MARK: - FileManageer
     func fetchData(handler : @escaping ([File])->())  {
-        let data = FileManager.default.getDocDirContent()
+        let data = FileManager.default.getDirContent()
       let dataWithoutFolder = data.filter {$0.isDirectory == false}
         handler(dataWithoutFolder)
     }
@@ -151,8 +154,7 @@ extension SearchViewController: UITableViewDelegate , UITableViewDataSource {
         func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
             return 50
         }
-        
-    
+
     
 }
 extension SearchViewController : UISearchBarDelegate {

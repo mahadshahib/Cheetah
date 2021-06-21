@@ -188,7 +188,7 @@
                             </searchBar>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="insetGrouped" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="18" sectionFooterHeight="18" translatesAutoresizingMaskIntoConstraints="NO" id="Nq9-Z9-0Nt">
                                 <rect key="frame" x="0.0" y="138" width="375" height="591"/>
-                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <color key="backgroundColor" systemColor="secondarySystemGroupedBackgroundColor"/>
                                 <connections>
                                     <outlet property="dataSource" destination="fVX-jP-oVN" id="1sg-2k-CVq"/>
                                     <outlet property="delegate" destination="fVX-jP-oVN" id="29l-3b-MxK"/>
@@ -196,7 +196,7 @@
                             </tableView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="aY8-yJ-JmL"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <color key="backgroundColor" systemColor="secondarySystemGroupedBackgroundColor"/>
                         <constraints>
                             <constraint firstItem="CSy-3k-GLh" firstAttribute="leading" secondItem="aY8-yJ-JmL" secondAttribute="leading" id="CXH-w6-Gvj"/>
                             <constraint firstItem="aY8-yJ-JmL" firstAttribute="trailing" secondItem="Nq9-Z9-0Nt" secondAttribute="trailing" id="GFX-JB-ZI0"/>
@@ -236,7 +236,7 @@
                             </searchBar>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="insetGrouped" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="18" sectionFooterHeight="18" translatesAutoresizingMaskIntoConstraints="NO" id="9Ji-dC-FRk">
                                 <rect key="frame" x="0.0" y="138" width="375" height="591"/>
-                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <color key="backgroundColor" systemColor="secondarySystemGroupedBackgroundColor"/>
                                 <connections>
                                     <outlet property="dataSource" destination="47w-Jm-8a3" id="YV7-vF-Po8"/>
                                     <outlet property="delegate" destination="47w-Jm-8a3" id="BW6-Xk-Lka"/>
@@ -244,7 +244,7 @@
                             </tableView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="v95-tK-JaE"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <color key="backgroundColor" systemColor="secondarySystemGroupedBackgroundColor"/>
                         <constraints>
                             <constraint firstItem="9Ji-dC-FRk" firstAttribute="top" secondItem="2Ow-ac-DGN" secondAttribute="bottom" id="Gyd-OK-Izs"/>
                             <constraint firstItem="2Ow-ac-DGN" firstAttribute="top" secondItem="v95-tK-JaE" secondAttribute="top" id="V79-IF-YgG"/>
@@ -265,24 +265,53 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="ZJa-pd-1pV" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-586.39999999999998" y="1597.536945812808"/>
+            <point key="canvasLocation" x="-586" y="1610"/>
         </scene>
         <!--More-->
         <scene sceneID="8T4-x7-8HD">
             <objects>
-                <viewController id="UgS-Q8-qxg" sceneMemberID="viewController">
+                <viewController id="UgS-Q8-qxg" customClass="MoreViewController" customModule="Cheetah" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="Up5-uQ-dy4">
                         <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="insetGrouped" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="18" sectionFooterHeight="18" translatesAutoresizingMaskIntoConstraints="NO" id="tSk-iV-eVZ">
+                                <rect key="frame" x="0.0" y="88" width="375" height="641"/>
+                                <color key="backgroundColor" systemColor="secondarySystemGroupedBackgroundColor"/>
+                                <prototypes>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" selectionStyle="blue" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="moreCell" id="mip-XE-wjK">
+                                        <rect key="frame" x="16" y="49" width="343" height="43.666667938232422"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="mip-XE-wjK" id="Jcc-Av-blj">
+                                            <rect key="frame" x="0.0" y="0.0" width="343" height="43.666667938232422"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                        </tableViewCellContentView>
+                                    </tableViewCell>
+                                </prototypes>
+                                <connections>
+                                    <outlet property="dataSource" destination="UgS-Q8-qxg" id="xbc-Jc-5Hy"/>
+                                    <outlet property="delegate" destination="UgS-Q8-qxg" id="z0F-dP-xxT"/>
+                                </connections>
+                            </tableView>
+                        </subviews>
                         <viewLayoutGuide key="safeArea" id="IZ2-UJ-TsN"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <color key="backgroundColor" systemColor="secondarySystemGroupedBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="tSk-iV-eVZ" firstAttribute="trailing" secondItem="IZ2-UJ-TsN" secondAttribute="trailing" id="CCg-Gx-Zr5"/>
+                            <constraint firstItem="tSk-iV-eVZ" firstAttribute="leading" secondItem="IZ2-UJ-TsN" secondAttribute="leading" id="E0F-X7-BNe"/>
+                            <constraint firstItem="tSk-iV-eVZ" firstAttribute="top" secondItem="IZ2-UJ-TsN" secondAttribute="top" id="KKF-oI-cdB"/>
+                            <constraint firstItem="tSk-iV-eVZ" firstAttribute="bottom" secondItem="IZ2-UJ-TsN" secondAttribute="bottom" id="onU-0m-hI7"/>
+                        </constraints>
                     </view>
                     <navigationItem key="navigationItem" title="More" id="HID-zu-aG5"/>
                     <simulatedNavigationBarMetrics key="simulatedTopBarMetrics" prompted="NO"/>
+                    <connections>
+                        <outlet property="tableView" destination="tSk-iV-eVZ" id="YJa-8w-CpA"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="22F-Gu-7vX" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="232.80000000000001" y="1598.2758620689656"/>
+            <point key="canvasLocation" x="1037.5999999999999" y="1597.536945812808"/>
         </scene>
         <!--Downloads-->
         <scene sceneID="tne-QT-ifu">
@@ -292,7 +321,7 @@
                         <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" indicatorStyle="black" dataMode="prototypes" style="insetGrouped" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="18" sectionFooterHeight="18" translatesAutoresizingMaskIntoConstraints="NO" id="1Dw-ld-LfE">
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" indicatorStyle="black" dataMode="prototypes" style="insetGrouped" separatorStyle="none" rowHeight="60" estimatedRowHeight="60" sectionHeaderHeight="18" sectionFooterHeight="40" estimatedSectionFooterHeight="40" translatesAutoresizingMaskIntoConstraints="NO" id="1Dw-ld-LfE">
                                 <rect key="frame" x="0.0" y="88" width="375" height="641"/>
                                 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <color key="separatorColor" red="0.15686274510000001" green="0.1450980392" blue="0.22352941179999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
@@ -1035,7 +1064,54 @@
                 </navigationController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="U9x-BQ-ND0" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="255" y="910"/>
+            <point key="canvasLocation" x="1038" y="910"/>
+        </scene>
+        <!--Folder-->
+        <scene sceneID="rML-4B-SRR">
+            <objects>
+                <viewController storyboardIdentifier="folder" useStoryboardIdentifierAsRestorationIdentifier="YES" id="EGv-kO-DX9" customClass="FolderViewController" customModule="Cheetah" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="36G-3R-l7B">
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <searchBar contentMode="redraw" searchBarStyle="minimal" placeholder="Search" translatesAutoresizingMaskIntoConstraints="NO" id="rSV-mj-Q9H">
+                                <rect key="frame" x="0.0" y="88" width="375" height="50"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="50" id="99G-xX-iN1"/>
+                                </constraints>
+                                <textInputTraits key="textInputTraits"/>
+                            </searchBar>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="insetGrouped" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="18" sectionFooterHeight="18" translatesAutoresizingMaskIntoConstraints="NO" id="zvT-pU-jjb">
+                                <rect key="frame" x="0.0" y="138" width="375" height="640"/>
+                                <color key="backgroundColor" systemColor="secondarySystemGroupedBackgroundColor"/>
+                                <connections>
+                                    <outlet property="dataSource" destination="EGv-kO-DX9" id="OPS-xZ-JmP"/>
+                                    <outlet property="delegate" destination="EGv-kO-DX9" id="hk6-k6-wl1"/>
+                                </connections>
+                            </tableView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="nsP-9a-iHP"/>
+                        <color key="backgroundColor" systemColor="secondarySystemGroupedBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="zvT-pU-jjb" firstAttribute="leading" secondItem="nsP-9a-iHP" secondAttribute="leading" id="0Xp-lw-WwA"/>
+                            <constraint firstItem="rSV-mj-Q9H" firstAttribute="trailing" secondItem="nsP-9a-iHP" secondAttribute="trailing" id="Jgy-af-koe"/>
+                            <constraint firstItem="zvT-pU-jjb" firstAttribute="bottom" secondItem="nsP-9a-iHP" secondAttribute="bottom" id="Nvf-XA-GZR"/>
+                            <constraint firstItem="zvT-pU-jjb" firstAttribute="top" secondItem="rSV-mj-Q9H" secondAttribute="bottom" id="Txf-CB-mDc"/>
+                            <constraint firstItem="rSV-mj-Q9H" firstAttribute="leading" secondItem="nsP-9a-iHP" secondAttribute="leading" id="YR6-pv-2Ph"/>
+                            <constraint firstItem="rSV-mj-Q9H" firstAttribute="top" secondItem="nsP-9a-iHP" secondAttribute="top" id="ibN-H2-0Mz"/>
+                            <constraint firstItem="zvT-pU-jjb" firstAttribute="trailing" secondItem="nsP-9a-iHP" secondAttribute="trailing" id="vo1-Nm-tzY"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Folder" id="Mju-FR-AsY"/>
+                    <simulatedNavigationBarMetrics key="simulatedTopBarMetrics" prompted="NO"/>
+                    <connections>
+                        <outlet property="filesTableView" destination="zvT-pU-jjb" id="ucf-Q7-IPG"/>
+                        <outlet property="searchBar" destination="rSV-mj-Q9H" id="mz8-Ig-XFR"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="cBX-6Q-Q1B" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="238" y="1598"/>
         </scene>
     </scenes>
     <resources>

@@ -21,17 +21,17 @@ class File : NSObject , QLPreviewItem {
     var name = ""
     var mimeType : String?
     var mimeName : UTI?
-    init(with path:NSString) {
-        filePath = path
-        previewItemURL = FileManager.default.DocumentDir().appendingPathComponent(path.lastPathComponent)
+    init(with path:String) {
+        filePath = path as NSString
+        previewItemURL = FileManager.default.DocumentDir().appendingPathComponent(path)
         do {
-            let attr = try FileManager.default.attributesOfItem(atPath: path as String)
+            let attr = try FileManager.default.attributesOfItem(atPath: previewItemURL!.path)
             size = attr[.size] as! Int64
             type = attr[.type] as! String
             date = attr[.creationDate] as! Date
-            name = path.lastPathComponent
-            mimeType = path.pathExtension
-            mimeName = UTI(filenameExtension: path.pathExtension)
+            name = previewItemURL!.lastPathComponent
+            mimeType = previewItemURL!.pathExtension
+            mimeName = UTI(filenameExtension: previewItemURL!.pathExtension)
             if type == "NSFileTypeDirectory" {
                 isDirectory = true
                 size = 0
@@ -45,19 +45,57 @@ class File : NSObject , QLPreviewItem {
     }
 }
 extension FileManager {
-    func getDocDirContent() -> [File]  {
+    func getDirContent(_ dir:String? = nil) -> [File]  {
+            let data = KeyChain.load(key: "settings")
+            let decoder = JSONDecoder()
+             let decoded = try! decoder.decode(Settings.self, from: data!)
         var contents = [File]()
-        do {
-            let content = try FileManager.default.contentsOfDirectory(atPath: FileManager.default.DocumentDir().path)
-            content.forEach { file in
-                let sandbox = File(with: FileManager.default.DocumentDir().appendingPathComponent(file).path as NSString)
-                contents.append(sandbox)
+        let fileManager = FileManager.default
+        var isDir : ObjCBool = false
+        var fullPath = FileManager.default.DocumentDir()
+        if dir != nil {
+            fullPath = fullPath.appendingPathComponent(dir!)
+        }
+        if fileManager.fileExists(atPath: fullPath.path, isDirectory:&isDir) {
+            if isDir.boolValue {
+                // file exists and is a directory
+                do {
+                    let content = try FileManager.default.contentsOfDirectory(atPath: fullPath.path)
+                    content.forEach { file in
+                        if dir == nil {
+                        let sandbox = File(with: file)
+                        contents.append(sandbox)
+                        } else {
+                            let sandbox = File(with: ("\(dir!)/\(file)"))
+                            contents.append(sandbox)
+                        }
+                    }
+                    print(decoded.SortBy)
+                    switch decoded.SortBy {
+                    case Sort.name.rawValue :
+                        contents.sort {
+                            $0.name < $1.name
+                        }
+                    case Sort.size.rawValue :
+                        contents.sort {
+                            $0.size > $1.size
+                        }
+                    default:
+                        print("defualt")
+                    }
+                } catch  {
+                    print(error.localizedDescription)
+                }
+            } else {
+                // file exists and is not a directory
             }
-           
-        } catch  {
-            print(error.localizedDescription)
+        } else {
+            // file does not exist
         }
         return contents
+        
+        
     }
     
 }
+
