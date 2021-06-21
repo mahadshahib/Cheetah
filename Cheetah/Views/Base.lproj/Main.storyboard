@@ -11,17 +11,11 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <customFonts key="customFonts">
-        <array key="IRANSansMobile.ttf">
-            <string>IRANSansMobile</string>
-        </array>
         <array key="IRANSansMobile_Bold.ttf">
             <string>IRANSansMobile-Bold</string>
         </array>
         <array key="IRANSansMobile_Light.ttf">
             <string>IRANSansMobile-Light</string>
-        </array>
-        <array key="IRANSansMobile_Medium.ttf">
-            <string>IRANSansMobile-Medium</string>
         </array>
     </customFonts>
     <scenes>
@@ -179,6 +173,12 @@
                         <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="There are no Files here" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="QxT-ok-xQ9">
+                                <rect key="frame" x="111.00000000000001" y="397.66666666666669" width="153.33333333333337" height="17"/>
+                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="14"/>
+                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
                             <searchBar contentMode="redraw" searchBarStyle="minimal" placeholder="Search" translatesAutoresizingMaskIntoConstraints="NO" id="CSy-3k-GLh">
                                 <rect key="frame" x="0.0" y="88" width="375" height="50"/>
                                 <constraints>
@@ -201,9 +201,11 @@
                             <constraint firstItem="CSy-3k-GLh" firstAttribute="leading" secondItem="aY8-yJ-JmL" secondAttribute="leading" id="CXH-w6-Gvj"/>
                             <constraint firstItem="aY8-yJ-JmL" firstAttribute="trailing" secondItem="Nq9-Z9-0Nt" secondAttribute="trailing" id="GFX-JB-ZI0"/>
                             <constraint firstItem="CSy-3k-GLh" firstAttribute="trailing" secondItem="aY8-yJ-JmL" secondAttribute="trailing" id="LgB-Fp-kty"/>
+                            <constraint firstItem="QxT-ok-xQ9" firstAttribute="centerY" secondItem="miY-zu-DKi" secondAttribute="centerY" id="Mz8-sB-gVH"/>
                             <constraint firstItem="aY8-yJ-JmL" firstAttribute="bottom" secondItem="Nq9-Z9-0Nt" secondAttribute="bottom" id="Oyr-UZ-YpY"/>
                             <constraint firstItem="Nq9-Z9-0Nt" firstAttribute="top" secondItem="CSy-3k-GLh" secondAttribute="bottom" id="XAl-z2-lnJ"/>
                             <constraint firstItem="Nq9-Z9-0Nt" firstAttribute="leading" secondItem="aY8-yJ-JmL" secondAttribute="leading" id="fXC-Kf-WXc"/>
+                            <constraint firstItem="QxT-ok-xQ9" firstAttribute="centerX" secondItem="miY-zu-DKi" secondAttribute="centerX" id="vKU-Ul-3mw"/>
                             <constraint firstItem="CSy-3k-GLh" firstAttribute="top" secondItem="aY8-yJ-JmL" secondAttribute="top" id="wvf-mn-GbF"/>
                         </constraints>
                     </view>
@@ -227,6 +229,12 @@
                         <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="There are no Files here" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="HjY-rs-Amv">
+                                <rect key="frame" x="111.00000000000001" y="397.66666666666669" width="153.33333333333337" height="17"/>
+                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="14"/>
+                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
                             <searchBar contentMode="redraw" searchBarStyle="minimal" placeholder="Search" translatesAutoresizingMaskIntoConstraints="NO" id="2Ow-ac-DGN">
                                 <rect key="frame" x="0.0" y="88" width="375" height="50"/>
                                 <constraints>
@@ -247,10 +255,12 @@
                         <color key="backgroundColor" systemColor="secondarySystemGroupedBackgroundColor"/>
                         <constraints>
                             <constraint firstItem="9Ji-dC-FRk" firstAttribute="top" secondItem="2Ow-ac-DGN" secondAttribute="bottom" id="Gyd-OK-Izs"/>
+                            <constraint firstItem="HjY-rs-Amv" firstAttribute="centerX" secondItem="SQz-y3-ehW" secondAttribute="centerX" id="MLP-DZ-eQk"/>
                             <constraint firstItem="2Ow-ac-DGN" firstAttribute="top" secondItem="v95-tK-JaE" secondAttribute="top" id="V79-IF-YgG"/>
                             <constraint firstItem="2Ow-ac-DGN" firstAttribute="trailing" secondItem="v95-tK-JaE" secondAttribute="trailing" id="ZWt-Lb-Ljf"/>
                             <constraint firstItem="2Ow-ac-DGN" firstAttribute="leading" secondItem="v95-tK-JaE" secondAttribute="leading" id="ZoQ-qg-QXO"/>
                             <constraint firstItem="9Ji-dC-FRk" firstAttribute="bottom" secondItem="v95-tK-JaE" secondAttribute="bottom" id="do9-En-1zd"/>
+                            <constraint firstItem="HjY-rs-Amv" firstAttribute="centerY" secondItem="SQz-y3-ehW" secondAttribute="centerY" id="g5Y-aE-2Qh"/>
                             <constraint firstItem="9Ji-dC-FRk" firstAttribute="trailing" secondItem="v95-tK-JaE" secondAttribute="trailing" id="giQ-pm-LWK"/>
                             <constraint firstItem="9Ji-dC-FRk" firstAttribute="leading" secondItem="v95-tK-JaE" secondAttribute="leading" id="vGQ-su-Bsf"/>
                         </constraints>
@@ -321,6 +331,12 @@
                         <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="There are no downloads in Cheetah" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="5tK-4T-8hd">
+                                <rect key="frame" x="69" y="397.66666666666669" width="237" height="17"/>
+                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="14"/>
+                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" indicatorStyle="black" dataMode="prototypes" style="insetGrouped" separatorStyle="none" rowHeight="60" estimatedRowHeight="60" sectionHeaderHeight="18" sectionFooterHeight="40" estimatedSectionFooterHeight="40" translatesAutoresizingMaskIntoConstraints="NO" id="1Dw-ld-LfE">
                                 <rect key="frame" x="0.0" y="88" width="375" height="641"/>
                                 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
@@ -355,7 +371,9 @@
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="fpA-h3-Uhc" secondAttribute="trailing" constant="20" id="8q3-TE-eY2"/>
                             <constraint firstItem="1Dw-ld-LfE" firstAttribute="bottom" secondItem="6Tk-OE-BBY" secondAttribute="bottom" id="D3p-vd-WkV"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="bottom" secondItem="fpA-h3-Uhc" secondAttribute="bottom" constant="20" id="JWk-HS-nBu"/>
+                            <constraint firstItem="5tK-4T-8hd" firstAttribute="centerY" secondItem="8bC-Xf-vdC" secondAttribute="centerY" id="T7O-wP-WTH"/>
                             <constraint firstItem="1Dw-ld-LfE" firstAttribute="trailing" secondItem="6Tk-OE-BBY" secondAttribute="trailing" id="VWU-qw-QNy"/>
+                            <constraint firstItem="5tK-4T-8hd" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="az3-H8-x1B"/>
                             <constraint firstItem="1Dw-ld-LfE" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" id="b28-KU-DBO"/>
                             <constraint firstItem="1Dw-ld-LfE" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" id="cxy-pG-a2m"/>
                         </constraints>
@@ -376,548 +394,96 @@
             <objects>
                 <viewController storyboardIdentifier="license" useStoryboardIdentifierAsRestorationIdentifier="YES" id="tc6-UZ-mBV" customClass="PurchaseViewController" customModule="Cheetah" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="4aD-IF-tTb">
-                        <rect key="frame" x="0.0" y="0.0" width="375" height="700"/>
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="geb-OF-eBf">
-                                <rect key="frame" x="0.0" y="0.0" width="375" height="734"/>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="fillProportionally" alignment="center" spacing="15" translatesAutoresizingMaskIntoConstraints="NO" id="ztc-33-Azy">
+                                <rect key="frame" x="10" y="54" width="355" height="714"/>
                                 <subviews>
-                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="tl2-le-VNE">
-                                        <rect key="frame" x="0.0" y="0.0" width="375" height="722.66666666666663"/>
-                                        <subviews>
-                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="13" translatesAutoresizingMaskIntoConstraints="NO" id="ztc-33-Azy">
-                                                <rect key="frame" x="10" y="270" width="355" height="432.66666666666674"/>
-                                                <subviews>
-                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="دانلود منیجر چیتا بهترین دانلود منیجر آیفون" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="iBJ-Xd-jQQ">
-                                                        <rect key="frame" x="55" y="0.0" width="245" height="17.666666666666668"/>
-                                                        <fontDescription key="fontDescription" name="IRANSansMobile-Bold" family="IRANSansMobile" pointSize="14"/>
-                                                        <color key="textColor" systemColor="systemIndigoColor"/>
-                                                        <nil key="highlightedColor"/>
-                                                    </label>
-                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text=" برای خرید یا فعالسازی لایسنس خریداری شده از دکمه های زیر استفاده کنید" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" minimumScaleFactor="0.80000000000000004" translatesAutoresizingMaskIntoConstraints="NO" id="Va1-do-Bce">
-                                                        <rect key="frame" x="11.333333333333343" y="30.666666666666686" width="332.33333333333326" height="14"/>
-                                                        <fontDescription key="fontDescription" name="IRANSansMobile-Bold" family="IRANSansMobile" pointSize="11"/>
-                                                        <nil key="highlightedColor"/>
-                                                        <color key="shadowColor" red="0.93725490196078431" green="0.53333333333333333" blue="0.46274509803921571" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                        <size key="shadowOffset" width="0.0" height="0.0"/>
-                                                    </label>
-                                                    <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="ایمیل خود را وارد کنید" textAlignment="center" minimumFontSize="14" clearButtonMode="whileEditing" translatesAutoresizingMaskIntoConstraints="NO" id="JxN-Ti-fqh">
-                                                        <rect key="frame" x="10" y="57.666666666666686" width="335" height="30"/>
-                                                        <color key="backgroundColor" systemColor="quaternarySystemFillColor"/>
-                                                        <constraints>
-                                                            <constraint firstAttribute="height" constant="30" id="khj-N4-vSL"/>
-                                                        </constraints>
-                                                        <fontDescription key="fontDescription" name="IRANSansMobile-Light" family="IRANSansMobile" pointSize="14"/>
-                                                        <textInputTraits key="textInputTraits" returnKeyType="done" textContentType="email"/>
-                                                    </textField>
-                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="rwi-cb-tL4">
-                                                        <rect key="frame" x="10" y="100.66666666666669" width="335" height="40"/>
-                                                        <color key="backgroundColor" systemColor="systemIndigoColor"/>
-                                                        <constraints>
-                                                            <constraint firstAttribute="height" constant="40" id="RAN-wo-XJ4"/>
-                                                        </constraints>
-                                                        <fontDescription key="fontDescription" name="IRANSansMobile-Bold" family="IRANSansMobile" pointSize="17"/>
-                                                        <state key="normal" title="خرید"/>
-                                                        <connections>
-                                                            <action selector="buyButton:" destination="tc6-UZ-mBV" eventType="touchUpInside" id="OIb-Di-QEv"/>
-                                                        </connections>
-                                                    </button>
-                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Xjg-4K-Inc">
-                                                        <rect key="frame" x="10" y="153.66666666666669" width="335" height="40"/>
-                                                        <color key="backgroundColor" systemColor="systemIndigoColor"/>
-                                                        <fontDescription key="fontDescription" name="IRANSansMobile-Bold" family="IRANSansMobile" pointSize="17"/>
-                                                        <state key="normal" title="فعالسازی مجدد"/>
-                                                        <connections>
-                                                            <action selector="reButton:" destination="tc6-UZ-mBV" eventType="touchUpInside" id="DWm-UE-3n0"/>
-                                                        </connections>
-                                                    </button>
-                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="0hz-T0-JH2">
-                                                        <rect key="frame" x="67" y="206.66666666666669" width="221" height="50"/>
-                                                        <state key="normal" image="telegram"/>
-                                                        <connections>
-                                                            <action selector="telegramButton:" destination="tc6-UZ-mBV" eventType="touchUpInside" id="1ck-FH-nK7"/>
-                                                        </connections>
-                                                    </button>
-                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="نکات مهم :" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" minimumScaleFactor="0.80000001192092896" translatesAutoresizingMaskIntoConstraints="NO" id="XRh-Ss-hlg">
-                                                        <rect key="frame" x="138.33333333333334" y="269.66666666666663" width="78.666666666666657" height="23"/>
-                                                        <fontDescription key="fontDescription" name="IRANSansMobile-Medium" family="IRANSansMobile" pointSize="18"/>
-                                                        <nil key="highlightedColor"/>
-                                                        <color key="shadowColor" red="0.93725490199999995" green="0.53333333329999999" blue="0.46274509800000002" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                        <size key="shadowOffset" width="0.0" height="0.0"/>
-                                                    </label>
-                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="right" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" minimumScaleFactor="0.80000001192092896" translatesAutoresizingMaskIntoConstraints="NO" id="lcA-8M-tcC">
-                                                        <rect key="frame" x="3.6666666666666572" y="305.66666666666663" width="348" height="57"/>
-                                                        <string key="text"> ✿  لایسنس خریداری شده متعلق به شماست و برای همیشه فعال خواهد بود. در زمان حذف اپلیکیشن لایسنس خود را جدا کنید تا بتوانید دوباره فعال کنید</string>
-                                                        <fontDescription key="fontDescription" name="IRANSansMobile-Medium" family="IRANSansMobile" pointSize="15"/>
-                                                        <nil key="highlightedColor"/>
-                                                        <color key="shadowColor" red="0.93725490199999995" green="0.53333333329999999" blue="0.46274509800000002" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                        <size key="shadowOffset" width="0.0" height="0.0"/>
-                                                    </label>
-                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="right" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" minimumScaleFactor="0.80000001192092896" translatesAutoresizingMaskIntoConstraints="NO" id="IeM-B0-x3s">
-                                                        <rect key="frame" x="2.3333333333333428" y="375.66666666666663" width="350.66666666666663" height="57"/>
-                                                        <string key="text"> ✿ برای اطلاع از کد های تخفیف فعال و برای هرگونه سوال مشکل و پیشنهاد به کانال ما و ایدی ما در تلگرام مراجعه کنید. ایمیل ما : support@cheetateam.ir</string>
-                                                        <fontDescription key="fontDescription" name="IRANSansMobile-Medium" family="IRANSansMobile" pointSize="15"/>
-                                                        <nil key="highlightedColor"/>
-                                                        <color key="shadowColor" red="0.93725490199999995" green="0.53333333329999999" blue="0.46274509800000002" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                        <size key="shadowOffset" width="0.0" height="0.0"/>
-                                                    </label>
-                                                </subviews>
-                                                <constraints>
-                                                    <constraint firstItem="JxN-Ti-fqh" firstAttribute="leading" secondItem="ztc-33-Azy" secondAttribute="leading" constant="10" id="8YJ-GT-zWH"/>
-                                                    <constraint firstAttribute="trailing" secondItem="Xjg-4K-Inc" secondAttribute="trailing" constant="10" id="PAE-5G-GeD"/>
-                                                    <constraint firstItem="Xjg-4K-Inc" firstAttribute="leading" secondItem="ztc-33-Azy" secondAttribute="leading" constant="10" id="SKi-QQ-6aw"/>
-                                                    <constraint firstAttribute="trailing" secondItem="rwi-cb-tL4" secondAttribute="trailing" constant="10" id="jLG-hJ-8wB"/>
-                                                    <constraint firstItem="Xjg-4K-Inc" firstAttribute="width" secondItem="rwi-cb-tL4" secondAttribute="width" id="mdn-D2-0Lz"/>
-                                                    <constraint firstItem="Xjg-4K-Inc" firstAttribute="height" secondItem="rwi-cb-tL4" secondAttribute="height" id="pj5-fH-Cjf"/>
-                                                    <constraint firstAttribute="trailing" secondItem="JxN-Ti-fqh" secondAttribute="trailing" constant="10" id="saH-CD-PE1"/>
-                                                    <constraint firstItem="rwi-cb-tL4" firstAttribute="leading" secondItem="ztc-33-Azy" secondAttribute="leading" constant="10" id="yoJ-zM-TzV"/>
-                                                </constraints>
-                                            </stackView>
-                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Group2" translatesAutoresizingMaskIntoConstraints="NO" id="4T1-rk-ZCf">
-                                                <rect key="frame" x="10" y="50" width="355" height="200"/>
-                                                <constraints>
-                                                    <constraint firstAttribute="height" constant="200" id="SEE-HM-b3g"/>
-                                                </constraints>
-                                            </imageView>
-                                        </subviews>
-                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Group2" translatesAutoresizingMaskIntoConstraints="NO" id="4T1-rk-ZCf">
+                                        <rect key="frame" x="0.0" y="0.0" width="355" height="434"/>
+                                    </imageView>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="دانلود منیجر چیتا بهترین دانلود منیجر آیفون" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="iBJ-Xd-jQQ">
+                                        <rect key="frame" x="47.333333333333343" y="449" width="260.66666666666663" height="30"/>
                                         <constraints>
-                                            <constraint firstItem="ztc-33-Azy" firstAttribute="leading" secondItem="tl2-le-VNE" secondAttribute="leading" constant="10" id="5p4-di-IEY"/>
-                                            <constraint firstAttribute="trailing" secondItem="ztc-33-Azy" secondAttribute="trailing" constant="10" id="D2t-tW-3Kl"/>
-                                            <constraint firstItem="4T1-rk-ZCf" firstAttribute="top" secondItem="tl2-le-VNE" secondAttribute="top" constant="50" id="SIL-Xa-abU"/>
-                                            <constraint firstItem="ztc-33-Azy" firstAttribute="top" secondItem="4T1-rk-ZCf" secondAttribute="bottom" constant="20" id="cd0-Wj-Klv"/>
-                                            <constraint firstAttribute="trailing" secondItem="4T1-rk-ZCf" secondAttribute="trailing" constant="10" id="cq8-so-Hx7"/>
-                                            <constraint firstItem="4T1-rk-ZCf" firstAttribute="leading" secondItem="tl2-le-VNE" secondAttribute="leading" constant="10" id="ekh-CI-vd4"/>
-                                            <constraint firstAttribute="bottom" secondItem="ztc-33-Azy" secondAttribute="bottom" constant="20" id="sWn-Ge-Z1W"/>
+                                            <constraint firstAttribute="height" constant="30" id="NA7-Ly-RGn"/>
                                         </constraints>
-                                    </view>
+                                        <fontDescription key="fontDescription" name="IRANSansMobile-Bold" family="IRANSansMobile" pointSize="17"/>
+                                        <color key="textColor" systemColor="systemIndigoColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text=" برای خرید یا فعالسازی لایسنس خریداری شده از دکمه های زیر استفاده کنید" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" minimumScaleFactor="0.80000000000000004" translatesAutoresizingMaskIntoConstraints="NO" id="Va1-do-Bce">
+                                        <rect key="frame" x="18" y="494" width="319.33333333333331" height="50"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="50" id="syb-oZ-s3k"/>
+                                        </constraints>
+                                        <fontDescription key="fontDescription" name="IRANSansMobile-Bold" family="IRANSansMobile" pointSize="14"/>
+                                        <nil key="highlightedColor"/>
+                                        <color key="shadowColor" red="0.93725490196078431" green="0.53333333333333333" blue="0.46274509803921571" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                        <size key="shadowOffset" width="0.0" height="0.0"/>
+                                    </label>
+                                    <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="ایمیل خود را وارد کنید" textAlignment="center" minimumFontSize="14" clearButtonMode="whileEditing" translatesAutoresizingMaskIntoConstraints="NO" id="JxN-Ti-fqh">
+                                        <rect key="frame" x="10" y="559" width="335" height="35"/>
+                                        <color key="backgroundColor" systemColor="quaternarySystemFillColor"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="35" id="RG3-lU-L4E"/>
+                                        </constraints>
+                                        <fontDescription key="fontDescription" name="IRANSansMobile-Light" family="IRANSansMobile" pointSize="14"/>
+                                        <textInputTraits key="textInputTraits" returnKeyType="done" textContentType="email"/>
+                                    </textField>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="rwi-cb-tL4">
+                                        <rect key="frame" x="10" y="609" width="335" height="45"/>
+                                        <color key="backgroundColor" systemColor="systemIndigoColor"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="45" id="BIo-3A-GO5"/>
+                                        </constraints>
+                                        <fontDescription key="fontDescription" name="IRANSansMobile-Bold" family="IRANSansMobile" pointSize="17"/>
+                                        <state key="normal" title="خرید"/>
+                                        <connections>
+                                            <action selector="buyButton:" destination="tc6-UZ-mBV" eventType="touchUpInside" id="OIb-Di-QEv"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Xjg-4K-Inc">
+                                        <rect key="frame" x="10" y="669" width="335" height="45"/>
+                                        <color key="backgroundColor" systemColor="systemIndigoColor"/>
+                                        <fontDescription key="fontDescription" name="IRANSansMobile-Bold" family="IRANSansMobile" pointSize="17"/>
+                                        <state key="normal" title="فعالسازی مجدد"/>
+                                        <connections>
+                                            <action selector="reButton:" destination="tc6-UZ-mBV" eventType="touchUpInside" id="DWm-UE-3n0"/>
+                                        </connections>
+                                    </button>
                                 </subviews>
-                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <constraints>
-                                    <constraint firstAttribute="bottom" secondItem="tl2-le-VNE" secondAttribute="bottom" id="7Qi-ue-Me9"/>
-                                    <constraint firstItem="tl2-le-VNE" firstAttribute="top" secondItem="geb-OF-eBf" secondAttribute="top" id="Zve-o2-r9T"/>
-                                    <constraint firstItem="tl2-le-VNE" firstAttribute="leading" secondItem="geb-OF-eBf" secondAttribute="leading" id="vMf-Wm-bfO"/>
-                                    <constraint firstAttribute="trailing" secondItem="tl2-le-VNE" secondAttribute="trailing" id="y5v-za-sZ7"/>
+                                    <constraint firstItem="JxN-Ti-fqh" firstAttribute="leading" secondItem="ztc-33-Azy" secondAttribute="leading" constant="10" id="8YJ-GT-zWH"/>
+                                    <constraint firstAttribute="trailing" secondItem="Xjg-4K-Inc" secondAttribute="trailing" constant="10" id="PAE-5G-GeD"/>
+                                    <constraint firstItem="Xjg-4K-Inc" firstAttribute="leading" secondItem="ztc-33-Azy" secondAttribute="leading" constant="10" id="SKi-QQ-6aw"/>
+                                    <constraint firstAttribute="trailing" secondItem="rwi-cb-tL4" secondAttribute="trailing" constant="10" id="jLG-hJ-8wB"/>
+                                    <constraint firstItem="Xjg-4K-Inc" firstAttribute="width" secondItem="rwi-cb-tL4" secondAttribute="width" id="mdn-D2-0Lz"/>
+                                    <constraint firstItem="Xjg-4K-Inc" firstAttribute="height" secondItem="rwi-cb-tL4" secondAttribute="height" id="pj5-fH-Cjf"/>
+                                    <constraint firstAttribute="trailing" secondItem="JxN-Ti-fqh" secondAttribute="trailing" constant="10" id="saH-CD-PE1"/>
+                                    <constraint firstItem="rwi-cb-tL4" firstAttribute="leading" secondItem="ztc-33-Azy" secondAttribute="leading" constant="10" id="yoJ-zM-TzV"/>
                                 </constraints>
-                            </scrollView>
+                            </stackView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="HDQ-zM-BML"/>
                         <color key="backgroundColor" systemColor="secondarySystemGroupedBackgroundColor"/>
                         <constraints>
-                            <constraint firstItem="geb-OF-eBf" firstAttribute="leading" secondItem="HDQ-zM-BML" secondAttribute="leading" id="0Tg-Gw-VGe"/>
-                            <constraint firstItem="tl2-le-VNE" firstAttribute="width" secondItem="4aD-IF-tTb" secondAttribute="width" id="2WK-vr-JP4"/>
-                            <constraint firstItem="geb-OF-eBf" firstAttribute="bottom" secondItem="HDQ-zM-BML" secondAttribute="bottom" constant="34" id="ASe-yv-eHe"/>
-                            <constraint firstItem="geb-OF-eBf" firstAttribute="trailing" secondItem="HDQ-zM-BML" secondAttribute="trailing" id="ais-0X-fIs"/>
-                            <constraint firstItem="geb-OF-eBf" firstAttribute="top" secondItem="HDQ-zM-BML" secondAttribute="top" constant="-44" id="uB2-Jj-WBz"/>
+                            <constraint firstItem="HDQ-zM-BML" firstAttribute="bottom" secondItem="ztc-33-Azy" secondAttribute="bottom" constant="10" id="00T-DC-NzW"/>
+                            <constraint firstItem="ztc-33-Azy" firstAttribute="top" secondItem="HDQ-zM-BML" secondAttribute="top" constant="10" id="LbE-6I-AS7"/>
+                            <constraint firstItem="ztc-33-Azy" firstAttribute="leading" secondItem="4aD-IF-tTb" secondAttribute="leading" constant="10" id="fqp-sM-LpC"/>
+                            <constraint firstAttribute="trailing" secondItem="ztc-33-Azy" secondAttribute="trailing" constant="10" id="uoB-n1-PUU"/>
                         </constraints>
                     </view>
-                    <size key="freeformSize" width="375" height="700"/>
                     <connections>
                         <outlet property="emailTextField" destination="JxN-Ti-fqh" id="Taj-05-kaq"/>
                         <outlet property="firstButton" destination="rwi-cb-tL4" id="ac7-Kb-ueK"/>
-                        <outlet property="scrollView" destination="tl2-le-VNE" id="JZm-ax-hqi"/>
                         <outlet property="secondButton" destination="Xjg-4K-Inc" id="EqB-sm-7Yh"/>
+                        <outlet property="stackViewBottomAnchor" destination="00T-DC-NzW" id="3h6-oJ-Zod"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="nQt-Cw-rIY" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="6725.6000000000004" y="867.48768472906409"/>
-        </scene>
-        <!--Walkthrough View Controller-->
-        <scene sceneID="tiK-eq-vpc">
-            <objects>
-                <viewController restorationIdentifier="master" storyboardIdentifier="master" id="ha3-Cz-dG1" customClass="BWWalkthroughViewController" customModule="Cheetah" customModuleProvider="target" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" restorationIdentifier="master" id="PgI-V6-S1Q">
-                        <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
-                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <subviews>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="N4n-Ia-zK0">
-                                <rect key="frame" x="338" y="724" width="21" height="38"/>
-                                <state key="normal" image="Arrow_simple_rightt"/>
-                                <connections>
-                                    <action selector="nextPage" destination="ha3-Cz-dG1" eventType="touchUpInside" id="CkX-nw-Kya"/>
-                                </connections>
-                            </button>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="5Zs-39-fMK">
-                                <rect key="frame" x="171.66666666666666" y="730" width="32" height="32"/>
-                                <state key="normal" image="Close-3"/>
-                                <connections>
-                                    <action selector="close:" destination="ha3-Cz-dG1" eventType="touchUpInside" id="Lpn-fs-qbD"/>
-                                </connections>
-                            </button>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="OLn-1j-HGy">
-                                <rect key="frame" x="16" y="724" width="21" height="38"/>
-                                <state key="normal" image="Arrow_Simple_left"/>
-                                <connections>
-                                    <action selector="prevPage" destination="ha3-Cz-dG1" eventType="touchUpInside" id="Iq7-BA-sec"/>
-                                </connections>
-                            </button>
-                        </subviews>
-                        <viewLayoutGuide key="safeArea" id="6O3-G1-wjZ"/>
-                        <color key="backgroundColor" red="0.44333022832870483" green="0.3345940113067627" blue="0.90899783372879028" alpha="0.78487462320000001" colorSpace="custom" customColorSpace="sRGB"/>
-                        <constraints>
-                            <constraint firstItem="OLn-1j-HGy" firstAttribute="leading" secondItem="6O3-G1-wjZ" secondAttribute="leading" constant="16" id="25C-Wd-NYq"/>
-                            <constraint firstItem="6O3-G1-wjZ" firstAttribute="bottom" secondItem="OLn-1j-HGy" secondAttribute="bottom" constant="16" id="K8x-Jd-dIT"/>
-                            <constraint firstItem="6O3-G1-wjZ" firstAttribute="trailing" secondItem="N4n-Ia-zK0" secondAttribute="trailing" constant="16" id="SlF-66-sr7"/>
-                            <constraint firstItem="6O3-G1-wjZ" firstAttribute="bottom" secondItem="5Zs-39-fMK" secondAttribute="bottom" constant="16" id="hzv-Ei-rCk"/>
-                            <constraint firstItem="5Zs-39-fMK" firstAttribute="centerX" secondItem="PgI-V6-S1Q" secondAttribute="centerX" id="o2Q-lA-eGJ"/>
-                            <constraint firstItem="6O3-G1-wjZ" firstAttribute="bottom" secondItem="N4n-Ia-zK0" secondAttribute="bottom" constant="16" id="z6v-Rn-vBM"/>
-                        </constraints>
-                    </view>
-                    <connections>
-                        <outlet property="closeButton" destination="5Zs-39-fMK" id="18s-zk-VZm"/>
-                        <outlet property="nextButton" destination="N4n-Ia-zK0" id="ml6-bP-YSj"/>
-                        <outlet property="prevButton" destination="OLn-1j-HGy" id="vyG-L8-Der"/>
-                    </connections>
-                </viewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="KQI-go-47f" userLabel="First Responder" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="5221.6000000000004" y="1534.729064039409"/>
-        </scene>
-        <!--Walkthrough Page View Controller-->
-        <scene sceneID="k59-5U-qxs">
-            <objects>
-                <viewController restorationIdentifier="1" storyboardIdentifier="1" id="iVh-gs-0ym" customClass="BWWalkthroughPageViewController" customModule="Cheetah" customModuleProvider="target" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" restorationIdentifier="1" id="U2R-x6-IIi">
-                        <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
-                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <subviews>
-                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="top" spacing="50" translatesAutoresizingMaskIntoConstraints="NO" id="AIC-r0-odI">
-                                <rect key="frame" x="0.0" y="44" width="375" height="708"/>
-                                <subviews>
-                                    <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" verticalCompressionResistancePriority="749" image="5" translatesAutoresizingMaskIntoConstraints="NO" id="RH8-UJ-x7Y">
-                                        <rect key="frame" x="20" y="20.000000000000028" width="335" height="476.66666666666674"/>
-                                    </imageView>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="20r-l8-Qlk">
-                                        <rect key="frame" x="20" y="546.66666666666663" width="335" height="141.33333333333337"/>
-                                        <string key="text"> چیتا نام سریعترین و منحصر به فردترین دانلود منیجر سیستم عامل iOS است  که در خلل وجود دانلود منیجر قدرتمند وظیفه دانلود هر مدل فایلی رو به عهده میگیره چیتا میتونه به راحتی با خیال راحت تمامی فایل های شمارو دانلود کنه با قابلیت resume  اون به راحتی فایل های حجیم را دانلود کرده و لذت ببرید                                                                                                                                                                                                                                                               پس از دانلود فیلم و عکس و بازی و ... و دخیره اونا توی یه محیط امن لذت ببرید!</string>
-                                        <fontDescription key="fontDescription" name="IRANSansMobile-Bold" family="IRANSansMobile" pointSize="14"/>
-                                        <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
-                                        <nil key="highlightedColor"/>
-                                    </label>
-                                </subviews>
-                                <edgeInsets key="layoutMargins" top="20" left="20" bottom="20" right="20"/>
-                            </stackView>
-                        </subviews>
-                        <viewLayoutGuide key="safeArea" id="YUc-7N-hwX"/>
-                        <color key="backgroundColor" red="0.44333022832870483" green="0.3345940113067627" blue="0.90899783372879028" alpha="0.78487462320000001" colorSpace="custom" customColorSpace="sRGB"/>
-                        <constraints>
-                            <constraint firstItem="AIC-r0-odI" firstAttribute="top" secondItem="YUc-7N-hwX" secondAttribute="top" id="2wN-TU-IOm"/>
-                            <constraint firstAttribute="trailing" secondItem="AIC-r0-odI" secondAttribute="trailing" id="8pl-uP-dAI"/>
-                            <constraint firstAttribute="bottom" secondItem="AIC-r0-odI" secondAttribute="bottom" constant="60" id="PgW-oN-C5t"/>
-                            <constraint firstItem="AIC-r0-odI" firstAttribute="leading" secondItem="YUc-7N-hwX" secondAttribute="leading" id="e5y-Pf-7hh"/>
-                        </constraints>
-                    </view>
-                </viewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="GDI-76-DFF" userLabel="First Responder" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="5968.8000000000002" y="1534.729064039409"/>
-        </scene>
-        <!--Walkthrough Page View Controller-->
-        <scene sceneID="har-HM-T1N">
-            <objects>
-                <viewController restorationIdentifier="2" storyboardIdentifier="2" id="PtX-La-7CD" customClass="BWWalkthroughPageViewController" customModule="Cheetah" customModuleProvider="target" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" restorationIdentifier="2" id="wWV-a1-Z49">
-                        <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
-                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <subviews>
-                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="top" spacing="35" translatesAutoresizingMaskIntoConstraints="NO" id="QAr-W9-FxQ">
-                                <rect key="frame" x="0.0" y="0.0" width="375" height="752"/>
-                                <subviews>
-                                    <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" verticalCompressionResistancePriority="749" ambiguous="YES" image="1" translatesAutoresizingMaskIntoConstraints="NO" id="UdS-VZ-KO3">
-                                        <rect key="frame" x="20" y="64" width="69" height="597.66666666666663"/>
-                                    </imageView>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" text="چیتا میتونه تمام محتوای رادیوجوان اینستاگرام و یوتیوب رو واسه شما به راحتی مستقیم و دانلود کنید" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Co8-cz-M4d">
-                                        <rect key="frame" x="20" y="696.66666666666663" width="331.66666666666669" height="35.333333333333371"/>
-                                        <fontDescription key="fontDescription" name="IRANSansMobile-Bold" family="IRANSansMobile" pointSize="14"/>
-                                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                        <nil key="highlightedColor"/>
-                                    </label>
-                                </subviews>
-                                <edgeInsets key="layoutMargins" top="20" left="20" bottom="20" right="20"/>
-                            </stackView>
-                        </subviews>
-                        <viewLayoutGuide key="safeArea" id="bnv-fo-RAD"/>
-                        <color key="backgroundColor" red="0.44333022832870483" green="0.3345940113067627" blue="0.90899783372879028" alpha="0.78487462320000001" colorSpace="custom" customColorSpace="sRGB"/>
-                        <constraints>
-                            <constraint firstAttribute="trailing" secondItem="QAr-W9-FxQ" secondAttribute="trailing" id="8dg-Nk-Cpb"/>
-                            <constraint firstAttribute="bottom" secondItem="QAr-W9-FxQ" secondAttribute="bottom" constant="60" id="B0F-dI-QVN"/>
-                            <constraint firstItem="QAr-W9-FxQ" firstAttribute="leading" secondItem="bnv-fo-RAD" secondAttribute="leading" id="ZRA-vN-wxZ"/>
-                            <constraint firstItem="QAr-W9-FxQ" firstAttribute="top" secondItem="wWV-a1-Z49" secondAttribute="top" id="p9z-Po-daF"/>
-                        </constraints>
-                    </view>
-                </viewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="df4-T8-9zR" userLabel="First Responder" sceneMemberID="firstResponder"/>
-                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="fillEqually" alignment="top" id="Sl5-vC-ENh">
-                    <rect key="frame" x="0.0" y="0.0" width="375" height="768"/>
-                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                    <subviews>
-                        <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="5" translatesAutoresizingMaskIntoConstraints="NO" id="Cos-dV-8eW">
-                            <rect key="frame" x="20" y="64" width="335" height="342"/>
-                        </imageView>
-                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="right" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="RQs-Z7-vCg">
-                            <rect key="frame" x="20" y="406" width="335" height="342"/>
-                            <string key="text"> چیتا نام سریعترین و منحصر به فردترین دانلود منیجر سیستم عامل iOS است  که در خلل وجود دانلود منیجر قدرتمند وظیفه دانلود هر مدل فایلی رو به عهده میگیره چیتا میتونه به راحتی با خیال راحت تمامی فایل های شمارو دانلود کنه با قابلیت resume  اون به راحتی فایل های حجیم را دانلود کرده و لذت ببرید                                                                                                                                                                                                                                                               پس از دانلود فیلم و عکس و بازی و ... و دخیره اونا توی یه محیط امن لذت ببرید!</string>
-                            <fontDescription key="fontDescription" name="IRANSansMobile" family="IRANSansMobile" pointSize="14"/>
-                            <nil key="highlightedColor"/>
-                        </label>
-                    </subviews>
-                    <viewLayoutGuide key="safeArea" id="d1M-eW-wMj"/>
-                    <edgeInsets key="layoutMargins" top="20" left="20" bottom="20" right="20"/>
-                </stackView>
-            </objects>
-            <point key="canvasLocation" x="5968.8000000000002" y="867.48768472906409"/>
-        </scene>
-        <!--Walkthrough Page View Controller-->
-        <scene sceneID="Rpe-N4-hPg">
-            <objects>
-                <viewController restorationIdentifier="3" storyboardIdentifier="3" id="HXM-db-jIl" customClass="BWWalkthroughPageViewController" customModule="Cheetah" customModuleProvider="target" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" restorationIdentifier="3" id="Not-Kt-FxQ">
-                        <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
-                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <subviews>
-                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="top" spacing="35" translatesAutoresizingMaskIntoConstraints="NO" id="HXu-ud-gs8">
-                                <rect key="frame" x="0.0" y="44" width="375" height="708"/>
-                                <subviews>
-                                    <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" verticalCompressionResistancePriority="749" ambiguous="YES" image="3" translatesAutoresizingMaskIntoConstraints="NO" id="7LE-sx-RlV">
-                                        <rect key="frame" x="20" y="20" width="77" height="544.66666666666663"/>
-                                    </imageView>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="bFF-g8-jIe">
-                                        <rect key="frame" x="20" y="599.66666666666663" width="330" height="88.333333333333371"/>
-                                        <string key="text"> چیتا مجهز به قابلیتی برای دانلود در پس زمینه می باشد برای این منظور گزینه دانلود در پس زمینه رو فعال کنید  و با خیال راحت گوشی را کنار  گذاشته و منتظر اتمام دانلود باشید! کاری که هیچ دانلود منیجری در ایفون قادر به انجام نیست!! </string>
-                                        <fontDescription key="fontDescription" name="IRANSansMobile-Bold" family="IRANSansMobile" pointSize="14"/>
-                                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                        <nil key="highlightedColor"/>
-                                    </label>
-                                </subviews>
-                                <edgeInsets key="layoutMargins" top="20" left="20" bottom="20" right="20"/>
-                            </stackView>
-                        </subviews>
-                        <viewLayoutGuide key="safeArea" id="2FZ-aI-Tdx"/>
-                        <color key="backgroundColor" red="0.44333022832870483" green="0.3345940113067627" blue="0.90899783372879028" alpha="0.78487462320000001" colorSpace="custom" customColorSpace="sRGB"/>
-                        <constraints>
-                            <constraint firstAttribute="bottom" secondItem="HXu-ud-gs8" secondAttribute="bottom" constant="60" id="0UI-Kg-BoN"/>
-                            <constraint firstAttribute="trailing" secondItem="HXu-ud-gs8" secondAttribute="trailing" id="ExF-TH-aM0"/>
-                            <constraint firstItem="HXu-ud-gs8" firstAttribute="top" secondItem="2FZ-aI-Tdx" secondAttribute="top" id="aoC-3u-jOv"/>
-                            <constraint firstItem="HXu-ud-gs8" firstAttribute="leading" secondItem="2FZ-aI-Tdx" secondAttribute="leading" id="sZy-0Q-BlN"/>
-                        </constraints>
-                    </view>
-                </viewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="FyS-eu-4mJ" userLabel="First Responder" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="6682.3999999999996" y="1534.729064039409"/>
-        </scene>
-        <!--Walkthrough Page View Controller-->
-        <scene sceneID="XgU-hx-wNx">
-            <objects>
-                <viewController restorationIdentifier="4" storyboardIdentifier="4" id="BLc-8b-kbY" customClass="BWWalkthroughPageViewController" customModule="Cheetah" customModuleProvider="target" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" id="rNa-ki-eHb">
-                        <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
-                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <subviews>
-                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="top" spacing="35" translatesAutoresizingMaskIntoConstraints="NO" id="OQx-Vc-ZRH">
-                                <rect key="frame" x="0.0" y="44" width="375" height="708"/>
-                                <subviews>
-                                    <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" verticalCompressionResistancePriority="749" ambiguous="YES" image="2" translatesAutoresizingMaskIntoConstraints="NO" id="ejU-FS-9t0">
-                                        <rect key="frame" x="20" y="20" width="77" height="580"/>
-                                    </imageView>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="0Cw-NI-ybl">
-                                        <rect key="frame" x="20" y="635" width="329" height="53"/>
-                                        <string key="text">همه فایل های شما در یک جا دسته بندی میشه و با قابلیت اشتراک گذاری به آسانی تمام دانلود های خودتون رو با بقیه برنامه ها به اشتراک بگذارید </string>
-                                        <fontDescription key="fontDescription" name="IRANSansMobile-Bold" family="IRANSansMobile" pointSize="14"/>
-                                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                        <nil key="highlightedColor"/>
-                                    </label>
-                                </subviews>
-                                <edgeInsets key="layoutMargins" top="20" left="20" bottom="20" right="20"/>
-                            </stackView>
-                        </subviews>
-                        <viewLayoutGuide key="safeArea" id="m0n-z3-eYK"/>
-                        <color key="backgroundColor" red="0.44333022832870483" green="0.3345940113067627" blue="0.90899783372879028" alpha="0.78487462320000001" colorSpace="custom" customColorSpace="sRGB"/>
-                        <constraints>
-                            <constraint firstItem="OQx-Vc-ZRH" firstAttribute="leading" secondItem="m0n-z3-eYK" secondAttribute="leading" id="Iuz-5r-38P"/>
-                            <constraint firstItem="OQx-Vc-ZRH" firstAttribute="top" secondItem="m0n-z3-eYK" secondAttribute="top" id="NfY-Me-rS4"/>
-                            <constraint firstAttribute="trailing" secondItem="OQx-Vc-ZRH" secondAttribute="trailing" id="du0-pK-vyI"/>
-                            <constraint firstAttribute="bottom" secondItem="OQx-Vc-ZRH" secondAttribute="bottom" constant="60" id="g4e-fn-CEq"/>
-                        </constraints>
-                    </view>
-                </viewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="rJz-Vl-SCt" userLabel="First Responder" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="5221.6000000000004" y="868.22660098522169"/>
-        </scene>
-        <!--Setting View Controller-->
-        <scene sceneID="549-zt-uOt">
-            <objects>
-                <viewController storyboardIdentifier="setting" useStoryboardIdentifierAsRestorationIdentifier="YES" id="wwU-nb-OlP" customClass="SettingViewController" customModule="Cheetah" customModuleProvider="target" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" id="13I-fF-UE0">
-                        <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
-                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <subviews>
-                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="20" translatesAutoresizingMaskIntoConstraints="NO" id="XCl-It-2JC">
-                                <rect key="frame" x="5" y="69" width="365" height="308"/>
-                                <subviews>
-                                    <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="20" translatesAutoresizingMaskIntoConstraints="NO" id="p6E-hs-4U6">
-                                        <rect key="frame" x="5" y="0.0" width="355" height="31"/>
-                                        <subviews>
-                                            <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ubw-i9-Etf">
-                                                <rect key="frame" x="0.0" y="0.0" width="51" height="31"/>
-                                                <color key="onTintColor" systemColor="systemIndigoColor"/>
-                                                <connections>
-                                                    <action selector="backgroundSwitch:" destination="wwU-nb-OlP" eventType="valueChanged" id="ul4-kP-SZl"/>
-                                                </connections>
-                                            </switch>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="دانلود در پس زمینه" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumScaleFactor="0.5" translatesAutoresizingMaskIntoConstraints="NO" id="s8p-iV-PJD">
-                                                <rect key="frame" x="69" y="4.6666666666666714" width="286" height="21.666666666666668"/>
-                                                <fontDescription key="fontDescription" name="IRANSansMobile-Medium" family="IRANSansMobile" pointSize="17"/>
-                                                <nil key="highlightedColor"/>
-                                            </label>
-                                        </subviews>
-                                    </stackView>
-                                    <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="20" translatesAutoresizingMaskIntoConstraints="NO" id="GOm-19-OeZ">
-                                        <rect key="frame" x="5" y="51" width="355" height="31"/>
-                                        <subviews>
-                                            <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="mCL-At-vUl">
-                                                <rect key="frame" x="0.0" y="0.0" width="51" height="31"/>
-                                                <color key="onTintColor" systemColor="systemIndigoColor"/>
-                                                <connections>
-                                                    <action selector="notifySwitch:" destination="wwU-nb-OlP" eventType="valueChanged" id="Xn6-uV-P2Y"/>
-                                                </connections>
-                                            </switch>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="اطلاع اتمام دانلود" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumScaleFactor="0.5" translatesAutoresizingMaskIntoConstraints="NO" id="SMY-4Y-RWa">
-                                                <rect key="frame" x="69" y="4.6666666666666714" width="286" height="21.666666666666668"/>
-                                                <fontDescription key="fontDescription" name="IRANSansMobile-Medium" family="IRANSansMobile" pointSize="17"/>
-                                                <nil key="textColor"/>
-                                                <nil key="highlightedColor"/>
-                                            </label>
-                                        </subviews>
-                                    </stackView>
-                                    <stackView opaque="NO" contentMode="scaleToFill" alignment="bottom" spacing="20" translatesAutoresizingMaskIntoConstraints="NO" id="nS3-0i-rmS">
-                                        <rect key="frame" x="5" y="102" width="355" height="31"/>
-                                        <subviews>
-                                            <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="ELL-6t-Zch">
-                                                <rect key="frame" x="0.0" y="0.0" width="51" height="31"/>
-                                                <color key="onTintColor" systemColor="systemIndigoColor"/>
-                                                <connections>
-                                                    <action selector="tapNextSwitch:" destination="wwU-nb-OlP" eventType="valueChanged" id="KGn-px-luy"/>
-                                                </connections>
-                                            </switch>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="شروع دانلود بعدی پس از اتمام دانلود" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumScaleFactor="0.5" translatesAutoresizingMaskIntoConstraints="NO" id="eAb-QT-alW">
-                                                <rect key="frame" x="69" y="12" width="286" height="19"/>
-                                                <fontDescription key="fontDescription" name="IRANSansMobile-Medium" family="IRANSansMobile" pointSize="15"/>
-                                                <nil key="textColor"/>
-                                                <nil key="highlightedColor"/>
-                                            </label>
-                                        </subviews>
-                                    </stackView>
-                                    <stackView opaque="NO" contentMode="scaleToFill" distribution="fillProportionally" alignment="center" spacing="1" translatesAutoresizingMaskIntoConstraints="NO" id="J4t-yd-vax">
-                                        <rect key="frame" x="5" y="153" width="355" height="31"/>
-                                        <subviews>
-                                            <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="tOt-ei-mOH">
-                                                <rect key="frame" x="0.0" y="0.0" width="242.33333333333334" height="32"/>
-                                                <color key="backgroundColor" systemColor="tertiarySystemGroupedBackgroundColor"/>
-                                                <segments>
-                                                    <segment title="روشن"/>
-                                                    <segment title="تیره"/>
-                                                    <segment title="خودکار"/>
-                                                </segments>
-                                                <color key="selectedSegmentTintColor" systemColor="systemIndigoColor"/>
-                                                <connections>
-                                                    <action selector="themeChanged:" destination="wwU-nb-OlP" eventType="valueChanged" id="o4T-2g-izq"/>
-                                                </connections>
-                                            </segmentedControl>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="ظاهر برنامه" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Xdc-hc-St4">
-                                                <rect key="frame" x="243.33333333333334" y="4.6666666666666572" width="111.66666666666666" height="21.666666666666668"/>
-                                                <fontDescription key="fontDescription" name="IRANSansMobile-Medium" family="IRANSansMobile" pointSize="17"/>
-                                                <nil key="textColor"/>
-                                                <nil key="highlightedColor"/>
-                                            </label>
-                                        </subviews>
-                                    </stackView>
-                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="7PG-AJ-JV8">
-                                        <rect key="frame" x="15" y="204" width="335" height="34"/>
-                                        <color key="backgroundColor" systemColor="systemIndigoColor"/>
-                                        <fontDescription key="fontDescription" name="IRANSansMobile-Medium" family="IRANSansMobile" pointSize="17"/>
-                                        <state key="normal" title="جداسازی لایسنس">
-                                            <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                        </state>
-                                        <connections>
-                                            <action selector="resetButton:" destination="wwU-nb-OlP" eventType="touchUpInside" id="uOO-45-LsW"/>
-                                        </connections>
-                                    </button>
-                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="xHM-KA-1Md">
-                                        <rect key="frame" x="72" y="258" width="221" height="50"/>
-                                        <constraints>
-                                            <constraint firstAttribute="width" secondItem="xHM-KA-1Md" secondAttribute="height" multiplier="221:50" id="Qu6-05-ln9"/>
-                                        </constraints>
-                                        <state key="normal" image="telegram"/>
-                                        <connections>
-                                            <action selector="telegramButton:" destination="wwU-nb-OlP" eventType="touchUpInside" id="8oG-EK-HCE"/>
-                                        </connections>
-                                    </button>
-                                </subviews>
-                                <constraints>
-                                    <constraint firstItem="nS3-0i-rmS" firstAttribute="leading" secondItem="XCl-It-2JC" secondAttribute="leading" constant="5" id="3o6-F8-Hr7"/>
-                                    <constraint firstItem="p6E-hs-4U6" firstAttribute="leading" secondItem="XCl-It-2JC" secondAttribute="leading" constant="5" id="AuK-gt-7Sh"/>
-                                    <constraint firstItem="7PG-AJ-JV8" firstAttribute="leading" secondItem="XCl-It-2JC" secondAttribute="leading" constant="15" id="B7G-7r-UpG"/>
-                                    <constraint firstItem="GOm-19-OeZ" firstAttribute="leading" secondItem="XCl-It-2JC" secondAttribute="leading" constant="5" id="PfE-JC-9Mk"/>
-                                    <constraint firstAttribute="trailing" secondItem="p6E-hs-4U6" secondAttribute="trailing" constant="5" id="UHW-sm-7Dj"/>
-                                    <constraint firstAttribute="trailing" secondItem="GOm-19-OeZ" secondAttribute="trailing" constant="5" id="UUJ-Ve-mms"/>
-                                    <constraint firstItem="J4t-yd-vax" firstAttribute="leading" secondItem="XCl-It-2JC" secondAttribute="leading" constant="5" id="W7O-A3-nep"/>
-                                    <constraint firstAttribute="trailing" secondItem="7PG-AJ-JV8" secondAttribute="trailing" constant="15" id="e2y-Zv-TPd"/>
-                                    <constraint firstAttribute="trailing" secondItem="nS3-0i-rmS" secondAttribute="trailing" constant="5" id="ezG-Nq-Tpp"/>
-                                    <constraint firstAttribute="trailing" secondItem="J4t-yd-vax" secondAttribute="trailing" constant="5" id="lKY-sW-cM1"/>
-                                </constraints>
-                            </stackView>
-                        </subviews>
-                        <viewLayoutGuide key="safeArea" id="xgs-XN-XJQ"/>
-                        <color key="backgroundColor" systemColor="secondarySystemBackgroundColor"/>
-                        <constraints>
-                            <constraint firstItem="xgs-XN-XJQ" firstAttribute="trailing" secondItem="XCl-It-2JC" secondAttribute="trailing" constant="5" id="6c8-Ve-jUa"/>
-                            <constraint firstItem="XCl-It-2JC" firstAttribute="leading" secondItem="xgs-XN-XJQ" secondAttribute="leading" constant="5" id="7rD-12-BdF"/>
-                            <constraint firstItem="XCl-It-2JC" firstAttribute="top" secondItem="xgs-XN-XJQ" secondAttribute="top" constant="25" id="hYZ-fi-5zQ"/>
-                        </constraints>
-                    </view>
-                    <connections>
-                        <outlet property="backSwitch" destination="ubw-i9-Etf" id="IJc-VH-Pfa"/>
-                        <outlet property="licenceButton" destination="7PG-AJ-JV8" id="OR0-z6-UFC"/>
-                        <outlet property="nextSwitch" destination="ELL-6t-Zch" id="ldc-bv-Im4"/>
-                        <outlet property="notifSwitch" destination="mCL-At-vUl" id="92e-DW-Zer"/>
-                        <outlet property="themeControll" destination="tOt-ei-mOH" id="gEG-Ki-pbG"/>
-                        <outlet property="themeStack" destination="J4t-yd-vax" id="rbw-Wt-OZR"/>
-                    </connections>
-                </viewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="REt-uT-qhU" userLabel="First Responder" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="1116" y="87.931034482758619"/>
-        </scene>
-        <!--Extract Table View Controller-->
-        <scene sceneID="dge-fc-Zfo">
-            <objects>
-                <tableViewController storyboardIdentifier="extract" useStoryboardIdentifierAsRestorationIdentifier="YES" id="F4m-vS-pO7" customClass="ExtractTableViewController" customModule="Cheetah" customModuleProvider="target" sceneMemberID="viewController">
-                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" id="zjs-0v-R9c">
-                        <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
-                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                        <prototypes>
-                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="reuseIdentifier" id="gjV-yq-nBY">
-                                <rect key="frame" x="0.0" y="24.333333969116211" width="375" height="43.666667938232422"/>
-                                <autoresizingMask key="autoresizingMask"/>
-                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="gjV-yq-nBY" id="E4f-mX-shN">
-                                    <rect key="frame" x="0.0" y="0.0" width="375" height="43.666667938232422"/>
-                                    <autoresizingMask key="autoresizingMask"/>
-                                </tableViewCellContentView>
-                            </tableViewCell>
-                        </prototypes>
-                        <connections>
-                            <outlet property="dataSource" destination="F4m-vS-pO7" id="yJg-ad-hs0"/>
-                            <outlet property="delegate" destination="F4m-vS-pO7" id="LOM-gu-RII"/>
-                        </connections>
-                    </tableView>
-                </tableViewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="udX-7K-me7" userLabel="First Responder" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="1861.5999999999999" y="90.886699507389167"/>
+            <point key="canvasLocation" x="1990" y="910"/>
         </scene>
         <!--Table View Controller-->
         <scene sceneID="Ah4-jo-E5q">
@@ -946,7 +512,7 @@
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Xd6-he-guw" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="2567.1999999999998" y="90.886699507389167"/>
+            <point key="canvasLocation" x="1060" y="122"/>
         </scene>
         <!--Web Kit View Controller-->
         <scene sceneID="WmX-VI-Lek">
@@ -1074,6 +640,12 @@
                         <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="There are no Files here" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="F5S-7g-5lD">
+                                <rect key="frame" x="111.00000000000001" y="397.66666666666669" width="153.33333333333337" height="17"/>
+                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="14"/>
+                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
                             <searchBar contentMode="redraw" searchBarStyle="minimal" placeholder="Search" translatesAutoresizingMaskIntoConstraints="NO" id="rSV-mj-Q9H">
                                 <rect key="frame" x="0.0" y="88" width="375" height="50"/>
                                 <constraints>
@@ -1098,7 +670,9 @@
                             <constraint firstItem="zvT-pU-jjb" firstAttribute="bottom" secondItem="nsP-9a-iHP" secondAttribute="bottom" id="Nvf-XA-GZR"/>
                             <constraint firstItem="zvT-pU-jjb" firstAttribute="top" secondItem="rSV-mj-Q9H" secondAttribute="bottom" id="Txf-CB-mDc"/>
                             <constraint firstItem="rSV-mj-Q9H" firstAttribute="leading" secondItem="nsP-9a-iHP" secondAttribute="leading" id="YR6-pv-2Ph"/>
+                            <constraint firstItem="F5S-7g-5lD" firstAttribute="centerX" secondItem="36G-3R-l7B" secondAttribute="centerX" id="bPG-wy-2gu"/>
                             <constraint firstItem="rSV-mj-Q9H" firstAttribute="top" secondItem="nsP-9a-iHP" secondAttribute="top" id="ibN-H2-0Mz"/>
+                            <constraint firstItem="F5S-7g-5lD" firstAttribute="centerY" secondItem="36G-3R-l7B" secondAttribute="centerY" id="qky-zZ-Pv1"/>
                             <constraint firstItem="zvT-pU-jjb" firstAttribute="trailing" secondItem="nsP-9a-iHP" secondAttribute="trailing" id="vo1-Nm-tzY"/>
                         </constraints>
                     </view>
@@ -1115,19 +689,11 @@
         </scene>
     </scenes>
     <resources>
-        <image name="1" width="69" height="70"/>
-        <image name="2" width="77" height="56"/>
-        <image name="3" width="77" height="77"/>
-        <image name="5" width="983" height="1877"/>
-        <image name="Arrow_Simple_left" width="21" height="38"/>
-        <image name="Arrow_simple_rightt" width="21" height="38"/>
-        <image name="Close-3" width="32" height="32"/>
         <image name="Copy" width="40" height="40"/>
         <image name="Group2" width="2219" height="741"/>
         <image name="folder.fill" catalog="system" width="128" height="97"/>
         <image name="gearshape.fill" catalog="system" width="128" height="121"/>
         <image name="plus" catalog="system" width="128" height="113"/>
-        <image name="telegram" width="221" height="50"/>
         <systemColor name="labelColor">
             <color white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
@@ -1136,6 +702,9 @@
         </systemColor>
         <systemColor name="quaternarySystemFillColor">
             <color red="0.45490196078431372" green="0.45490196078431372" blue="0.50196078431372548" alpha="0.080000000000000002" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="secondaryLabelColor">
+            <color red="0.23529411764705882" green="0.23529411764705882" blue="0.2627450980392157" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
         <systemColor name="secondarySystemBackgroundColor">
             <color red="0.94901960784313721" green="0.94901960784313721" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
@@ -1154,9 +723,6 @@
         </systemColor>
         <systemColor name="systemOrangeColor">
             <color red="1" green="0.58431372549019611" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-        </systemColor>
-        <systemColor name="tertiarySystemGroupedBackgroundColor">
-            <color red="0.94901960784313721" green="0.94901960784313721" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
     </resources>
 </document>

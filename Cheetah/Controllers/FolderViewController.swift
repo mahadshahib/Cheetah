@@ -16,7 +16,11 @@ class FolderViewController: UIViewController {
     var dir : String?
     var files = [File]() {
         didSet {
-            print(files)
+            if files.isEmpty == true {
+                filesTableView.backgroundColor = .clear
+            } else {
+                filesTableView.backgroundColor = self.view.backgroundColor
+            }
             self.filesTableView.reloadData()
         }
     }

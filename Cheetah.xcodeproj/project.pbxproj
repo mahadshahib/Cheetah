@@ -7,11 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		0C016260212348BD00927724 /* SettingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C01625F212348BD00927724 /* SettingViewController.swift */; };
 		0C154D7D236EFF2A0027E623 /* RJWebKitViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C154D7C236EFF2A0027E623 /* RJWebKitViewController.swift */; };
-		0C154D81236F10060027E623 /* MetaData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C154D7F236F10060027E623 /* MetaData.swift */; };
-		0C1B020F213A286600C7628C /* BWWalkthroughPageViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C1B020D213A286600C7628C /* BWWalkthroughPageViewController.swift */; };
-		0C1B0210213A286600C7628C /* BWWalkthroughViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C1B020E213A286600C7628C /* BWWalkthroughViewController.swift */; };
 		0C1E2ABA21110AD000A54CCA /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C1E2AB921110AD000A54CCA /* AppDelegate.swift */; };
 		0C1E2ABC21110AD000A54CCA /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C1E2ABB21110AD000A54CCA /* ViewController.swift */; };
 		0C1E2ABF21110AD000A54CCA /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 0C1E2ABD21110AD000A54CCA /* Main.storyboard */; };
@@ -46,7 +42,6 @@
 		0CB0537A2557D7FD00C9CB48 /* Colors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CB053792557D7FD00C9CB48 /* Colors.swift */; };
 		0CB13AAA21A4A4F0000CE94B /* YoutubeTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CB13AA921A4A4F0000CE94B /* YoutubeTableViewController.swift */; };
 		0CB6DF66267FABA600E468C7 /* MoreViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CB6DF65267FABA600E468C7 /* MoreViewController.swift */; };
-		0CBBD09F217C8B8700D969F7 /* ExtractTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CBBD09E217C8B8700D969F7 /* ExtractTableViewController.swift */; };
 		0CBBD0A1217CE6D500D969F7 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0CBBD0A0217CE6D400D969F7 /* Assets.xcassets */; };
 		0CBC30172666D4D300321D26 /* NetworkManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CBC30162666D4D300321D26 /* NetworkManager.swift */; };
 		0CC5079B2130250A00593656 /* PurchaseViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CC5079A2130250A00593656 /* PurchaseViewController.swift */; };
@@ -69,12 +64,8 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		0C01625F212348BD00927724 /* SettingViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingViewController.swift; sourceTree = "<group>"; };
 		0C154D7C236EFF2A0027E623 /* RJWebKitViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RJWebKitViewController.swift; sourceTree = "<group>"; };
-		0C154D7F236F10060027E623 /* MetaData.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MetaData.swift; sourceTree = "<group>"; };
 		0C16986F212B503F0080DF90 /* Cheetah.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Cheetah.entitlements; sourceTree = "<group>"; };
-		0C1B020D213A286600C7628C /* BWWalkthroughPageViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BWWalkthroughPageViewController.swift; sourceTree = "<group>"; };
-		0C1B020E213A286600C7628C /* BWWalkthroughViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BWWalkthroughViewController.swift; sourceTree = "<group>"; };
 		0C1E2AB621110AD000A54CCA /* Cheetah.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Cheetah.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		0C1E2AB921110AD000A54CCA /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		0C1E2ABB21110AD000A54CCA /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
@@ -111,7 +102,6 @@
 		0CB053792557D7FD00C9CB48 /* Colors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Colors.swift; sourceTree = "<group>"; };
 		0CB13AA921A4A4F0000CE94B /* YoutubeTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YoutubeTableViewController.swift; sourceTree = "<group>"; };
 		0CB6DF65267FABA600E468C7 /* MoreViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoreViewController.swift; sourceTree = "<group>"; };
-		0CBBD09E217C8B8700D969F7 /* ExtractTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtractTableViewController.swift; sourceTree = "<group>"; };
 		0CBBD0A0217CE6D400D969F7 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		0CBC30162666D4D300321D26 /* NetworkManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkManager.swift; sourceTree = "<group>"; };
 		0CC5079A2130250A00593656 /* PurchaseViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurchaseViewController.swift; sourceTree = "<group>"; };
@@ -189,7 +179,6 @@
 				0CD41E7E24A2A3A40023F12B /* User.swift */,
 				0C3DE5CA24B3ACFF00A2FEEC /* YoutubeJSONModel.swift */,
 				0C8A27E823BCED0300D72407 /* Units.swift */,
-				0C154D7F236F10060027E623 /* MetaData.swift */,
 				0CA75FDB2662B20F00A721DB /* DownloadModel.xcdatamodeld */,
 				0CF6B7CF267668E90053C725 /* FileModel.swift */,
 				0CE7112D2677F0D600029EEF /* UTI.swift */,
@@ -220,13 +209,9 @@
 			children = (
 				0C1E2AB921110AD000A54CCA /* AppDelegate.swift */,
 				0C1E2ABB21110AD000A54CCA /* ViewController.swift */,
-				0C01625F212348BD00927724 /* SettingViewController.swift */,
 				0CC5079A2130250A00593656 /* PurchaseViewController.swift */,
-				0CBBD09E217C8B8700D969F7 /* ExtractTableViewController.swift */,
 				0C154D7C236EFF2A0027E623 /* RJWebKitViewController.swift */,
 				0CB13AA921A4A4F0000CE94B /* YoutubeTableViewController.swift */,
-				0C1B020D213A286600C7628C /* BWWalkthroughPageViewController.swift */,
-				0C1B020E213A286600C7628C /* BWWalkthroughViewController.swift */,
 				0CAF73E8266D4868004EF4D9 /* AddLinkViewController.swift */,
 				0CF6B7C1267379080053C725 /* GradientTabBar.swift */,
 				0CF6B7C326737AD20053C725 /* GradientNavigationBar.swift */,
@@ -439,12 +424,10 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				0C016260212348BD00927724 /* SettingViewController.swift in Sources */,
 				0C1E2ABC21110AD000A54CCA /* ViewController.swift in Sources */,
 				0C2744F925CC8B3800E9D3F1 /* InstagramModel.swift in Sources */,
 				0C8A27E923BCED0300D72407 /* Units.swift in Sources */,
 				0CF6B7C2267379080053C725 /* GradientTabBar.swift in Sources */,
-				0CBBD09F217C8B8700D969F7 /* ExtractTableViewController.swift in Sources */,
 				0CB053772557BC4A00C9CB48 /* CurveView.swift in Sources */,
 				0CF6B7D0267668E90053C725 /* FileModel.swift in Sources */,
 				0C3DE5CB24B3ACFF00A2FEEC /* YoutubeJSONModel.swift in Sources */,
@@ -464,16 +447,13 @@
 				0C154D7D236EFF2A0027E623 /* RJWebKitViewController.swift in Sources */,
 				0CF6B7CD267516950053C725 /* FileTableViewCell.swift in Sources */,
 				0C9E47532111ED9F002CECF8 /* myTableViewCell.swift in Sources */,
-				0C1B0210213A286600C7628C /* BWWalkthroughViewController.swift in Sources */,
 				0CF6B7C6267514750053C725 /* FilesViewController.swift in Sources */,
 				0CB6DF66267FABA600E468C7 /* MoreViewController.swift in Sources */,
-				0C1B020F213A286600C7628C /* BWWalkthroughPageViewController.swift in Sources */,
 				0CD41E7D24A2A38E0023F12B /* Post.swift in Sources */,
 				0CB13AAA21A4A4F0000CE94B /* YoutubeTableViewController.swift in Sources */,
 				0CAF73E5266CF1B7004EF4D9 /* CellGradientView.swift in Sources */,
 				0CBC30172666D4D300321D26 /* NetworkManager.swift in Sources */,
 				0C56150622C3A78000325449 /* ProgressBar.swift in Sources */,
-				0C154D81236F10060027E623 /* MetaData.swift in Sources */,
 				0CF6B7CA267516670053C725 /* SearchViewController.swift in Sources */,
 				0CAF73E9266D4868004EF4D9 /* AddLinkViewController.swift in Sources */,
 				0CE7112E2677F0D600029EEF /* UTI.swift in Sources */,

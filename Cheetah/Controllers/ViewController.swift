@@ -17,7 +17,7 @@ import MobileCoreServices
 import CoreData
 
 
-class ViewController : UIViewController , UITableViewDelegate , UITableViewDataSource , BWWalkthroughViewControllerDelegate {
+class ViewController : UIViewController , UITableViewDelegate , UITableViewDataSource {
    
     
     // MARK: - Variables
@@ -26,7 +26,15 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     let center = UNUserNotificationCenter.current()
     let options: UNAuthorizationOptions = [.alert, .sound]
     let filemanager = FileManager.default
-    var downloadList: [NSManagedObject] = []
+    var downloadList: [NSManagedObject] = [] {
+        didSet {
+            if downloadList.isEmpty == true {
+                downloadTableView.backgroundColor = .clear
+            } else {
+                downloadTableView.backgroundColor = self.view.backgroundColor
+            }
+        }
+    }
     let core = CoreDataStack.shared
     var timer : Timer!
     
@@ -82,22 +90,11 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         setupUI()
         coreDataNotificationSetup()
         self.fetchData()
-        
-        
-    
-       
-
-        
     }
     func setupUI() {
-        
-        
         NotificationCenter.default.addObserver(self, selector: #selector(youtubeList), name: NSNotification.Name(rawValue: "youtube"), object: nil)
         NotificationCenter.default.addObserver(self,selector: #selector(self.mlinkCame),name: NSNotification.Name(rawValue: "reload"),object: nil)
         NotificationCenter.default.addObserver(self,selector: #selector(self.rjAddLink(notification:)),name: NSNotification.Name(rawValue: "rjWebReload"),object: nil)
-        
-    
-  
         //TableView Delegate and DataSource and CustomCell
         
         downloadTableView.delegate = self
@@ -301,6 +298,19 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
             DownloadManager.shared.handleDownload(remoteURL: url)
  
         }
+        let cell = tableView.cellForRow(at: indexPath) as! myTableViewCell
+        
+        UIView.animate(withDuration: 0.2) {
+            cell.stackViewBackgroundView.backgroundColor = UIColor.gray.withAlphaComponent(0.5)
+        } completion: {_ in
+            UIView.animate(withDuration: 0.2) {
+                cell.stackViewBackgroundView.backgroundColor = ColorCompatibility.secondarySystemGroupedBackground
+            }
+            
+        }
+
+            
+    
         tableView.deselectRow(at: indexPath, animated: true)
     
     }
@@ -539,7 +549,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     func getYoutubeLink (url : String) {
         
         self.view.isUserInteractionEnabled = false
-        if let link = URL(string: "https://cheeta.herokuapp.com/json?url=\(url)") {
+        if let link = URL(string: "https://alltubedownload.net/json?url=\(url)") {
             ProgressHUD.show()
             
             
@@ -554,6 +564,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
                     return
                 }
                 do {
+                   
                     let JSON = try JSONDecoder().decode(YouTube.self, from: safedata)
                     DispatchQueue.main.async {
                         let youtubeVC = UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "youtube") as! TableViewController
@@ -567,9 +578,10 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
                 }
                     
                 catch {
+                    DispatchQueue.main.async {
                     ProgressHUD.dismiss()
                     self.view.isUserInteractionEnabled = true
-                    DispatchQueue.main.async {
+
                         SCLAlertView().showError("Error", subTitle:  "\(error.localizedDescription)")
                     }
                 

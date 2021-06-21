@@ -54,6 +54,10 @@ class MoreViewController: UIViewController {
            fetchData()
         // Do any additional setup after loading the view.
     }
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(true)
+        fetchData()
+    }
     func fetchData() {
         if let receivedData = KeyChain.load(key: "paid") {
             purchaseState = receivedData.to(type: Bool.self)

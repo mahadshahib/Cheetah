@@ -169,6 +169,7 @@
                 <outlet property="progressLabel" destination="0KE-91-VCz" id="ZCr-pU-3Oj"/>
                 <outlet property="remainLabel" destination="VDE-nu-vrl" id="78H-wa-huQ"/>
                 <outlet property="sizeLabel" destination="Tha-lP-O5q" id="xwV-cH-ZcL"/>
+                <outlet property="stackViewBackgroundView" destination="44X-wZ-jOv" id="cZd-Ld-1ez"/>
                 <outlet property="typeImage" destination="CBn-CO-mZZ" id="c2e-N4-soZ"/>
             </connections>
             <point key="canvasLocation" x="-11552.799999999999" y="-13.493253373313344"/>

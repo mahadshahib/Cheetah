@@ -18,12 +18,12 @@ class PurchaseViewController: UIViewController  , UITextFieldDelegate {
     let me = PFQuery(className: "Cheetah")
     let me2 = PFQuery(className: "Sibche")
     let defualts = UserDefaults.standard
+    @IBOutlet weak var stackViewBottomAnchor: NSLayoutConstraint!
     
     @IBOutlet weak var firstButton: UIButton!
     
     @IBOutlet weak var secondButton: UIButton!
     
-    @IBOutlet weak var scrollView: UIView!
     
     @objc func payment(notification: NSNotification){
         //load data here
@@ -40,15 +40,25 @@ class PurchaseViewController: UIViewController  , UITextFieldDelegate {
         super.viewDidLoad()
         firstButton.makeRound()
         secondButton.makeRound()
-        
-        
         NotificationCenter.default.addObserver(self, selector: #selector(payment(notification:)), name: NSNotification.Name(rawValue: "load"), object: nil)
         self.hideKeyboardWhenTappedAround()
-        
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(keyboardWillShow),
+            name: UIResponder.keyboardWillShowNotification,
+            object: nil
+        )
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(dismissKeyboard4),
+            name: UIResponder.keyboardWillHideNotification,
+            object: nil
+        )
         
         
         // Do any additional setup after loading the view.
     }
+    
     override func viewDidAppear(_ animated: Bool) {
         emailTextField.delegate = self
 
@@ -61,19 +71,35 @@ class PurchaseViewController: UIViewController  , UITextFieldDelegate {
         // Dispose of any resources that can be recreated.
     }
     
-    @IBAction func telegramButton(_ sender: Any) {
-        
-        let botURL = URL.init(string: "tg://resolve?domain=cheetateam")
-        let botURLsafari = URL.init(string: "https://telegram.me/cheetateam")
-        
-        if UIApplication.shared.canOpenURL(botURL!) {
-            UIApplication.shared.open(botURL!)
-            
-        } else {
-            // Telegram is not installed.
-            
-            UIApplication.shared.open(botURLsafari!)
-        }
+    @objc func dismissKeyboard4() {
+        view.endEditing(true)
+
+         // MARK: - HandleKeybardHide
+        UIView.animate(withDuration: 0.5, delay: 0, usingSpringWithDamping: 0.7, initialSpringVelocity: 1, options: .curveEaseOut, animations: {
+            self.stackViewBottomAnchor.constant = 0
+            self.view.layoutIfNeeded()
+        })
+    }
+
+    
+    @objc func keyboardWillShow(_ notification: Notification) {
+   
+        if let keyboardFrame: NSValue = notification.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? NSValue {
+            let keyboardRectangle = keyboardFrame.cgRectValue
+            let keyboardMinY = keyboardRectangle.minY
+            let keyboardMaxY = keyboardRectangle.maxY
+            let height = keyboardMaxY - keyboardMinY
+            let keyboardToSafeArea = view.safeAreaLayoutGuide.layoutFrame.maxY - keyboardMinY
+            print(height)
+            // MARK: - HandleKeyboardShow
+            UIView.animate(withDuration: 0.5, delay: 0, usingSpringWithDamping: 0.7, initialSpringVelocity: 1, options: .curveLinear, animations: { [self] in
+                let window = UIApplication.shared.windows[0]
+                  let bottomPadding = window.safeAreaInsets.bottom
+                stackViewBottomAnchor.constant = keyboardRectangle.height
+                self.view.layoutIfNeeded()
+                
+            })
+                    }
     }
     
     @IBAction func buyButton(_ sender: Any) {
@@ -96,40 +122,7 @@ class PurchaseViewController: UIViewController  , UITextFieldDelegate {
                     if self.isValidEmail(testStr: self.emailTextField.text!) == true  {
                         self.defualts.set(self.emailTextField.text!, forKey: "userEmail")
                         let alert = SCLAlertView()
-                        
-//                                                // MARK: - SibChe
-////
-//                                                self.me2.whereKey("sibcheVar", contains: "sibcheVar")
-//                                                self.me2.findObjectsInBackground { (object, error) in
-//                                                       let objectt = object![0] as PFObject
-//                                                    self.sibcheVar = objectt["statebool"] as! Bool
-//
-//                                                if self.sibcheVar == false {
-//                                                alert.addButton("پرداخت با زرین پال") {
-//                                                      let cheetaurl = URL.init(string: "https://cheetateam.ir/cheeta.php?Code=\(self.emailTextField.text!)")
-//
-//                                                                               if UIApplication.shared.canOpenURL(cheetaurl!) {
-//                                                                                   UIApplication.shared.open(cheetaurl!)
-//
-//                                                                               } else {
-//                                                                                   // Telegram is not installed.
-//                                                                                   UIApplication.shared.open(cheetaurl!)
-//                                                                               }
-//                                                    }
-//
-//                                                }
-//                                                if self.sibcheVar == true {
-//                                                alert.addButton("پرداخت با سیبجه") {
-//
-//                                                    self.sibchePurchase()
-//                                                                  }
-//
-//                                                }
-//                                                 alert.showNotice("خرید", subTitle: "خرید لایسنس دانلود منیجر چیتا")
-//                                                }
 
-
-//
 //                         MARK: - ZarinPal
 
                         alert.addButton("پرداخت با زرین پال") {
@@ -222,31 +215,6 @@ class PurchaseViewController: UIViewController  , UITextFieldDelegate {
                     print("saved \(status)")
                     self.defualts.set(self.emailTextField.text!, forKey: "userEmail")
                     self.dismiss(animated: true, completion: nil)
-               
-                    /*
-                     if object["state"] as! String == "DeActive" {
-                     
-                     object["state"] = "Active"
-                     object.saveInBackground(block: { (state, error) in
-                     if state == true {
-                     //   self.defualts.set(true, forKey: "buy")
-                     //  self.defualts.set(true, forKey: "licenseState")
-                     //  self.defualts.set(self.emailTextField.text!, forKey: "userEmail")
-                     //   self.dismiss(animated: true, completion: nil)
-                     }
-                     else {
-                     SCLAlertView().showError("ناموفق", subTitle: "از اتصال اینترنت خود اطمینان حاصل کنید و دوباره امتحان کنید")
-                     }
-                     })
-                     
-                     
-                     }
-                     else {
-                     SCLAlertView().showError("ناموفق", subTitle: "لایسنس روی دستگاه دیگری فعال است")
-                     }
-                     */
-                    
-   
                 }
                 else {
                     SCLAlertView().showError("ناموفق", subTitle: "لایسنسی برای این ایمیل ثبت نشده")
@@ -299,19 +267,6 @@ class PurchaseViewController: UIViewController  , UITextFieldDelegate {
         }
         
     }
-    override func motionEnded(_ motion: UIEvent.EventSubtype, with event: UIEvent?) {
-        let alert = SCLAlertView()
-        let txt = alert.addTextField("ایمیل خود را وارد کنید")
-        alert.addButton("nddnd") {
-            if txt.text?.isEmpty == false {
-                self.resetLicense(email: txt.text!)
-                
-            }
-            
-        }
-        alert.showEdit("jbnjdd", subTitle: "jdnd")
-    }
-    
     
     func textFieldShouldReturn(_ textField: UITextField) -> Bool
     {

@@ -16,6 +16,11 @@ class SearchViewController: UIViewController {
     // MARK: - MainVariables
     var files = [File]() {
         didSet {
+            if files.isEmpty == true {
+                searchTableView.backgroundColor = .clear
+            } else {
+                searchTableView.backgroundColor = self.view.backgroundColor
+            }
             self.searchTableView.reloadData()
         }
     }

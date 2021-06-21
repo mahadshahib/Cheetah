@@ -42,9 +42,6 @@ let defualts = UserDefaults.standard
         
         
         createDownloadDir()
-        if #available(iOS 13.0, *) {
-            window?.overrideUserInterfaceStyle = UserDefaults.standard.theme.userInterfaceStyle
-        }
         SibcheStoreKit.initWithApiKey("VEvNjAzpY1Qm3vQGElBPMrdnqaZ5OK", withScheme: "cheetah")
         
         let configuration = ParseClientConfiguration {
