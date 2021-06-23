@@ -130,11 +130,9 @@
                                                 </constraints>
                                             </view>
                                         </subviews>
-                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <edgeInsets key="layoutMargins" top="5" left="5" bottom="5" right="5"/>
                                     </stackView>
                                 </subviews>
-                                <color key="backgroundColor" systemColor="secondarySystemGroupedBackgroundColor"/>
                                 <constraints>
                                     <constraint firstAttribute="trailing" secondItem="HpP-pU-k8X" secondAttribute="trailing" id="2sF-tB-XUn"/>
                                     <constraint firstItem="HpP-pU-k8X" firstAttribute="leading" secondItem="44X-wZ-jOv" secondAttribute="leading" id="BVD-8O-coL"/>
@@ -143,7 +141,6 @@
                                 </constraints>
                             </view>
                         </subviews>
-                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <constraints>
                             <constraint firstAttribute="bottom" secondItem="44X-wZ-jOv" secondAttribute="bottom" constant="2" id="QdM-sC-bNy"/>
                             <constraint firstAttribute="trailing" secondItem="44X-wZ-jOv" secondAttribute="trailing" constant="2" id="mXD-e2-yHp"/>
@@ -152,7 +149,6 @@
                         </constraints>
                     </view>
                 </subviews>
-                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                 <constraints>
                     <constraint firstItem="yBd-pw-YIe" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="6" id="2ar-aF-rav"/>
                     <constraint firstAttribute="bottom" secondItem="yBd-pw-YIe" secondAttribute="bottom" constant="5" id="8X9-zm-z9u"/>
@@ -181,9 +177,6 @@
         </systemColor>
         <systemColor name="secondarySystemFillColor">
             <color red="0.47058823529411764" green="0.47058823529411764" blue="0.50196078431372548" alpha="0.16" colorSpace="custom" customColorSpace="sRGB"/>
-        </systemColor>
-        <systemColor name="secondarySystemGroupedBackgroundColor">
-            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
     </resources>
 </document>

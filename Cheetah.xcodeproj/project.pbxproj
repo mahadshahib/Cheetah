@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0C0904D026831433001985DC /* PassthroughController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C0904CD26831432001985DC /* PassthroughController.swift */; };
+		0C0904D126831433001985DC /* PassthroughEntities.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C0904CE26831432001985DC /* PassthroughEntities.swift */; };
+		0C0904D226831433001985DC /* PassthroughManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C0904CF26831433001985DC /* PassthroughManager.swift */; };
 		0C154D7D236EFF2A0027E623 /* RJWebKitViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C154D7C236EFF2A0027E623 /* RJWebKitViewController.swift */; };
 		0C1E2ABA21110AD000A54CCA /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C1E2AB921110AD000A54CCA /* AppDelegate.swift */; };
 		0C1E2ABC21110AD000A54CCA /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C1E2ABB21110AD000A54CCA /* ViewController.swift */; };
@@ -64,6 +67,9 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		0C0904CD26831432001985DC /* PassthroughController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PassthroughController.swift; sourceTree = "<group>"; };
+		0C0904CE26831432001985DC /* PassthroughEntities.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PassthroughEntities.swift; sourceTree = "<group>"; };
+		0C0904CF26831433001985DC /* PassthroughManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PassthroughManager.swift; sourceTree = "<group>"; };
 		0C154D7C236EFF2A0027E623 /* RJWebKitViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RJWebKitViewController.swift; sourceTree = "<group>"; };
 		0C16986F212B503F0080DF90 /* Cheetah.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Cheetah.entitlements; sourceTree = "<group>"; };
 		0C1E2AB621110AD000A54CCA /* Cheetah.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Cheetah.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -137,6 +143,16 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		0C0904CC26831417001985DC /* WalkThrou */ = {
+			isa = PBXGroup;
+			children = (
+				0C0904CD26831432001985DC /* PassthroughController.swift */,
+				0C0904CE26831432001985DC /* PassthroughEntities.swift */,
+				0C0904CF26831433001985DC /* PassthroughManager.swift */,
+			);
+			path = WalkThrou;
+			sourceTree = "<group>";
+		};
 		0C1E2AAD21110AD000A54CCA = {
 			isa = PBXGroup;
 			children = (
@@ -226,6 +242,7 @@
 		0CA75FD826610D0600A721DB /* Helpers */ = {
 			isa = PBXGroup;
 			children = (
+				0C0904CC26831417001985DC /* WalkThrou */,
 				0CE6A0202592451300212077 /* KeychainAccess.swift */,
 				0CB05351255709BA00C9CB48 /* SoundPlayer.swift */,
 				0CFEB56F264187F300E8A973 /* CookieManager.swift */,
@@ -428,6 +445,8 @@
 				0C2744F925CC8B3800E9D3F1 /* InstagramModel.swift in Sources */,
 				0C8A27E923BCED0300D72407 /* Units.swift in Sources */,
 				0CF6B7C2267379080053C725 /* GradientTabBar.swift in Sources */,
+				0C0904D026831433001985DC /* PassthroughController.swift in Sources */,
+				0C0904D226831433001985DC /* PassthroughManager.swift in Sources */,
 				0CB053772557BC4A00C9CB48 /* CurveView.swift in Sources */,
 				0CF6B7D0267668E90053C725 /* FileModel.swift in Sources */,
 				0C3DE5CB24B3ACFF00A2FEEC /* YoutubeJSONModel.swift in Sources */,
@@ -456,6 +475,7 @@
 				0C56150622C3A78000325449 /* ProgressBar.swift in Sources */,
 				0CF6B7CA267516670053C725 /* SearchViewController.swift in Sources */,
 				0CAF73E9266D4868004EF4D9 /* AddLinkViewController.swift in Sources */,
+				0C0904D126831433001985DC /* PassthroughEntities.swift in Sources */,
 				0CE7112E2677F0D600029EEF /* UTI.swift in Sources */,
 				0CF6B7C426737AD20053C725 /* GradientNavigationBar.swift in Sources */,
 				0CAF73E1266A9B4C004EF4D9 /* CoreDataManager.swift in Sources */,

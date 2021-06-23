@@ -23,7 +23,7 @@ class FilesViewController: UIViewController {
                     filesTableView.backgroundColor = self.view.backgroundColor
                 }
             
-            self.filesTableView.reloadData()
+            self.filesTableView.reloadSections(IndexSet(0...0), with: .automatic)
         }
     }
 
@@ -36,6 +36,7 @@ class FilesViewController: UIViewController {
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(true)
         fetchData()
+        isAlreadyLaunchedOnce()
     }
     // MARK: - Config Functions
     func configure() {
@@ -114,7 +115,7 @@ extension FilesViewController : UITableViewDelegate , UITableViewDataSource , UI
         return cell
     }
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
-        return 50
+        return 60
     }
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         let file = files[indexPath.row]
@@ -136,6 +137,30 @@ extension FilesViewController : UITableViewDelegate , UITableViewDataSource , UI
             
                 }
             }
+    
+    func tableView(_ tableView: UITableView, canEditRowAt indexPath: IndexPath) -> Bool {
+        return true
+    }
+
+    func tableView(_ tableView: UITableView,
+                   editingStyleForRowAt indexPath: IndexPath) -> UITableViewCell.EditingStyle {
+        return .none
+    }
+    func tableView(_ tableView: UITableView, trailingSwipeActionsConfigurationForRowAt indexPath: IndexPath) -> UISwipeActionsConfiguration? {
+   
+        let delete = UIContextualAction(style: .normal, title: "Delete") { [self] action, view, cl in
+            do {
+                let file = self.files[indexPath.row]
+                try FileManager.default.removeItem(at: file.previewItemURL!)
+                fetchData()
+            } catch {
+                print(error.localizedDescription)
+            }
+        }
+        
+        delete.backgroundColor = .systemRed
+        return UISwipeActionsConfiguration(actions: [delete])
+    }
  
 
 
@@ -164,3 +189,32 @@ extension FilesViewController : UISearchBarDelegate {
 
 }
 
+extension FilesViewController {
+    func isAlreadyLaunchedOnce()->Bool{
+        if let _ = UserDefaults.standard.string(forKey: "isFileAlreadyLaunchedOnce"){
+            print("App already launched")
+            return true
+        }else{
+            UserDefaults.standard.set(true, forKey: "isFileAlreadyLaunchedOnce")
+          showInfo()
+            return false
+         
+        }
+    }
+    func showInfo()  {
+        let navlabel = LabelDescriptor(for: "فایل های شما در زیر نمایش داده میشوند برای مشاهده و اشتراک گذاری تپ کنید و برای حذف انگشت به سمت چپ بکشید")
+        navlabel.position = .bottom
+        let nav = HoleViewDescriptor(view: navigationController!.navigationBar, type: .rect(cornerRadius: 8, margin: 5))
+        nav.labelDescriptor = navlabel
+        
+        let addlabel = LabelDescriptor(for: "از طریق این نوار میتونید در لیست فایل ها جستجو کنید")
+        addlabel.position = .bottom
+        let add = HoleViewDescriptor(view: searchBar, type: .rect(cornerRadius: 8, margin: 5))
+        add.labelDescriptor = addlabel
+        
+        
+        let task = PassthroughTask(with: [nav])
+        let task2 = PassthroughTask(with: [add])
+        PassthroughManager.shared.display(tasks: [task,task2])
+    }
+}

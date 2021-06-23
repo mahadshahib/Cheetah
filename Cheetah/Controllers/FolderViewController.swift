@@ -21,7 +21,7 @@ class FolderViewController: UIViewController {
             } else {
                 filesTableView.backgroundColor = self.view.backgroundColor
             }
-            self.filesTableView.reloadData()
+            self.filesTableView.reloadSections(IndexSet(0...0), with: .automatic)
         }
     }
 
@@ -110,7 +110,7 @@ extension FolderViewController : UITableViewDelegate , UITableViewDataSource , U
         return cell
     }
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
-        return 50
+        return 60
     }
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         let file = files[indexPath.row]
@@ -132,7 +132,30 @@ extension FolderViewController : UITableViewDelegate , UITableViewDataSource , U
             
                 }
             }
- 
+    
+    func tableView(_ tableView: UITableView, canEditRowAt indexPath: IndexPath) -> Bool {
+        return true
+    }
+
+    func tableView(_ tableView: UITableView,
+                   editingStyleForRowAt indexPath: IndexPath) -> UITableViewCell.EditingStyle {
+        return .none
+    }
+    func tableView(_ tableView: UITableView, trailingSwipeActionsConfigurationForRowAt indexPath: IndexPath) -> UISwipeActionsConfiguration? {
+   
+        let delete = UIContextualAction(style: .normal, title: "Delete") { [self] action, view, cl in
+            do {
+                let file = self.files[indexPath.row]
+                try FileManager.default.removeItem(at: file.previewItemURL!)
+                fetchData()
+            } catch {
+                print(error.localizedDescription)
+            }
+        }
+        
+        delete.backgroundColor = .systemRed
+        return UISwipeActionsConfiguration(actions: [delete])
+    }
 
 
 }

@@ -68,6 +68,7 @@ class CoreDataStack: NSObject {
         let context = NSManagedObjectContext(concurrencyType: .privateQueueConcurrencyType) // As stated in the documentation change this depending on your need, but i recommend sticking to main thread if possible.
 
         context.persistentStoreCoordinator = self.persistentStoreCoordinator
+        
         return context
     }()
 }

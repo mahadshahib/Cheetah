@@ -14,12 +14,18 @@ class DownloadManager : NSObject , URLSessionDataDelegate , URLSessionDelegate  
     static let shared = DownloadManager()
     private var session: URLSession!
     let core = CoreDataStack.shared
+    var settings  = Settings()
     private override init() {
         super.init()
         
         let configuration = URLSessionConfiguration.default
         let queue = OperationQueue()
         queue.maxConcurrentOperationCount = 10
+            let data = KeyChain.load(key: "settings")
+            let decoder = JSONDecoder()
+            if let decoded = try? decoder.decode(Settings.self, from: data!) {
+             settings = decoded
+            }
         
         session = URLSession(configuration: configuration, delegate: self, delegateQueue: queue)
         
@@ -134,8 +140,11 @@ class DownloadManager : NSObject , URLSessionDataDelegate , URLSessionDelegate  
         }
         
         
-        DispatchQueue.main.async {
-            Timer.scheduledTimer(timeInterval: 1, target: self, selector: #selector(self.timerUpdate(timer:)), userInfo: dataTask.originalRequest?.url, repeats: true)
+        DispatchQueue.global(qos: .background).async {
+           let timer = Timer.scheduledTimer(timeInterval: 1, target: self, selector: #selector(self.timerUpdate(timer:)), userInfo: dataTask.originalRequest?.url, repeats: true)
+            let runLoop = RunLoop.current
+            runLoop.add(timer, forMode: .default)
+               runLoop.run()
             
         }
         completionHandler(.allow)
@@ -185,6 +194,7 @@ class DownloadManager : NSObject , URLSessionDataDelegate , URLSessionDelegate  
                     object.setValue(error.localizedDescription, forKey: "time")
                     object.setValue(0, forKey: "speed")
                     try managedContext.save()
+                   
                 } else {
                     let dataPath = object.value(forKey: "resumeData") as! String
                     
@@ -195,8 +205,16 @@ class DownloadManager : NSObject , URLSessionDataDelegate , URLSessionDelegate  
                         
                         managedContext.delete(object)
                         try managedContext.save()
+                        if settings.queueDownloads == true {
+                        if let object = list.first {
+                            if let url = object.value(forKey: "remoteUrl") as? String {
+                                self.handleDownload(remoteURL: URL(string: url)!)
+                            }
+                        }
+                        }
                     }
                 }
+             
             }
             catch {
                 let error = error as! NSError
@@ -229,6 +247,8 @@ class DownloadManager : NSObject , URLSessionDataDelegate , URLSessionDelegate  
     
     
     @objc func timerUpdate(timer:Timer) {
+        DispatchQueue.global(qos: .background).async { [self] in
+          
         if let url = timer.userInfo as? URL {
             let managedContext = core.objectContext
             
@@ -256,11 +276,12 @@ class DownloadManager : NSObject , URLSessionDataDelegate , URLSessionDelegate  
                         let minutes = Int(remaingTime) / 60 % 60
                         let seconds = Int(remaingTime) % 60
                         let remaingTimeString = String(format:"%02i:%02i:%02i", hours, minutes, seconds)
-                        print(remaingTimeString)
+                   
                         object.setValue(speed, forKey: "speed")
                         object.setValue(count, forKey: "resumeDataCount")
                         object.setValue(progress, forKey: "progress")
                         object.setValue(remaingTimeString, forKey: "time")
+                       
                         try managedContext.save()
                         
                     } else {
@@ -283,7 +304,7 @@ class DownloadManager : NSObject , URLSessionDataDelegate , URLSessionDelegate  
                 print("Could not fetch. \(error), \(error.userInfo)")
             }
         }
-        
+    }
     }
     
     
