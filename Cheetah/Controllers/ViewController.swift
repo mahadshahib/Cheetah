@@ -12,7 +12,6 @@ import SCLAlertView
 import UserNotifications
 import SystemConfiguration
 import FittedSheets
-import FileExplorer
 import MobileCoreServices
 import CoreData
 

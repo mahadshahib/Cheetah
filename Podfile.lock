@@ -1,63 +1,35 @@
 PODS:
-  - ALProgressRing (1.1.0)
   - Bolts/Tasks (1.9.1)
-  - FileExplorer (1.0.4)
   - FittedSheets (1.0.0)
-  - Kanna (4.0.2)
   - Parse (1.19.1):
     - Parse/Core (= 1.19.1)
   - Parse/Core (1.19.1):
     - Bolts/Tasks (= 1.9.1)
   - ProgressHUD (2.60)
   - SCLAlertView (0.8)
-  - SibcheStoreKit (4.1.2)
-  - SwipeCellKit (2.5.0)
 
 DEPENDENCIES:
-  - ALProgressRing
-  - FileExplorer (from `https://github.com/mahadshahib/FileExplorer.git`)
   - FittedSheets
-  - Kanna
   - Parse
   - ProgressHUD
   - SCLAlertView
-  - SibcheStoreKit
-  - SwipeCellKit
 
 SPEC REPOS:
   https://github.com/CocoaPods/Specs.git:
     - FittedSheets
-    - Kanna
     - ProgressHUD
     - SCLAlertView
-    - SwipeCellKit
   trunk:
-    - ALProgressRing
     - Bolts
     - Parse
-    - SibcheStoreKit
-
-EXTERNAL SOURCES:
-  FileExplorer:
-    :git: https://github.com/mahadshahib/FileExplorer.git
-
-CHECKOUT OPTIONS:
-  FileExplorer:
-    :commit: 9ca4199205533b078a71d38f520bfbb2e855fab9
-    :git: https://github.com/mahadshahib/FileExplorer.git
 
 SPEC CHECKSUMS:
-  ALProgressRing: 35eb82498ff29fd415e3e4e0ee77cd1cdc6f3a45
   Bolts: 8c1e8aab2f603387b8b9924f57d1d64f43d3ffdc
-  FileExplorer: 9869dc386f080fa7c05083370b07ec0c8a4ced3f
   FittedSheets: 15ee09759706a1539b08c4ae9752b035d67d3c0e
-  Kanna: c60b61d72554bf04ed1ee074f9b379855cab4892
   Parse: e40fdb9c7d665823b7fe9865949cac9a53eb2ce7
   ProgressHUD: 4e4efbaf4f5de8bd32e0c4c3b6644a90ea1a8c3e
   SCLAlertView: 6a77bb2edfc65e04dbe57725546cb4107a506b85
-  SibcheStoreKit: d9c77132326bbc8fe6e2f621344a94969d6fe552
-  SwipeCellKit: d8f2617538ce3021cb0a11d1b93856a06a2f2e20
 
-PODFILE CHECKSUM: d17b209b854afa7a1a743c694acdf8f3cd635153
+PODFILE CHECKSUM: 7edb32a0b183a5bf3bf17044c763b702be03971b
 
 COCOAPODS: 1.10.1

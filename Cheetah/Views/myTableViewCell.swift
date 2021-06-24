@@ -7,7 +7,7 @@
 //
 
 import UIKit
-import SwipeCellKit
+
 
 class myTableViewCell: UITableViewCell {
 

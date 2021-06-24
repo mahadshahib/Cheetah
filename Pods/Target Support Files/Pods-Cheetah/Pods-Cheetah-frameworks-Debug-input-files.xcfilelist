@@ -1,11 +1,6 @@
 ${PODS_ROOT}/Target Support Files/Pods-Cheetah/Pods-Cheetah-frameworks.sh
-${BUILT_PRODUCTS_DIR}/ALProgressRing/ALProgressRing.framework
 ${BUILT_PRODUCTS_DIR}/Bolts/Bolts.framework
-${BUILT_PRODUCTS_DIR}/FileExplorer/FileExplorer.framework
 ${BUILT_PRODUCTS_DIR}/FittedSheets/FittedSheets.framework
-${BUILT_PRODUCTS_DIR}/Kanna/Kanna.framework
 ${BUILT_PRODUCTS_DIR}/Parse/Parse.framework
 ${BUILT_PRODUCTS_DIR}/ProgressHUD/ProgressHUD.framework
 ${BUILT_PRODUCTS_DIR}/SCLAlertView/SCLAlertView.framework
-${PODS_ROOT}/SibcheStoreKit/SibcheStoreKit/Framework/SibcheStoreKit.framework
-${BUILT_PRODUCTS_DIR}/SwipeCellKit/SwipeCellKit.framework

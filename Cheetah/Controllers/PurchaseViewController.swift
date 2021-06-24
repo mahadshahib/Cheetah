@@ -10,13 +10,13 @@ import UIKit
 import SCLAlertView
 import ProgressHUD
 import Parse
-import SibcheStoreKit
+
 
 
 class PurchaseViewController: UIViewController  , UITextFieldDelegate {
     var sibcheVar = false
     let me = PFQuery(className: "Cheetah")
-    let me2 = PFQuery(className: "Sibche")
+
     let defualts = UserDefaults.standard
     @IBOutlet weak var stackViewBottomAnchor: NSLayoutConstraint!
     
@@ -187,18 +187,6 @@ class PurchaseViewController: UIViewController  , UITextFieldDelegate {
     }
     
     
-    func sibchePurchase() {
-        SibcheStoreKit.purchasePackage("cheetahxxx") { (isSuc, err, packageArray) in
-                     // Your block code for handling of purchase callback
-               if isSuc == true {
-                   self.sucessfulPayment()
-               }
-               else {
-                   SCLAlertView().showError("خرید ناموفق", subTitle:  "تراکنش انجام نشد .  برای دریافت کد های تخفیف جذاب به کانال ما مراجعه کنید!")
-               }
-        }
-        
-    }
     
     
     

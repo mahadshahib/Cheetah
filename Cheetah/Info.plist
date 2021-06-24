@@ -37,7 +37,6 @@
 	<false/>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
-		<string>newsibche</string>
 		<string>tg</string>
 	</array>
 	<key>LSRequiresIPhoneOS</key>

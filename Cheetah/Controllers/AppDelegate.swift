@@ -7,7 +7,6 @@
 //
 
 import UIKit
-import SibcheStoreKit
 import AVFoundation
 import CoreData
 
@@ -42,7 +41,6 @@ let defualts = UserDefaults.standard
         
         
         createDownloadDir()
-        SibcheStoreKit.initWithApiKey("VEvNjAzpY1Qm3vQGElBPMrdnqaZ5OK", withScheme: "cheetah")
         
         let configuration = ParseClientConfiguration {
             $0.applicationId = "hUjFreJhFgNxhTxj0qlAyfn5poM3dyzPSUR82dLi"
@@ -130,7 +128,6 @@ let defualts = UserDefaults.standard
 
             
     }
-        SibcheStoreKit.open(url, options: options)
          return true
     }
     func application(_ application: UIApplication, continue userActivity: NSUserActivity, restorationHandler: @escaping ([UIUserActivityRestoring]?) -> Void) -> Bool {
