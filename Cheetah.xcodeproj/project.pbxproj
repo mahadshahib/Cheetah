@@ -10,6 +10,15 @@
 		0C0904D026831433001985DC /* PassthroughController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C0904CD26831432001985DC /* PassthroughController.swift */; };
 		0C0904D126831433001985DC /* PassthroughEntities.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C0904CE26831432001985DC /* PassthroughEntities.swift */; };
 		0C0904D226831433001985DC /* PassthroughManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C0904CF26831433001985DC /* PassthroughManager.swift */; };
+		0C090513268390C1001985DC /* Intents.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0C0904EE26838F91001985DC /* Intents.framework */; };
+		0C090516268390C1001985DC /* IntentHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C090515268390C1001985DC /* IntentHandler.swift */; };
+		0C09051A268390C1001985DC /* SiriExtension.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 0C090512268390C1001985DC /* SiriExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		0C09051F26839102001985DC /* Intents.intentdefinition in Sources */ = {isa = PBXBuildFile; fileRef = 0C09051E26839102001985DC /* Intents.intentdefinition */; };
+		0C09052026839104001985DC /* Intents.intentdefinition in Sources */ = {isa = PBXBuildFile; fileRef = 0C09051E26839102001985DC /* Intents.intentdefinition */; };
+		0C090521268396B7001985DC /* IntentHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C090515268390C1001985DC /* IntentHandler.swift */; };
+		0C090523268398C9001985DC /* UrlsHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C090522268398C9001985DC /* UrlsHandler.swift */; };
+		0C0905242683A17B001985DC /* UrlsHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C090522268398C9001985DC /* UrlsHandler.swift */; };
+		0C0905262683AA93001985DC /* AddLinksFromSiriViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C0905252683AA93001985DC /* AddLinksFromSiriViewController.swift */; };
 		0C154D7D236EFF2A0027E623 /* RJWebKitViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C154D7C236EFF2A0027E623 /* RJWebKitViewController.swift */; };
 		0C1E2ABA21110AD000A54CCA /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C1E2AB921110AD000A54CCA /* AppDelegate.swift */; };
 		0C1E2ABC21110AD000A54CCA /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C1E2ABB21110AD000A54CCA /* ViewController.swift */; };
@@ -17,7 +26,6 @@
 		0C1E2AC421110AD200A54CCA /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 0C1E2AC221110AD200A54CCA /* LaunchScreen.storyboard */; };
 		0C2744F925CC8B3800E9D3F1 /* InstagramModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C2744F825CC8B3800E9D3F1 /* InstagramModel.swift */; };
 		0C3DE5CB24B3ACFF00A2FEEC /* YoutubeJSONModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C3DE5CA24B3ACFF00A2FEEC /* YoutubeJSONModel.swift */; };
-		0C56150622C3A78000325449 /* ProgressBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C56150522C3A78000325449 /* ProgressBar.swift */; };
 		0C63A24D212DA8DB0094B062 /* 20.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 0C63A24C212DA8DB0094B062 /* 20.mp3 */; };
 		0C8A27E923BCED0300D72407 /* Units.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C8A27E823BCED0300D72407 /* Units.swift */; };
 		0C9E47532111ED9F002CECF8 /* myTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C9E47512111ED9F002CECF8 /* myTableViewCell.swift */; };
@@ -41,7 +49,6 @@
 		0CB0536D25570C1200C9CB48 /* Volte-Regular3.otf in Resources */ = {isa = PBXBuildFile; fileRef = 0CB0536125570C1100C9CB48 /* Volte-Regular3.otf */; };
 		0CB0536E25570C1200C9CB48 /* Volte-Regular2.otf in Resources */ = {isa = PBXBuildFile; fileRef = 0CB0536225570C1100C9CB48 /* Volte-Regular2.otf */; };
 		0CB0536F25570C1200C9CB48 /* Volte-Regular4.otf in Resources */ = {isa = PBXBuildFile; fileRef = 0CB0536325570C1100C9CB48 /* Volte-Regular4.otf */; };
-		0CB053772557BC4A00C9CB48 /* CurveView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CB053762557BC4900C9CB48 /* CurveView.swift */; };
 		0CB0537A2557D7FD00C9CB48 /* Colors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CB053792557D7FD00C9CB48 /* Colors.swift */; };
 		0CB13AAA21A4A4F0000CE94B /* YoutubeTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CB13AA921A4A4F0000CE94B /* YoutubeTableViewController.swift */; };
 		0CB6DF66267FABA600E468C7 /* MoreViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CB6DF65267FABA600E468C7 /* MoreViewController.swift */; };
@@ -66,10 +73,42 @@
 		B053B02CCD46ADE8F6F9C5AE /* Pods_Cheetah.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5DBF0B096F7ABED8D6265197 /* Pods_Cheetah.framework */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		0C090518268390C1001985DC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0C1E2AAE21110AD000A54CCA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0C090511268390C1001985DC;
+			remoteInfo = SiriExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		0C0904E4268324A4001985DC /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				0C09051A268390C1001985DC /* SiriExtension.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		0C0904CD26831432001985DC /* PassthroughController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PassthroughController.swift; sourceTree = "<group>"; };
 		0C0904CE26831432001985DC /* PassthroughEntities.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PassthroughEntities.swift; sourceTree = "<group>"; };
 		0C0904CF26831433001985DC /* PassthroughManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PassthroughManager.swift; sourceTree = "<group>"; };
+		0C0904EE26838F91001985DC /* Intents.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Intents.framework; path = System/Library/Frameworks/Intents.framework; sourceTree = SDKROOT; };
+		0C0904F926838F91001985DC /* IntentsUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = IntentsUI.framework; path = System/Library/Frameworks/IntentsUI.framework; sourceTree = SDKROOT; };
+		0C090512268390C1001985DC /* SiriExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SiriExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		0C090515268390C1001985DC /* IntentHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntentHandler.swift; sourceTree = "<group>"; };
+		0C090517268390C1001985DC /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		0C09051E26839102001985DC /* Intents.intentdefinition */ = {isa = PBXFileReference; lastKnownFileType = file.intentdefinition; path = Intents.intentdefinition; sourceTree = "<group>"; };
+		0C090522268398C9001985DC /* UrlsHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UrlsHandler.swift; sourceTree = "<group>"; };
+		0C0905252683AA93001985DC /* AddLinksFromSiriViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddLinksFromSiriViewController.swift; sourceTree = "<group>"; };
 		0C154D7C236EFF2A0027E623 /* RJWebKitViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RJWebKitViewController.swift; sourceTree = "<group>"; };
 		0C16986F212B503F0080DF90 /* Cheetah.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Cheetah.entitlements; sourceTree = "<group>"; };
 		0C1E2AB621110AD000A54CCA /* Cheetah.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Cheetah.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -80,7 +119,6 @@
 		0C1E2AC521110AD200A54CCA /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		0C2744F825CC8B3800E9D3F1 /* InstagramModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstagramModel.swift; sourceTree = "<group>"; };
 		0C3DE5CA24B3ACFF00A2FEEC /* YoutubeJSONModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YoutubeJSONModel.swift; sourceTree = "<group>"; };
-		0C56150522C3A78000325449 /* ProgressBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressBar.swift; sourceTree = "<group>"; };
 		0C63A24C212DA8DB0094B062 /* 20.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = 20.mp3; sourceTree = "<group>"; };
 		0C8A27E823BCED0300D72407 /* Units.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Units.swift; sourceTree = "<group>"; };
 		0C9E47512111ED9F002CECF8 /* myTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = myTableViewCell.swift; sourceTree = "<group>"; };
@@ -104,7 +142,6 @@
 		0CB0536125570C1100C9CB48 /* Volte-Regular3.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Volte-Regular3.otf"; sourceTree = "<group>"; };
 		0CB0536225570C1100C9CB48 /* Volte-Regular2.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Volte-Regular2.otf"; sourceTree = "<group>"; };
 		0CB0536325570C1100C9CB48 /* Volte-Regular4.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Volte-Regular4.otf"; sourceTree = "<group>"; };
-		0CB053762557BC4900C9CB48 /* CurveView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CurveView.swift; sourceTree = "<group>"; };
 		0CB053792557D7FD00C9CB48 /* Colors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Colors.swift; sourceTree = "<group>"; };
 		0CB13AA921A4A4F0000CE94B /* YoutubeTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YoutubeTableViewController.swift; sourceTree = "<group>"; };
 		0CB6DF65267FABA600E468C7 /* MoreViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoreViewController.swift; sourceTree = "<group>"; };
@@ -132,6 +169,14 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		0C09050F268390C1001985DC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0C090513268390C1001985DC /* Intents.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		0C1E2AB321110AD000A54CCA /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -153,10 +198,22 @@
 			path = WalkThrou;
 			sourceTree = "<group>";
 		};
+		0C090514268390C1001985DC /* SiriExtension */ = {
+			isa = PBXGroup;
+			children = (
+				0C090515268390C1001985DC /* IntentHandler.swift */,
+				0C090517268390C1001985DC /* Info.plist */,
+				0C09051E26839102001985DC /* Intents.intentdefinition */,
+				0C090522268398C9001985DC /* UrlsHandler.swift */,
+			);
+			path = SiriExtension;
+			sourceTree = "<group>";
+		};
 		0C1E2AAD21110AD000A54CCA = {
 			isa = PBXGroup;
 			children = (
 				0C1E2AB821110AD000A54CCA /* Cheetah */,
+				0C090514268390C1001985DC /* SiriExtension */,
 				0C1E2AB721110AD000A54CCA /* Products */,
 				AF6293A25DCE16E9C19EEBED /* Pods */,
 				A9A99451B2B8454653B61A51 /* Frameworks */,
@@ -167,6 +224,7 @@
 			isa = PBXGroup;
 			children = (
 				0C1E2AB621110AD000A54CCA /* Cheetah.app */,
+				0C090512268390C1001985DC /* SiriExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -211,11 +269,9 @@
 				0CF6B7CC267516950053C725 /* FileTableViewCell.xib */,
 				0C9E47512111ED9F002CECF8 /* myTableViewCell.swift */,
 				0C9E47522111ED9F002CECF8 /* myTableViewCell.xib */,
-				0CB053762557BC4900C9CB48 /* CurveView.swift */,
-				0C56150522C3A78000325449 /* ProgressBar.swift */,
 				0CAF73E4266CF1B7004EF4D9 /* CellGradientView.swift */,
-				0CB0535525570C1100C9CB48 /* Fonts */,
 				0CAF73EA266D4FCA004EF4D9 /* ServiceCollectionViewCell.swift */,
+				0CB0535525570C1100C9CB48 /* Fonts */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -235,6 +291,7 @@
 				0CE711312678868500029EEF /* FolderViewController.swift */,
 				0CF6B7C9267516670053C725 /* SearchViewController.swift */,
 				0CB6DF65267FABA600E468C7 /* MoreViewController.swift */,
+				0C0905252683AA93001985DC /* AddLinksFromSiriViewController.swift */,
 			);
 			path = Controllers;
 			sourceTree = "<group>";
@@ -294,6 +351,8 @@
 			isa = PBXGroup;
 			children = (
 				5DBF0B096F7ABED8D6265197 /* Pods_Cheetah.framework */,
+				0C0904EE26838F91001985DC /* Intents.framework */,
+				0C0904F926838F91001985DC /* IntentsUI.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -310,6 +369,23 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		0C090511268390C1001985DC /* SiriExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0C09051B268390C2001985DC /* Build configuration list for PBXNativeTarget "SiriExtension" */;
+			buildPhases = (
+				0C09050E268390C1001985DC /* Sources */,
+				0C09050F268390C1001985DC /* Frameworks */,
+				0C090510268390C1001985DC /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SiriExtension;
+			productName = SiriExtension;
+			productReference = 0C090512268390C1001985DC /* SiriExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		0C1E2AB521110AD000A54CCA /* Cheetah */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 0C1E2AC821110AD200A54CCA /* Build configuration list for PBXNativeTarget "Cheetah" */;
@@ -319,10 +395,12 @@
 				0C1E2AB321110AD000A54CCA /* Frameworks */,
 				0C1E2AB421110AD000A54CCA /* Resources */,
 				F6B9E637F4248DD20619C385 /* [CP] Embed Pods Frameworks */,
+				0C0904E4268324A4001985DC /* Embed App Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				0C090519268390C1001985DC /* PBXTargetDependency */,
 			);
 			name = Cheetah;
 			productName = Cheetah;
@@ -335,10 +413,13 @@
 		0C1E2AAE21110AD000A54CCA /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
-				LastSwiftUpdateCheck = 0940;
+				LastSwiftUpdateCheck = 1250;
 				LastUpgradeCheck = 1220;
 				ORGANIZATIONNAME = "Mamad Shahib";
 				TargetAttributes = {
+					0C090511268390C1001985DC = {
+						CreatedOnToolsVersion = 12.5;
+					};
 					0C1E2AB521110AD000A54CCA = {
 						CreatedOnToolsVersion = 9.4.1;
 						LastSwiftMigration = 1130;
@@ -367,11 +448,19 @@
 			projectRoot = "";
 			targets = (
 				0C1E2AB521110AD000A54CCA /* Cheetah */,
+				0C090511268390C1001985DC /* SiriExtension */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		0C090510268390C1001985DC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		0C1E2AB421110AD000A54CCA /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -437,6 +526,16 @@
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		0C09050E268390C1001985DC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0C090523268398C9001985DC /* UrlsHandler.swift in Sources */,
+				0C09051F26839102001985DC /* Intents.intentdefinition in Sources */,
+				0C090516268390C1001985DC /* IntentHandler.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		0C1E2AB221110AD000A54CCA /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -447,17 +546,18 @@
 				0CF6B7C2267379080053C725 /* GradientTabBar.swift in Sources */,
 				0C0904D026831433001985DC /* PassthroughController.swift in Sources */,
 				0C0904D226831433001985DC /* PassthroughManager.swift in Sources */,
-				0CB053772557BC4A00C9CB48 /* CurveView.swift in Sources */,
 				0CF6B7D0267668E90053C725 /* FileModel.swift in Sources */,
 				0C3DE5CB24B3ACFF00A2FEEC /* YoutubeJSONModel.swift in Sources */,
 				0CAF73E3266B7BCB004EF4D9 /* Extensions.swift in Sources */,
 				0CD41E8124A2A5A70023F12B /* Helper.swift in Sources */,
 				0CB0536A25570C1100C9CB48 /* Fonts.swift in Sources */,
+				0C090521268396B7001985DC /* IntentHandler.swift in Sources */,
 				0C1E2ABA21110AD000A54CCA /* AppDelegate.swift in Sources */,
 				0CFEB570264187F300E8A973 /* CookieManager.swift in Sources */,
 				0CD41E7B24A2A10A0023F12B /* InstaService.swift in Sources */,
 				0CD41E7F24A2A3A40023F12B /* User.swift in Sources */,
 				0CE711322678868500029EEF /* FolderViewController.swift in Sources */,
+				0C0905242683A17B001985DC /* UrlsHandler.swift in Sources */,
 				0CB05352255709BA00C9CB48 /* SoundPlayer.swift in Sources */,
 				0CE6A0212592451300212077 /* KeychainAccess.swift in Sources */,
 				0CB0537A2557D7FD00C9CB48 /* Colors.swift in Sources */,
@@ -470,20 +570,29 @@
 				0CB6DF66267FABA600E468C7 /* MoreViewController.swift in Sources */,
 				0CD41E7D24A2A38E0023F12B /* Post.swift in Sources */,
 				0CB13AAA21A4A4F0000CE94B /* YoutubeTableViewController.swift in Sources */,
+				0C0905262683AA93001985DC /* AddLinksFromSiriViewController.swift in Sources */,
 				0CAF73E5266CF1B7004EF4D9 /* CellGradientView.swift in Sources */,
 				0CBC30172666D4D300321D26 /* NetworkManager.swift in Sources */,
-				0C56150622C3A78000325449 /* ProgressBar.swift in Sources */,
 				0CF6B7CA267516670053C725 /* SearchViewController.swift in Sources */,
 				0CAF73E9266D4868004EF4D9 /* AddLinkViewController.swift in Sources */,
 				0C0904D126831433001985DC /* PassthroughEntities.swift in Sources */,
 				0CE7112E2677F0D600029EEF /* UTI.swift in Sources */,
 				0CF6B7C426737AD20053C725 /* GradientNavigationBar.swift in Sources */,
 				0CAF73E1266A9B4C004EF4D9 /* CoreDataManager.swift in Sources */,
+				0C09052026839104001985DC /* Intents.intentdefinition in Sources */,
 				0CC5079B2130250A00593656 /* PurchaseViewController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		0C090519268390C1001985DC /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0C090511268390C1001985DC /* SiriExtension */;
+			targetProxy = 0C090518268390C1001985DC /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
 		0C1E2ABD21110AD000A54CCA /* Main.storyboard */ = {
@@ -505,6 +614,51 @@
 /* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
+		0C09051C268390C2001985DC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 7NP3Y7VEZ3;
+				INFOPLIST_FILE = SiriExtension/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.1;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mamadshahib.Cheetah.SiriExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		0C09051D268390C2001985DC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 7NP3Y7VEZ3;
+				INFOPLIST_FILE = SiriExtension/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.1;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mamadshahib.Cheetah.SiriExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 		0C1E2AC621110AD200A54CCA /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -625,7 +779,9 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 3E9AA6E313981EA8110D1408 /* Pods-Cheetah.debug.xcconfig */;
 			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Cheetah/Cheetah.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
@@ -650,7 +806,9 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = A1613270BF468B48A1959009 /* Pods-Cheetah.release.xcconfig */;
 			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Cheetah/Cheetah.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
@@ -674,6 +832,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		0C09051B268390C2001985DC /* Build configuration list for PBXNativeTarget "SiriExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0C09051C268390C2001985DC /* Debug */,
+				0C09051D268390C2001985DC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		0C1E2AB121110AD000A54CCA /* Build configuration list for PBXProject "Cheetah" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

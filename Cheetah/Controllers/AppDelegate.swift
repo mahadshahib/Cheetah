@@ -133,6 +133,19 @@ let defualts = UserDefaults.standard
         SibcheStoreKit.open(url, options: options)
          return true
     }
+    func application(_ application: UIApplication, continue userActivity: NSUserActivity, restorationHandler: @escaping ([UIUserActivityRestoring]?) -> Void) -> Bool {
+        if let receivedData = KeyChain.load(key: "paid") {
+          let purchaseState = receivedData.to(type: Bool.self)
+            if purchaseState == true {
+        let userinfo = userActivity.userInfo as! [String:[URL]]
+        let vc = UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "addLinkFromSiri") as!  AddLinksFromSiriViewController
+        let urls = userinfo["urls"]?.filter {!["","html","js"].contains($0.pathExtension)}
+        vc.urls = urls
+        window?.rootViewController?.present(vc, animated: true, completion: nil)
+                
+            }}
+    return true
+    }
     
     
 

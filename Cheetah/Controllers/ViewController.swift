@@ -55,7 +55,8 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         isAppAlreadyLaunchedOnce()
        
     }
-    //TODO RJlist tableview reload
+
+    
     @objc func loadList(notification: NSNotification){
         //load data here
         if let link = defualts.string(forKey: "link") {
@@ -87,6 +88,12 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         let link = notification.userInfo?["0"] as! URL
         addLink(txt: link.absoluteString)
     }
+    @objc func siriAddLinks(notification: NSNotification){
+        let links = notification.userInfo?["urls"] as! [URL]
+        for link in links {
+        addLink(txt: link.absoluteString)
+        }
+    }
 
     
    
@@ -100,6 +107,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         NotificationCenter.default.addObserver(self, selector: #selector(youtubeList), name: NSNotification.Name(rawValue: "youtube"), object: nil)
         NotificationCenter.default.addObserver(self,selector: #selector(self.mlinkCame),name: NSNotification.Name(rawValue: "reload"),object: nil)
         NotificationCenter.default.addObserver(self,selector: #selector(self.rjAddLink(notification:)),name: NSNotification.Name(rawValue: "rjWebReload"),object: nil)
+        NotificationCenter.default.addObserver(self,selector: #selector(self.siriAddLinks(notification:)),name: NSNotification.Name(rawValue: "siriAddLink"),object: nil)
         //TableView Delegate and DataSource and CustomCell
         
         downloadTableView.delegate = self

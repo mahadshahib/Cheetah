@@ -80,7 +80,7 @@ class MoreViewController: UIViewController {
 }
 extension MoreViewController : UITableViewDelegate, UITableViewDataSource {
     func numberOfSections(in tableView: UITableView) -> Int {
-        return 4
+        return 5
     }
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         switch section {
@@ -91,6 +91,8 @@ extension MoreViewController : UITableViewDelegate, UITableViewDataSource {
         case 2:
             return 1
         case 3:
+            return 1
+        case 4:
             return 3
         default:
             return 0
@@ -106,6 +108,8 @@ extension MoreViewController : UITableViewDelegate, UITableViewDataSource {
         case 2:
             return "Purchase"
         case 3:
+            return "Shortcuts"
+        case 4:
             return "About Us"
         default:
             return ""
@@ -152,7 +156,9 @@ extension MoreViewController : UITableViewDelegate, UITableViewDataSource {
             default:
                 cell.textLabel?.text = ""
             }
-        case 3:
+        case 3 :
+            cell.textLabel?.text = "Add Extract URLs Shortcut to Safari"
+        case 4:
             switch indexPath.row{
             case 0:
                 cell.textLabel?.text = "More Apps"
@@ -207,6 +213,8 @@ extension MoreViewController : UITableViewDelegate, UITableViewDataSource {
                 print("ALredy Purchased")
             }
         case 3 :
+        self.openUrl("https://www.icloud.com/shortcuts/eccebc1ac64a40e8942129edf1263b40", "https://www.icloud.com/shortcuts/eccebc1ac64a40e8942129edf1263b40")
+        case 4 :
             switch indexPath.row {
             case 0:
            
@@ -276,6 +284,11 @@ extension MoreViewController {
         let queue = HoleViewDescriptor(view: tableView.cellForRow(at: IndexPath(row: 1, section: 1))!, type: .rect(cornerRadius: 8, margin: 5))
         queue.labelDescriptor = queuelabel
         
+        let shortlabel = LabelDescriptor(for: " با اضافه کردن شورتکات زیر در مرورگر سافاری با زدن دکمه اشتراک گذاری و انتخاب کردن گزینه استخراج لینک با چیتا تمام لینک های قابل دانلود در اون صفحه به شما نمایش داده میشه و میتونید به لیست دانلود اضافه کنید")
+        shortlabel.position = .top
+        let short = HoleViewDescriptor(view: tableView.cellForRow(at: IndexPath(row: 0, section: 3))!, type: .rect(cornerRadius: 8, margin: 5))
+        short.labelDescriptor = shortlabel
+        
         let lislabel = LabelDescriptor(for: "در این گزینه اقدام به خرید اشتراک یا بازیابی اشتراک خریداری شده کنید")
         lislabel.position = .top
         let lis = HoleViewDescriptor(view: tableView.cellForRow(at: IndexPath(row: 0, section: 2))!, type: .rect(cornerRadius: 8, margin: 5))
@@ -286,7 +299,8 @@ extension MoreViewController {
         let task3 = PassthroughTask(with: [sort])
         let task4 = PassthroughTask(with: [back])
         let task5 = PassthroughTask(with: [queue])
+        let task2 = PassthroughTask(with: [short])
         let task6 = PassthroughTask(with: [lis])
-        PassthroughManager.shared.display(tasks: [task,task3,task4,task5,task6])
+        PassthroughManager.shared.display(tasks: [task,task3,task4,task5,task6,task2])
     }
 }

@@ -51,6 +51,10 @@
 	</dict>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Cheetah needs permission to Access Photos...</string>
+	<key>NSUserActivityTypes</key>
+	<array>
+		<string>SendLinksToCheetahIntent</string>
+	</array>
 	<key>UIAppFonts</key>
 	<array>
 		<string>IRANSansMobile_Bold.ttf</string>
