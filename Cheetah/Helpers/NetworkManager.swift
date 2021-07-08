@@ -206,7 +206,8 @@ class DownloadManager : NSObject , URLSessionDataDelegate , URLSessionDelegate  
                         managedContext.delete(object)
                         try managedContext.save()
                         if settings.queueDownloads == true {
-                        if let object = list.first {
+                            let list2 = try! managedContext.fetch(fetchRequest)
+                        if let object = list2.first {
                             if let url = object.value(forKey: "remoteUrl") as? String {
                                 self.handleDownload(remoteURL: URL(string: url)!)
                             }

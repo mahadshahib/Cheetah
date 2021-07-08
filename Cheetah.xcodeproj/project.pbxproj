@@ -786,7 +786,7 @@
 				CODE_SIGN_ENTITLEMENTS = Cheetah/Cheetah.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = test;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 2CZ4FPMB3V;
 				ENABLE_BITCODE = YES;
 				INFOPLIST_FILE = Cheetah/Info.plist;
@@ -795,7 +795,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 5;
+				MARKETING_VERSION = 5.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.mamadshahib.Cheetah;
 				PRODUCT_NAME = Cheetah;
 				PROVISIONING_PROFILE_SPECIFIER = iAppsDeveloperWildcardAdHoc;
@@ -813,7 +813,7 @@
 				CODE_SIGN_ENTITLEMENTS = Cheetah/Cheetah.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = test;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 2CZ4FPMB3V;
 				ENABLE_BITCODE = YES;
 				INFOPLIST_FILE = Cheetah/Info.plist;
@@ -822,7 +822,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 5;
+				MARKETING_VERSION = 5.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.mamadshahib.Cheetah;
 				PRODUCT_NAME = Cheetah;
 				PROVISIONING_PROFILE_SPECIFIER = iAppsDeveloperWildcardAdHoc;
