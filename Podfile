@@ -6,7 +6,7 @@ target 'Cheetah' do
   use_frameworks!
 
   # Pods for Cheetah
-
+pod 'SibcheStoreKit', '~> 4.1'
 pod 'ProgressHUD'
 pod 'SCLAlertView'
 pod 'FittedSheets'

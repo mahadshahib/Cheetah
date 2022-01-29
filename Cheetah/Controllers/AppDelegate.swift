@@ -9,7 +9,7 @@
 import UIKit
 import AVFoundation
 import CoreData
-
+import SibcheStoreKit
 import Parse
 
 @UIApplicationMain
@@ -28,6 +28,7 @@ let defualts = UserDefaults.standard
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         let core =  CoreDataStack.shared
        //CoreData Cancell ALL
+        SibcheStoreKit.initWithApiKey("VEvNjAzpY1Qm3vQGElBPMrdnqaZ5OK", withScheme: "cheetah")
         let request = NSBatchUpdateRequest(entityName: "DL")
         request.propertiesToUpdate = ["isDownloading":false , "time":"cancelled" , "speed":0]
         
@@ -114,7 +115,7 @@ let defualts = UserDefaults.standard
       
     }
     func application(_ app: UIApplication, open url: URL, options: [UIApplication.OpenURLOptionsKey : Any] = [:]) -> Bool {
-          
+        SibcheStoreKit.open(url, options: options)
         
         if url.lastPathComponent == "ok" {
              let status = KeyChain.save(key: "paid", data: Data(from: true))

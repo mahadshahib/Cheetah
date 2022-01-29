@@ -7,12 +7,14 @@ PODS:
     - Bolts/Tasks (= 1.9.1)
   - ProgressHUD (2.60)
   - SCLAlertView (0.8)
+  - SibcheStoreKit (4.1.2)
 
 DEPENDENCIES:
   - FittedSheets
   - Parse
   - ProgressHUD
   - SCLAlertView
+  - SibcheStoreKit (~> 4.1)
 
 SPEC REPOS:
   https://github.com/CocoaPods/Specs.git:
@@ -22,6 +24,7 @@ SPEC REPOS:
   trunk:
     - Bolts
     - Parse
+    - SibcheStoreKit
 
 SPEC CHECKSUMS:
   Bolts: 8c1e8aab2f603387b8b9924f57d1d64f43d3ffdc
@@ -29,7 +32,8 @@ SPEC CHECKSUMS:
   Parse: e40fdb9c7d665823b7fe9865949cac9a53eb2ce7
   ProgressHUD: 4e4efbaf4f5de8bd32e0c4c3b6644a90ea1a8c3e
   SCLAlertView: 6a77bb2edfc65e04dbe57725546cb4107a506b85
+  SibcheStoreKit: d9c77132326bbc8fe6e2f621344a94969d6fe552
 
-PODFILE CHECKSUM: 7edb32a0b183a5bf3bf17044c763b702be03971b
+PODFILE CHECKSUM: 9d1c1f6212f7c1e033bd6a67f632896bb56722e1
 
-COCOAPODS: 1.10.1
+COCOAPODS: 1.11.2

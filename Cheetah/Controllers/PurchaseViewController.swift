@@ -10,11 +10,17 @@ import UIKit
 import SCLAlertView
 import ProgressHUD
 import Parse
+import SibcheStoreKit
+
+enum PaymentMethod {
+    case zarinpal
+    case sibche
+}
 
 
 
 class PurchaseViewController: UIViewController  , UITextFieldDelegate {
-    var sibcheVar = false
+
     let me = PFQuery(className: "Cheetah")
 
     let defualts = UserDefaults.standard
@@ -103,6 +109,16 @@ class PurchaseViewController: UIViewController  , UITextFieldDelegate {
     }
     
     @IBAction func buyButton(_ sender: Any) {
+        let buildNumber = Bundle.main.buildVersionNumber
+        switch buildNumber {
+        case "sibche" :
+            self.startPayment(with: .sibche)
+        default :
+            self.startPayment(with: .zarinpal)
+        }
+     
+    }
+    func startPayment(with method: PaymentMethod) {
         ProgressHUD.show()
         self.view.isUserInteractionEnabled = false
         
@@ -122,26 +138,24 @@ class PurchaseViewController: UIViewController  , UITextFieldDelegate {
                     if self.isValidEmail(testStr: self.emailTextField.text!) == true  {
                         self.defualts.set(self.emailTextField.text!, forKey: "userEmail")
                         let alert = SCLAlertView()
+                            // MARK: - PaymentMethod
+                        switch method {
+                        case .sibche:
+                            alert.addButton("پرداخت با سیبجه") { self.sibchePurchase() }
+                        case .zarinpal:
+                            alert.addButton("پرداخت با زرین پال") {
+                                let cheetaurl = URL.init(string: "https://cheetateam.ir/cheeta.php?Code=\(self.emailTextField.text!)")
 
-//                         MARK: - ZarinPal
+                                if UIApplication.shared.canOpenURL(cheetaurl!) {
+                                    UIApplication.shared.open(cheetaurl!)
 
-                        alert.addButton("پرداخت با زرین پال") {
-                            let cheetaurl = URL.init(string: "https://cheetateam.ir/cheeta.php?Code=\(self.emailTextField.text!)")
-
-                            if UIApplication.shared.canOpenURL(cheetaurl!) {
-                                UIApplication.shared.open(cheetaurl!)
-
-                            } else {
-                                // Telegram is not installed.
-                                UIApplication.shared.open(cheetaurl!)
+                                } else {
+                                    // Telegram is not installed.
+                                    UIApplication.shared.open(cheetaurl!)
+                                }
                             }
                         }
-
-
-                        alert.showNotice("خرید", subTitle: "خرید لایسنس دانلود منیجر چیتا")
-
-//
-                    }
+                        alert.showNotice("خرید", subTitle: "خرید لایسنس دانلود منیجر چیتا")                    }
                     else {
                         ProgressHUD.dismiss()
                         self.view.isUserInteractionEnabled = true
@@ -157,9 +171,19 @@ class PurchaseViewController: UIViewController  , UITextFieldDelegate {
             self.view.isUserInteractionEnabled = true
             SCLAlertView().showError("ناموفق", subTitle: "ایمیل را به صورت صحیح وارد کنید")
         }
-        
+    }
+func sibchePurchase() {
+    SibcheStoreKit.purchasePackage("cheetahUnlimited") { (isSuc, err, packageArray) in
+                 // Your block code for handling of purchase callback
+           if isSuc == true {
+               self.sucessfulPayment()
+           }
+           else {
+               SCLAlertView().showError("خرید ناموفق", subTitle:  "تراکنش انجام نشد .  برای دریافت کد های تخفیف جذاب به کانال ما مراجعه کنید!")
+           }
     }
     
+}
     
     @IBAction func reButton(_ sender: Any) {
         checkLicense()
