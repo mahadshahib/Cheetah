@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 51;
+	objectVersion = 52;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -24,7 +24,9 @@
 		0C1E2ABC21110AD000A54CCA /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C1E2ABB21110AD000A54CCA /* ViewController.swift */; };
 		0C1E2ABF21110AD000A54CCA /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 0C1E2ABD21110AD000A54CCA /* Main.storyboard */; };
 		0C1E2AC421110AD200A54CCA /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 0C1E2AC221110AD200A54CCA /* LaunchScreen.storyboard */; };
+		0C21DB0127A90BFA00B31FCC /* AppDelegate + Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C21DB0027A90BFA00B31FCC /* AppDelegate + Extension.swift */; };
 		0C2744F925CC8B3800E9D3F1 /* InstagramModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C2744F825CC8B3800E9D3F1 /* InstagramModel.swift */; };
+		0C37AC4D27AC26AE00B99E3A /* Tiercel in Frameworks */ = {isa = PBXBuildFile; productRef = 0C37AC4C27AC26AE00B99E3A /* Tiercel */; };
 		0C3DE5CB24B3ACFF00A2FEEC /* YoutubeJSONModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C3DE5CA24B3ACFF00A2FEEC /* YoutubeJSONModel.swift */; };
 		0C63A24D212DA8DB0094B062 /* 20.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 0C63A24C212DA8DB0094B062 /* 20.mp3 */; };
 		0C8A27E923BCED0300D72407 /* Units.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C8A27E823BCED0300D72407 /* Units.swift */; };
@@ -115,6 +117,7 @@
 		0C1E2ABE21110AD000A54CCA /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
 		0C1E2AC321110AD200A54CCA /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		0C1E2AC521110AD200A54CCA /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		0C21DB0027A90BFA00B31FCC /* AppDelegate + Extension.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "AppDelegate + Extension.swift"; sourceTree = "<group>"; };
 		0C2744F825CC8B3800E9D3F1 /* InstagramModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstagramModel.swift; sourceTree = "<group>"; };
 		0C3DE5CA24B3ACFF00A2FEEC /* YoutubeJSONModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YoutubeJSONModel.swift; sourceTree = "<group>"; };
 		0C63A24C212DA8DB0094B062 /* 20.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = 20.mp3; sourceTree = "<group>"; };
@@ -178,6 +181,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				B053B02CCD46ADE8F6F9C5AE /* Pods_Cheetah.framework in Frameworks */,
+				0C37AC4D27AC26AE00B99E3A /* Tiercel in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -236,6 +240,7 @@
 				0C63A24C212DA8DB0094B062 /* 20.mp3 */,
 				0C1E2AC521110AD200A54CCA /* Info.plist */,
 				0CBBD0A0217CE6D400D969F7 /* Assets.xcassets */,
+				5FE9843DD9F5E5623784915D /* HappyCodingSupport */,
 			);
 			path = Cheetah;
 			sourceTree = "<group>";
@@ -274,6 +279,7 @@
 			isa = PBXGroup;
 			children = (
 				0C1E2AB921110AD000A54CCA /* AppDelegate.swift */,
+				0C21DB0027A90BFA00B31FCC /* AppDelegate + Extension.swift */,
 				0C1E2ABB21110AD000A54CCA /* ViewController.swift */,
 				0CC5079A2130250A00593656 /* PurchaseViewController.swift */,
 				0C154D7C236EFF2A0027E623 /* RJWebKitViewController.swift */,
@@ -341,6 +347,13 @@
 			path = Volte;
 			sourceTree = "<group>";
 		};
+		5FE9843DD9F5E5623784915D /* HappyCodingSupport */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = HappyCodingSupport;
+			sourceTree = "<group>";
+		};
 		A9A99451B2B8454653B61A51 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
@@ -397,6 +410,9 @@
 				0C090519268390C1001985DC /* PBXTargetDependency */,
 			);
 			name = Cheetah;
+			packageProductDependencies = (
+				0C37AC4C27AC26AE00B99E3A /* Tiercel */,
+			);
 			productName = Cheetah;
 			productReference = 0C1E2AB621110AD000A54CCA /* Cheetah.app */;
 			productType = "com.apple.product-type.application";
@@ -437,6 +453,9 @@
 				Base,
 			);
 			mainGroup = 0C1E2AAD21110AD000A54CCA;
+			packageReferences = (
+				0C37AC4B27AC26AE00B99E3A /* XCRemoteSwiftPackageReference "Tiercel" */,
+			);
 			productRefGroup = 0C1E2AB721110AD000A54CCA /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -508,9 +527,13 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Cheetah/Pods-Cheetah-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
+			inputPaths = (
+			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Cheetah/Pods-Cheetah-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -562,6 +585,7 @@
 				0CF6B7C6267514750053C725 /* FilesViewController.swift in Sources */,
 				0CB6DF66267FABA600E468C7 /* MoreViewController.swift in Sources */,
 				0CB13AAA21A4A4F0000CE94B /* YoutubeTableViewController.swift in Sources */,
+				0C21DB0127A90BFA00B31FCC /* AppDelegate + Extension.swift in Sources */,
 				0C0905262683AA93001985DC /* AddLinksFromSiriViewController.swift in Sources */,
 				0CAF73E5266CF1B7004EF4D9 /* CellGradientView.swift in Sources */,
 				0CBC30172666D4D300321D26 /* NetworkManager.swift in Sources */,
@@ -609,9 +633,9 @@
 		0C09051C268390C2001985DC /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_IDENTITY = "iPhone Distribution";
-				CODE_SIGN_STYLE = Manual;
-				DEVELOPMENT_TEAM = S9P5T9346J;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 7NP3Y7VEZ3;
 				INFOPLIST_FILE = SiriExtension/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 12.1;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -621,9 +645,9 @@
 				);
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = com.iapps.exportapp;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mamadshahib.Cheetah.SiriExt;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				PROVISIONING_PROFILE_SPECIFIER = "Export Profile";
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SKIP_INSTALL = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -633,9 +657,9 @@
 		0C09051D268390C2001985DC /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_IDENTITY = "iPhone Distribution";
-				CODE_SIGN_STYLE = Manual;
-				DEVELOPMENT_TEAM = S9P5T9346J;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 7NP3Y7VEZ3;
 				INFOPLIST_FILE = SiriExtension/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 12.1;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -644,9 +668,9 @@
 					"@executable_path/../../Frameworks",
 				);
 				MTL_FAST_MATH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = com.iapps.exportapp;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mamadshahib.Cheetah.SiriExt;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				PROVISIONING_PROFILE_SPECIFIER = "Export Profile";
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SKIP_INSTALL = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -776,10 +800,10 @@
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Cheetah/Cheetah.entitlements;
-				CODE_SIGN_IDENTITY = "iPhone Distribution";
-				CODE_SIGN_STYLE = Manual;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = sibche;
-				DEVELOPMENT_TEAM = S9P5T9346J;
+				DEVELOPMENT_TEAM = 7NP3Y7VEZ3;
 				ENABLE_BITCODE = YES;
 				INFOPLIST_FILE = Cheetah/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 12.1;
@@ -788,9 +812,9 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 5.5;
-				PRODUCT_BUNDLE_IDENTIFIER = com.iapps.exportapp;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mamadshahib.Cheetah;
 				PRODUCT_NAME = Cheetah;
-				PROVISIONING_PROFILE_SPECIFIER = "Export Profile";
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -803,10 +827,10 @@
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Cheetah/Cheetah.entitlements;
-				CODE_SIGN_IDENTITY = "iPhone Distribution";
-				CODE_SIGN_STYLE = Manual;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = sibche;
-				DEVELOPMENT_TEAM = S9P5T9346J;
+				DEVELOPMENT_TEAM = 7NP3Y7VEZ3;
 				ENABLE_BITCODE = YES;
 				INFOPLIST_FILE = Cheetah/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 12.1;
@@ -815,9 +839,9 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 5.5;
-				PRODUCT_BUNDLE_IDENTIFIER = com.iapps.exportapp;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mamadshahib.Cheetah;
 				PRODUCT_NAME = Cheetah;
-				PROVISIONING_PROFILE_SPECIFIER = "Export Profile";
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -854,6 +878,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		0C37AC4B27AC26AE00B99E3A /* XCRemoteSwiftPackageReference "Tiercel" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/Danie1s/Tiercel.git";
+			requirement = {
+				kind = upToNextMinorVersion;
+				minimumVersion = 3.2.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		0C37AC4C27AC26AE00B99E3A /* Tiercel */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0C37AC4B27AC26AE00B99E3A /* XCRemoteSwiftPackageReference "Tiercel" */;
+			productName = Tiercel;
+		};
+/* End XCSwiftPackageProductDependency section */
 
 /* Begin XCVersionGroup section */
 		0CA75FDB2662B20F00A721DB /* DownloadModel.xcdatamodeld */ = {

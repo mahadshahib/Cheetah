@@ -11,6 +11,7 @@ import AVFoundation
 import CoreData
 import SibcheStoreKit
 import Parse
+import Tiercel
 
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate  {
@@ -18,8 +19,14 @@ let defualts = UserDefaults.standard
     var window: UIWindow?
     var audioPlayer : AVAudioPlayer?
  
-
-
+    var session: SessionManager = {
+        var configuration = SessionConfiguration()
+        configuration.allowsCellularAccess = true
+        let path = Cache.defaultDiskCachePathClosure("Test")
+        let cache = Cache("testCache", downloadPath: path)
+        let manager = SessionManager("testSession", configuration: configuration, cache: cache, operationQueue: DispatchQueue(label: "com.mamadshahib.tierceltest"))
+        return manager
+    }()
  
     
     

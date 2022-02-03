@@ -8,34 +8,62 @@
 
 import UIKit
 
-
-class myTableViewCell: UITableViewCell {
-
-    @IBOutlet weak var progressLabel: UILabel!
-    @IBOutlet weak var sizeLabel: UILabel!
-    @IBOutlet weak var nameLabel: UILabel!
-    @IBOutlet weak var remainLabel: UILabel!
-    @IBOutlet weak var typeImage: UIImageView!
-    
-    @IBOutlet weak var stackViewBackgroundView: UIView!
-    @IBOutlet weak var mainView: CellGradientView!
-    @IBOutlet weak var mainStack: UIStackView!
-  
-    
-    
-    override func awakeFromNib() {
-        super.awakeFromNib()
-        self.mainView.layer.cornerRadius = 10
-        self.mainStack.layer.cornerRadius = 10
-        self.stackViewBackgroundView.layer.cornerRadius = 10
-    }
-    
-    
-
-    override func setSelected(_ selected: Bool, animated: Bool) {
-        super.setSelected(selected, animated: animated)
-    }
-  
+protocol DownloadCellDelegate {
+    func didTapActionButton(_ index:IndexPath)
 }
 
 
+class myTableViewCell: UITableViewCell {
+
+    @IBOutlet weak var logoImageView: UIImageView!
+    @IBOutlet weak var titleLabel: UILabel!
+    @IBOutlet weak var sizeProgressLabel: UILabel!
+    @IBOutlet weak var timeRemainingLabel: UILabel!
+    @IBOutlet weak var speedAndStateLabel: UILabel!
+    @IBOutlet weak var progressBar: UIProgressView!
+    @IBOutlet weak var actionButton: UIButton!
+    var delegate : DownloadCellDelegate!
+    var indexPath : IndexPath?
+    override func awakeFromNib() {
+        super.awakeFromNib()
+        actionButton.setTitle("", for: .normal)
+     
+    }
+    
+   
+    @IBAction func didTapActionButton(_ sender: Any) {
+        self.delegate.didTapActionButton(indexPath!)
+    }
+    
+    override func setSelected(_ selected: Bool, animated: Bool) {
+        super.setSelected(selected, animated: animated)
+    }
+
+}
+enum ActionButtonType : String {
+    case play = "play.fill"
+    case pause = "pause.fill"
+}
+
+extension UIButton {
+  
+    func changeImageTo(_ type : ActionButtonType) {
+        if #available(iOS 13.0, *) {
+            if self.image(for: .normal) != UIImage(systemName: type.rawValue) {
+                DispatchQueue.main.async { [self] in
+                    UIView.transition(with: self, duration: 0.5, options: .transitionCrossDissolve, animations: {
+                        self.setImage(UIImage(systemName: type.rawValue), for: .normal)
+                    }, completion: nil) }
+            }
+        } else {
+            // Fallback on earlier versions
+            if self.image(for: .normal) != UIImage(named: type.rawValue) {
+                DispatchQueue.main.async { [self] in
+                    UIView.transition(with: self, duration: 0.5, options: .transitionCrossDissolve, animations: {
+                        self.setImage(UIImage(named: type.rawValue), for: .normal)
+                    }, completion: nil) }
+            }
+        }
+        
+    }
+}
