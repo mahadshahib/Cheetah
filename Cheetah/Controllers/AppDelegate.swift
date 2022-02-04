@@ -22,9 +22,10 @@ let defualts = UserDefaults.standard
     var session: SessionManager = {
         var configuration = SessionConfiguration()
         configuration.allowsCellularAccess = true
-        let path = Cache.defaultDiskCachePathClosure("Test")
-        let cache = Cache("testCache", downloadPath: path)
-        let manager = SessionManager("testSession", configuration: configuration, cache: cache, operationQueue: DispatchQueue(label: "com.mamadshahib.tierceltest"))
+        let path = Cache.defaultDiskCachePathClosure("Cheetah")
+        let cache = Cache("CheetahCache", downloadPath: path)
+        let manager = SessionManager("CheetahBackgroundSession", configuration: configuration, cache: cache, operationQueue: DispatchQueue(label: "com.cheetah.backgroundSession"))
+      
         return manager
     }()
  

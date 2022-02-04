@@ -134,31 +134,14 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        if tableView.numberOfRows(inSection: 0) > 0 { tableView.backgroundColor = self.view.backgroundColor } else { tableView.backgroundColor = .clear }
         let task = session.tasks[indexPath.row]
         let cell =  downloadTableView.dequeueReusableCell(withIdentifier: "cell", for: indexPath) as! myTableViewCell
        
-        cell.titleLabel.text = task.response?.suggestedFilename ?? "Download"
-        let fileExtension = task.url.pathExtension
-        
-        if let image = UIImage(named: fileExtension) {
-            cell.logoImageView.image = image
-        } else {
-            cell.logoImageView.image = UIImage(named: "unknown")
-        }
+        cell.updateUI(for: task)
        
         task.progress(onMainQueue: true) { (task) in
-            let progress = task.progress.fractionCompleted
-            cell.progressBar.progress = Float(progress)
-            cell.sizeProgressLabel.text = "\(task.progress.completedUnitCount.tr.convertBytesToString())/\(task.progress.totalUnitCount.tr.convertBytesToString())"
-            cell.speedAndStateLabel.text = "\(task.status.rawValue) - \(task.speedString)"
-            cell.timeRemainingLabel.text = task.timeRemainingString
-            switch task.status {
-            case .running :
-                cell.actionButton.changeImageTo(.pause)
-            default :
-                cell.actionButton.changeImageTo(.play)
-
-            }
+            cell.updateUI(for: task)
           
         }.success { ( finalTask ) in
             do {
@@ -171,16 +154,13 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
             }
           
         }.failure { (task) in
-            let progress = 0
-            cell.progressBar.progress = Float(progress)
-            cell.sizeProgressLabel.text = ""
-            cell.speedAndStateLabel.text = "\(task.status.rawValue) - \(task.error?.localizedDescription)"
-            cell.timeRemainingLabel.text = ""
+            cell.updateUI(for: task)
         }
         cell.delegate = self
         cell.indexPath = indexPath
         return cell
     }
+    
     func didTapActionButton(_ index: IndexPath) {
          let task = session.tasks[index.row]
         guard let cell = downloadTableView.cellForRow(at: index) as? myTableViewCell else {return}
@@ -196,7 +176,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         }
     }
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
-        return 80
+        return 120
     }
     func tableView(_ tableView: UITableView, canEditRowAt indexPath: IndexPath) -> Bool {
         return true

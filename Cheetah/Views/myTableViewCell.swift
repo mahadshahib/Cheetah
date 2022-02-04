@@ -1,5 +1,5 @@
 //
-//  myTableViewCell.swift
+//  myTableViewself.swift
 //  Cheetah
 //
 //  Created by Mamad Shahib on 5/10/1397 AP.
@@ -7,6 +7,7 @@
 //
 
 import UIKit
+import Tiercel
 
 protocol DownloadCellDelegate {
     func didTapActionButton(_ index:IndexPath)
@@ -22,11 +23,14 @@ class myTableViewCell: UITableViewCell {
     @IBOutlet weak var speedAndStateLabel: UILabel!
     @IBOutlet weak var progressBar: UIProgressView!
     @IBOutlet weak var actionButton: UIButton!
+    @IBOutlet weak var mainView: UIView!
+    @IBOutlet weak var progressBarLabel: UILabel!
     var delegate : DownloadCellDelegate!
     var indexPath : IndexPath?
     override func awakeFromNib() {
         super.awakeFromNib()
         actionButton.setTitle("", for: .normal)
+        self.mainView.layer.cornerRadius = 8
      
     }
     
@@ -37,6 +41,39 @@ class myTableViewCell: UITableViewCell {
     
     override func setSelected(_ selected: Bool, animated: Bool) {
         super.setSelected(selected, animated: animated)
+    }
+    func updateUI(for task : DownloadTask) {
+        self.titleLabel.text = task.response?.suggestedFilename ?? task.fileName
+        let fileExtension = (self.titleLabel.text as! NSString).pathExtension
+        let progress = task.progress.fractionCompleted
+        self.progressBar.progress = Float(progress)
+        self.progressBarLabel.text = "\(Int(self.progressBar.progress*100))%"
+     
+        if let image = UIImage(named: fileExtension) {
+            self.logoImageView.image = image
+        } else {
+            self.logoImageView.image = UIImage(named: "unknown")
+        }
+        switch task.status {
+        case .running :
+            self.actionButton.changeImageTo(.pause)
+            self.progressBar.progressTintColor = ColorCompatibility.gradMid
+            self.titleLabel.text = task.response?.suggestedFilename ?? task.fileName
+            self.progressBar.progressTintColor = ColorCompatibility.gradMid
+            self.sizeProgressLabel.text = "\(task.progress.completedUnitCount.tr.convertBytesToString())/\(task.progress.totalUnitCount.tr.convertBytesToString())"
+            self.speedAndStateLabel.text = "\(task.status.rawValue) - \(task.speedString)"
+            self.timeRemainingLabel.text = task.timeRemainingString
+        default :
+            self.actionButton.changeImageTo(.play)
+            self.progressBar.progressTintColor = .darkGray
+            self.speedAndStateLabel.text = "\(task.status.rawValue) - \(task.error?.localizedDescription ?? "Something wrong!")"
+            self.timeRemainingLabel.text = "00:00:00"
+            self.sizeProgressLabel.text = "\(task.progress.completedUnitCount.tr.convertBytesToString())/\(task.progress.totalUnitCount.tr.convertBytesToString())"
+            self.actionButton.changeImageTo(.play)
+
+        }
+        
+        
     }
 
 }
