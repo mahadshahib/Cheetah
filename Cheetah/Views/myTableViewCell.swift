@@ -62,12 +62,12 @@ class myTableViewCell: UITableViewCell {
             self.progressBar.progressTintColor = ColorCompatibility.gradMid
             self.sizeProgressLabel.text = "\(task.progress.completedUnitCount.tr.convertBytesToString())/\(task.progress.totalUnitCount.tr.convertBytesToString())"
             self.speedAndStateLabel.text = "\(task.status.rawValue) - \(task.speedString)"
-            self.timeRemainingLabel.text = task.timeRemainingString
+            self.timeRemainingLabel.text = task.timeRemainingString + " Seconds Remaining"
         default :
             self.actionButton.changeImageTo(.play)
             self.progressBar.progressTintColor = .darkGray
             self.speedAndStateLabel.text = "\(task.status.rawValue) - \(task.error?.localizedDescription ?? "Something wrong!")"
-            self.timeRemainingLabel.text = "00:00:00"
+            self.timeRemainingLabel.text = "00:00:00 Remaining"
             self.sizeProgressLabel.text = "\(task.progress.completedUnitCount.tr.convertBytesToString())/\(task.progress.totalUnitCount.tr.convertBytesToString())"
             self.actionButton.changeImageTo(.play)
 

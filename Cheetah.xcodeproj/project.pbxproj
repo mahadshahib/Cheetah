@@ -28,7 +28,6 @@
 		0C2744F925CC8B3800E9D3F1 /* InstagramModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C2744F825CC8B3800E9D3F1 /* InstagramModel.swift */; };
 		0C37AC4D27AC26AE00B99E3A /* Tiercel in Frameworks */ = {isa = PBXBuildFile; productRef = 0C37AC4C27AC26AE00B99E3A /* Tiercel */; };
 		0C3DE5CB24B3ACFF00A2FEEC /* YoutubeJSONModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C3DE5CA24B3ACFF00A2FEEC /* YoutubeJSONModel.swift */; };
-		0C63A24D212DA8DB0094B062 /* 20.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 0C63A24C212DA8DB0094B062 /* 20.mp3 */; };
 		0C8A27E923BCED0300D72407 /* Units.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C8A27E823BCED0300D72407 /* Units.swift */; };
 		0C9E47532111ED9F002CECF8 /* myTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C9E47512111ED9F002CECF8 /* myTableViewCell.swift */; };
 		0C9E47542111ED9F002CECF8 /* myTableViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 0C9E47522111ED9F002CECF8 /* myTableViewCell.xib */; };
@@ -120,7 +119,6 @@
 		0C21DB0027A90BFA00B31FCC /* AppDelegate + Extension.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "AppDelegate + Extension.swift"; sourceTree = "<group>"; };
 		0C2744F825CC8B3800E9D3F1 /* InstagramModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstagramModel.swift; sourceTree = "<group>"; };
 		0C3DE5CA24B3ACFF00A2FEEC /* YoutubeJSONModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YoutubeJSONModel.swift; sourceTree = "<group>"; };
-		0C63A24C212DA8DB0094B062 /* 20.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = 20.mp3; sourceTree = "<group>"; };
 		0C8A27E823BCED0300D72407 /* Units.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Units.swift; sourceTree = "<group>"; };
 		0C9E47512111ED9F002CECF8 /* myTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = myTableViewCell.swift; sourceTree = "<group>"; };
 		0C9E47522111ED9F002CECF8 /* myTableViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = myTableViewCell.xib; sourceTree = "<group>"; };
@@ -237,10 +235,8 @@
 				0CA75FD626610CF400A721DB /* Views */,
 				0CA75FD426610CDB00A721DB /* Models */,
 				0C16986F212B503F0080DF90 /* Cheetah.entitlements */,
-				0C63A24C212DA8DB0094B062 /* 20.mp3 */,
 				0C1E2AC521110AD200A54CCA /* Info.plist */,
 				0CBBD0A0217CE6D400D969F7 /* Assets.xcassets */,
-				5FE9843DD9F5E5623784915D /* HappyCodingSupport */,
 			);
 			path = Cheetah;
 			sourceTree = "<group>";
@@ -345,13 +341,6 @@
 				0CB0536325570C1100C9CB48 /* Volte-Regular4.otf */,
 			);
 			path = Volte;
-			sourceTree = "<group>";
-		};
-		5FE9843DD9F5E5623784915D /* HappyCodingSupport */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = HappyCodingSupport;
 			sourceTree = "<group>";
 		};
 		A9A99451B2B8454653B61A51 /* Frameworks */ = {
@@ -478,7 +467,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				0C63A24D212DA8DB0094B062 /* 20.mp3 in Resources */,
 				0C1E2AC421110AD200A54CCA /* LaunchScreen.storyboard in Resources */,
 				0CB0536F25570C1200C9CB48 /* Volte-Regular4.otf in Resources */,
 				0CB0536D25570C1200C9CB48 /* Volte-Regular3.otf in Resources */,

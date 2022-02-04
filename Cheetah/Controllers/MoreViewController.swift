@@ -7,7 +7,7 @@
 //
 
 import UIKit
-import CoreData
+
 
 enum Sort : String {
     case date = "date"
@@ -15,7 +15,6 @@ enum Sort : String {
     case name = "name"
 }
 struct Settings : Codable {
-    var backgroundDownloads : Bool = true
     var SortBy : String = Sort.date.rawValue
     var queueDownloads : Bool = false
 }
@@ -24,17 +23,14 @@ class MoreViewController: UIViewController {
 
     @IBOutlet weak var tableView: UITableView!
     var checkedIndexPathes : [IndexPath] = []
-    let core = CoreDataStack.shared
+
     var purchaseState : Bool = false
     var settings : Settings? {
         didSet {
             saveData()
             checkedIndexPathes.removeAll()
-            if settings?.backgroundDownloads == true {
-                checkedIndexPathes.append(IndexPath(row: 0, section: 1))
-            }
             if settings?.queueDownloads == true {
-                checkedIndexPathes.append(IndexPath(row: 1, section: 1))
+                checkedIndexPathes.append(IndexPath(row: 0, section: 1))
             }
             switch settings?.SortBy {
             case Sort.name.rawValue:
@@ -47,7 +43,7 @@ class MoreViewController: UIViewController {
                 print("")
             }
             tableView.reloadData()
-            isAlreadyLaunchedOnce()
+            _ = isAlreadyLaunchedOnce()
         }
     }
     override func viewDidLoad() {
@@ -87,7 +83,7 @@ extension MoreViewController : UITableViewDelegate, UITableViewDataSource {
         case 0:
             return 3
         case 1:
-            return 2
+            return 1
         case 2:
             return 1
         case 3:
@@ -137,9 +133,8 @@ extension MoreViewController : UITableViewDelegate, UITableViewDataSource {
             }
         case 1:
             switch indexPath.row{
+        
             case 0:
-                cell.textLabel?.text = "Background Downloads"
-            case 1:
                 cell.textLabel?.text = "Queue Downloads"
             default:
                 cell.textLabel?.text = ""
@@ -192,14 +187,6 @@ extension MoreViewController : UITableViewDelegate, UITableViewDataSource {
         case 1 :
             switch indexPath.row {
             case 0:
-                let a  = settings?.backgroundDownloads
-                settings?.backgroundDownloads = !a!
-                if !a! == true {
-                    SoundPlayer.sharedInstance.playSound()
-                } else {
-                    SoundPlayer.sharedInstance.stop()
-                }
-            case 1:
                 let a  = settings?.queueDownloads
                 settings?.queueDownloads = !a!
             default:

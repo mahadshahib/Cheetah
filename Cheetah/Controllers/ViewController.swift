@@ -27,8 +27,9 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     let options: UNAuthorizationOptions = [.alert, .sound]
     let filemanager = FileManager.default
 
-    // MARK: - TierCell Variables
+    // MARK: - Session and Setting
     let session = appDelegate.session
+    var settings = Settings()
 
     // Outlets
     @IBOutlet weak var downloadTableView: UITableView!
@@ -87,7 +88,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
-        
+        fetchSetting()
         
     }
     func setupUI() {
@@ -106,14 +107,20 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         let insets = UIEdgeInsets(top: 0, left: 0, bottom: 70, right: 0)
         self.downloadTableView.contentInset = insets
         
-// MARK: - Make AdDButton Circle
+         // MARK: - Make AdDButton Circle
     
         addButton.layer.cornerRadius = 0.5 * addButton.bounds.size.width
         addButton.clipsToBounds = true
         addButton.setRadiusWithShadow()
         addButton.backgroundColor = ColorCompatibility.gradMid
-        
-        
+
+    }
+    func fetchSetting() {
+        let data = KeyChain.load(key: "settings")
+        let decoder = JSONDecoder()
+        if let decoded = try? decoder.decode(Settings.self, from: data!) {
+           settings = decoded
+        }
     }
     
     @IBAction func addButtonTapped(_ sender: Any) {
@@ -147,15 +154,31 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         task.progress(onMainQueue: true) { (task) in
             cell.updateUI(for: task)
           
-        }.success { ( finalTask ) in
+        }.success { [self] ( finalTask ) in
             do {
                 let fileName = finalTask.response?.suggestedFilename ?? finalTask.fileName
                 try self.filemanager.moveItem(atPath: finalTask.filePath , toPath: self.filemanager.DocumentDir().appendingPathComponent(fileName).path)
-                self.session.remove(task, completely: true, onMainQueue: true, handler: nil)
-                self.downloadTableView.reloadData()
-            } catch  {
-                print(error.localizedDescription)
+             
+            } catch let err as NSError {
+                if err.code == 516 {
+                    let fileName = finalTask.response?.suggestedFilename ?? finalTask.fileName
+                    let randomFileName = "\(arc4random())\(fileName)"
+                    try? self.filemanager.moveItem(atPath: finalTask.filePath , toPath: self.filemanager.DocumentDir().appendingPathComponent(randomFileName).path)
+                }
             }
+            self.session.remove(finalTask, completely: true, onMainQueue: true, handler: nil)
+            self.downloadTableView.reloadData()
+            if let nextTask = session.tasks.first as? DownloadTask {
+                print("task exist")
+                if nextTask.status != .running {
+                    print("not running")
+                    if settings.queueDownloads == true {
+                        print("true download should begin")
+                        session.start(nextTask)
+                    }
+                }
+            }
+            
           
         }.failure { (task) in
             cell.updateUI(for: task)
