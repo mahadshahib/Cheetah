@@ -17,7 +17,7 @@ import CoreData
 import Tiercel
 
 
-class ViewController : UIViewController , UITableViewDelegate , UITableViewDataSource , DownloadCellDelegate {
+class ViewController : UIViewController , UITableViewDelegate , UITableViewDataSource , DownloadCellDelegate , UITableViewDropDelegate ,UITableViewDragDelegate {
    
     
     // MARK: - Variables
@@ -88,6 +88,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         super.viewDidLoad()
         setupUI()
         
+        
     }
     func setupUI() {
         NotificationCenter.default.addObserver(self, selector: #selector(youtubeList), name: NSNotification.Name(rawValue: "youtube"), object: nil)
@@ -98,6 +99,9 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         
         downloadTableView.delegate = self
         downloadTableView.dataSource = self
+        downloadTableView.dragInteractionEnabled = true
+        downloadTableView.dragDelegate = self
+        downloadTableView.dropDelegate = self
         downloadTableView.register(UINib(nibName: "myTableViewCell", bundle: nil), forCellReuseIdentifier: "cell")
         let insets = UIEdgeInsets(top: 0, left: 0, bottom: 70, right: 0)
         self.downloadTableView.contentInset = insets
@@ -134,7 +138,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        if tableView.numberOfRows(inSection: 0) > 0 { tableView.backgroundColor = self.view.backgroundColor } else { tableView.backgroundColor = .clear }
+        if session.tasks.count > 0 { tableView.backgroundColor = self.view.backgroundColor } else { tableView.backgroundColor = .clear }
         let task = session.tasks[indexPath.row]
         let cell =  downloadTableView.dequeueReusableCell(withIdentifier: "cell", for: indexPath) as! myTableViewCell
        
@@ -186,20 +190,50 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
                    editingStyleForRowAt indexPath: IndexPath) -> UITableViewCell.EditingStyle {
         return .none
     }
-   
-    
-    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-  
-    
-    }
+    func tableView(_ tableView: UITableView, trailingSwipeActionsConfigurationForRowAt indexPath: IndexPath) -> UISwipeActionsConfiguration? {
+     
+          let delete = UIContextualAction(style: .normal, title: "Delete") { action, view, cl in
+              self.session.remove(self.session.tasks[indexPath.row], completely: true, onMainQueue: true)
+              self.downloadTableView.reloadData()
+          }
+          
+          delete.backgroundColor = .systemRed
+          return UISwipeActionsConfiguration(actions: [delete])
+      }
+      func tableView(_ tableView: UITableView, leadingSwipeActionsConfigurationForRowAt indexPath: IndexPath) -> UISwipeActionsConfiguration? {
+          let copy = UIContextualAction(style: .normal, title: "Copy") { action, view, cl in
+                  UIPasteboard.general.string =  self.session.tasks[indexPath.row].url .absoluteString
+          }
+          
+          copy.backgroundColor = .systemYellow
+          return UISwipeActionsConfiguration(actions: [copy])
+      }
 
     
     func tableView(_ tableView: UITableView, canMoveRowAt indexPath: IndexPath) -> Bool {
         return true
     }
+    func tableView(_ tableView: UITableView, moveRowAt sourceIndexPath: IndexPath, to destinationIndexPath: IndexPath) {
+        self.session.moveTask(at: sourceIndexPath.row, to: destinationIndexPath.row)
+        self.downloadTableView.reloadData()
+    }
+    func tableView(_ tableView: UITableView, dropSessionDidUpdate session: UIDropSession, withDestinationIndexPath destinationIndexPath: IndexPath?) -> UITableViewDropProposal {
 
+        if session.localDragSession != nil { // Drag originated from the same app.
+            return UITableViewDropProposal(operation: .move, intent: .insertAtDestinationIndexPath)
+        }
 
- 
+        return UITableViewDropProposal(operation: .cancel, intent: .unspecified)
+    }
+
+    func tableView(_ tableView: UITableView, performDropWith coordinator: UITableViewDropCoordinator) {
+    }
+    func tableView(_ tableView: UITableView, itemsForBeginning session: UIDragSession, at indexPath: IndexPath) -> [UIDragItem] {
+            return [UIDragItem(itemProvider: NSItemProvider())]
+        }
+
+ // MARK: - End ofTableView Stubs
+    
     //Local Notifications
     func sendNotif(state : Bool) {
         if defualts.bool(forKey: "notifState") == true {
