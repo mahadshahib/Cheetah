@@ -153,7 +153,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
        
         cell.updateUI(for: task)
        
-        task.progress(onMainQueue: true) { (task) in
+        task.progress(onMainQueue: false) { (task) in
             cell.updateUI(for: task)
           
         }.success { [self] ( finalTask ) in
@@ -168,19 +168,9 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
                     try? self.filemanager.moveItem(atPath: finalTask.filePath , toPath: self.filemanager.DocumentDir().appendingPathComponent(randomFileName).path)
                 }
             }
-          //  self.session.remove(finalTask, completely: true, onMainQueue: true, handler: nil)
-            self.downloadTableView.reloadData()
-            
-            if let nextTask = session.tasks.first as? DownloadTask {
-                print("task exist")
-                if nextTask.status != .running && nextTask.status == .succeeded {
-                    print("not running")
-                    if settings.queueDownloads == true {
-                        print("true download should begin")
-                        session.start(nextTask)
-                    }
-                }
-            }
+            self.session.remove(finalTask, completely: true, onMainQueue: true, handler: nil)
+           // self.downloadTableView.reloadData()
+       
             
           
         }.failure { (task) in
@@ -335,6 +325,8 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     
     
     func addLink(txt : String) {
+        self.view.isUserInteractionEnabled = true
+        ProgressHUD.dismiss()
         if verifyUrl(urlString: txt) == true {
             session.download(URL(string: txt)!)
             self.downloadTableView.reloadData()
@@ -365,24 +357,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         
     }
     
-    func addInstaLink() {
-        let alert = SCLAlertView()
-        
-        let txt = alert.addTextField("URL")
-        if UIPasteboard.general.string != nil {
-            txt.insertText(UIPasteboard.general.string!)
-        }
-        alert.addButton("Add Instagram Link") {
-            ProgressHUD.show()
-            self.view.isUserInteractionEnabled = false
-            self.checkLink(txt.text!)
-            
-            
-        }
-        
-        alert.showEdit("Add Instagram Link", subTitle: "Copy and paste link and press Add Link", closeButtonTitle: "Dismiss", colorStyle: 0xcd486b)
-        
-    }
+ 
     
     
     private func checkLink(_ link: String) {
@@ -400,7 +375,6 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
                 self.addLink(txt: url.absoluteString)
             }
         }
-        self.view.isUserInteractionEnabled = true
     }
     
     
@@ -534,7 +508,7 @@ extension ViewController : AddLinkDelegate {
             
         case .instagram:
             ProgressHUD.show()
-            self.view.isUserInteractionEnabled = false
+           
             self.checkLink(url)
         case .radiojavan:
             self.addRJLink()
