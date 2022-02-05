@@ -63,13 +63,20 @@ class myTableViewCell: UITableViewCell {
             self.sizeProgressLabel.text = "\(task.progress.completedUnitCount.tr.convertBytesToString())/\(task.progress.totalUnitCount.tr.convertBytesToString())"
             self.speedAndStateLabel.text = "\(task.status.rawValue) - \(task.speedString)"
             self.timeRemainingLabel.text = task.timeRemainingString + " Seconds Remaining"
+        case .succeeded :
+            self.actionButton.changeImageTo(.play)
+            self.progressBar.progressTintColor = .green
+            self.speedAndStateLabel.text = "\(task.status.rawValue)"
+            self.timeRemainingLabel.text = "Download Completed"
+            self.sizeProgressLabel.text = "\(task.progress.totalUnitCount.tr.convertBytesToString())"
+          
         default :
             self.actionButton.changeImageTo(.play)
             self.progressBar.progressTintColor = .darkGray
             self.speedAndStateLabel.text = "\(task.status.rawValue) - \(task.error?.localizedDescription ?? "Something wrong!")"
             self.timeRemainingLabel.text = "00:00:00 Remaining"
             self.sizeProgressLabel.text = "\(task.progress.completedUnitCount.tr.convertBytesToString())/\(task.progress.totalUnitCount.tr.convertBytesToString())"
-            self.actionButton.changeImageTo(.play)
+            
 
         }
         
@@ -80,6 +87,7 @@ class myTableViewCell: UITableViewCell {
 enum ActionButtonType : String {
     case play = "play.fill"
     case pause = "pause.fill"
+    
 }
 
 extension UIButton {

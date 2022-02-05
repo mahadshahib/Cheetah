@@ -153,14 +153,14 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
        
         cell.updateUI(for: task)
        
-        task.progress(onMainQueue: false) { (task) in
+        task.progress(onMainQueue: true) { (task) in
             cell.updateUI(for: task)
           
         }.success { [self] ( finalTask ) in
             do {
                 let fileName = finalTask.response?.suggestedFilename ?? finalTask.fileName
                 try self.filemanager.moveItem(atPath: finalTask.filePath , toPath: self.filemanager.DocumentDir().appendingPathComponent(fileName).path)
-             
+               
             } catch let err as NSError {
                 if err.code == 516 {
                     let fileName = finalTask.response?.suggestedFilename ?? finalTask.fileName
@@ -168,10 +168,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
                     try? self.filemanager.moveItem(atPath: finalTask.filePath , toPath: self.filemanager.DocumentDir().appendingPathComponent(randomFileName).path)
                 }
             }
-            self.session.remove(finalTask, completely: true, onMainQueue: true, handler: nil)
-           // self.downloadTableView.reloadData()
-       
-            
+            cell.updateUI(for: finalTask)
           
         }.failure { (task) in
             cell.updateUI(for: task)
