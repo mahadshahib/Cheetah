@@ -189,6 +189,8 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         case .suspended :
             session.start(task)
             cell.actionButton.changeImageTo(.play)
+        case .succeeded :
+            self.tabBarController?.selectedIndex = 1
         default :
             print(task.status.rawValue)
         }
