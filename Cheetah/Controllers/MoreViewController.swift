@@ -144,7 +144,7 @@ extension MoreViewController : UITableViewDelegate, UITableViewDataSource {
                 cell.textLabel?.text = "Queue Downloads"
             default:
                 cell.textLabel?.text = ""
-            }
+            } 
         case 2:
             switch indexPath.row{
             case 0:
