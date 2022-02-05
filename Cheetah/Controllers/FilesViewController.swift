@@ -88,25 +88,10 @@ extension FilesViewController : UITableViewDelegate , UITableViewDataSource , UI
             cell.sizeLabel.text = "⟫"
         default:
             cell.sizeLabel.text = Units(bytes: file.size).getReadableUnit()
-            switch file.mimeType  {
-            case "mp3" , "ogg" , "m4a" , "wav":
-                cell.iconView.image = #imageLiteral(resourceName: "sound")
-            case "mp4" , "mkv" , "avi" , "flv" , "mov" , "3gp" :
-                cell.iconView.image = #imageLiteral(resourceName: "video")
-            case "rar" , "7z" :
-                cell.iconView.image = #imageLiteral(resourceName: "rar")
-            case "zip" :
-                cell.iconView.image = #imageLiteral(resourceName: "zip")
-            case "jpg" , "jpeg" , "gif"  , "psd" , "tiff" , "hevc" :
-                cell.iconView.image = #imageLiteral(resourceName: "jpg")
-            case "pdf" :
-                cell.iconView.image = #imageLiteral(resourceName: "pdf")
-            case "doc" :
-                cell.iconView.image = #imageLiteral(resourceName: "doc")
-            case "png" :
-                cell.iconView.image = #imageLiteral(resourceName: "png")
-            default:
-                cell.iconView.image = #imageLiteral(resourceName: "file")
+            if let image = UIImage(named: file.mimeType ?? "unknown") {
+                cell.iconView.image = image
+            } else {
+                cell.iconView.image = UIImage(named: "unknown")
             }
         }
     
