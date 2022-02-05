@@ -56,6 +56,7 @@ class myTableViewCell: UITableViewCell {
         }
         switch task.status {
         case .running :
+            self.actionButton.tintColor = ColorCompatibility.gradMid
             self.actionButton.changeImageTo(.pause)
             self.progressBar.progressTintColor = ColorCompatibility.gradMid
             self.titleLabel.text = task.response?.suggestedFilename ?? task.fileName
@@ -64,7 +65,8 @@ class myTableViewCell: UITableViewCell {
             self.speedAndStateLabel.text = "\(task.status.rawValue) - \(task.speedString)"
             self.timeRemainingLabel.text = task.timeRemainingString + " Seconds Remaining"
         case .succeeded :
-            self.actionButton.changeImageTo(.play)
+            self.actionButton.changeImageTo(.check)
+            self.actionButton.tintColor = .green
             self.progressBar.progressTintColor = .green
             self.speedAndStateLabel.text = "\(task.status.rawValue)"
             self.timeRemainingLabel.text = "Download Completed"
@@ -72,6 +74,7 @@ class myTableViewCell: UITableViewCell {
           
         default :
             self.actionButton.changeImageTo(.play)
+            self.actionButton.tintColor = ColorCompatibility.gradMid
             self.progressBar.progressTintColor = .darkGray
             self.speedAndStateLabel.text = "\(task.status.rawValue) - \(task.error?.localizedDescription ?? "Something wrong!")"
             self.timeRemainingLabel.text = "00:00:00 Remaining"
@@ -87,6 +90,7 @@ class myTableViewCell: UITableViewCell {
 enum ActionButtonType : String {
     case play = "play.fill"
     case pause = "pause.fill"
+    case check = "checkmark.seal.fill"
     
 }
 

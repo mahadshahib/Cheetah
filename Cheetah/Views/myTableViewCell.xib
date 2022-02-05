@@ -76,7 +76,7 @@
                                                                 </constraints>
                                                                 <color key="tintColor" systemColor="systemOrangeColor"/>
                                                                 <state key="normal" title="Button"/>
-                                                                <buttonConfiguration key="configuration" style="filled" image="play.fill" catalog="system" cornerStyle="capsule">
+                                                                <buttonConfiguration key="configuration" style="filled" image="checkmark.seal.fill" catalog="system" cornerStyle="capsule">
                                                                     <backgroundConfiguration key="background"/>
                                                                 </buttonConfiguration>
                                                                 <connections>
@@ -151,7 +151,7 @@
         </tableViewCell>
     </objects>
     <resources>
-        <image name="play.fill" catalog="system" width="116" height="128"/>
+        <image name="checkmark.seal.fill" catalog="system" width="128" height="128"/>
         <systemColor name="secondaryLabelColor">
             <color red="0.23529411764705882" green="0.23529411764705882" blue="0.2627450980392157" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
