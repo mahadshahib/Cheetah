@@ -81,7 +81,9 @@ extension FileManager {
                             $0.size > $1.size
                         }
                     default:
-                        print("defualt")
+                        contents.sort {
+                            $0.date ?? Date() > $1.date ?? Date()
+                        }
                     }
                 } catch  {
                     print(error.localizedDescription)
