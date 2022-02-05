@@ -114,6 +114,11 @@ extension MoreViewController : UITableViewDelegate, UITableViewDataSource {
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         
         let cell = tableView.dequeueReusableCell(withIdentifier: "moreCell", for: indexPath)
+        if #available(iOS 13.0, *) {
+            cell.textLabel?.textColor = .label
+        } else {
+            cell.textLabel?.textColor = .black
+        }
         if checkedIndexPathes.contains(indexPath) {
             cell.accessoryType = .checkmark
         } else {
@@ -121,6 +126,7 @@ extension MoreViewController : UITableViewDelegate, UITableViewDataSource {
         }
         switch indexPath.section {
         case 0:
+           
             switch indexPath.row{
             case 0:
                 cell.textLabel?.text = "Name"
@@ -146,7 +152,7 @@ extension MoreViewController : UITableViewDelegate, UITableViewDataSource {
                 cell.textLabel?.text = "Purchase -  خرید و بازیابی اشتراک"
                 } else {
                     cell.textLabel?.text = "Active - اشتراک فعال"
-                    cell.textLabel?.textColor = .systemGreen
+                    cell.textLabel?.textColor = .green
                 }
             default:
                 cell.textLabel?.text = ""
@@ -250,6 +256,7 @@ extension MoreViewController {
     }
     
     
+    /// <#Description#>
     func showInfo()  {
         let navlabel = LabelDescriptor(for: "تنظیمات اپلیکیشن و قسمت خرید اشتراک و ارتباط با ما در این قسمت قرار دارد")
         navlabel.position = .bottom
