@@ -146,8 +146,10 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         if session.tasks.count > 0 { tableView.backgroundColor = self.view.backgroundColor } else { tableView.backgroundColor = .clear }
-        let task = session.tasks[indexPath.row]
-        let cell =  downloadTableView.dequeueReusableCell(withIdentifier: "cell", for: indexPath) as! myTableViewCell
+        // MARK: - we hace a carsh here
+        
+         let task = session.tasks[indexPath.row]
+         let cell =  downloadTableView.dequeueReusableCell(withIdentifier: "cell", for: indexPath) as! myTableViewCell
        
         cell.updateUI(for: task)
        
@@ -166,11 +168,12 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
                     try? self.filemanager.moveItem(atPath: finalTask.filePath , toPath: self.filemanager.DocumentDir().appendingPathComponent(randomFileName).path)
                 }
             }
-            self.session.remove(finalTask, completely: true, onMainQueue: true, handler: nil)
+          //  self.session.remove(finalTask, completely: true, onMainQueue: true, handler: nil)
             self.downloadTableView.reloadData()
+            
             if let nextTask = session.tasks.first as? DownloadTask {
                 print("task exist")
-                if nextTask.status != .running {
+                if nextTask.status != .running && nextTask.status == .succeeded {
                     print("not running")
                     if settings.queueDownloads == true {
                         print("true download should begin")
@@ -183,6 +186,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         }.failure { (task) in
             cell.updateUI(for: task)
         }
+        
         cell.delegate = self
         cell.indexPath = indexPath
         return cell

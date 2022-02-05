@@ -261,14 +261,11 @@ extension MoreViewController {
         let sort = HoleViewDescriptor(view: tableView.cellForRow(at: IndexPath(row: 0, section: 0))!, type: .rect(cornerRadius: 8, margin: 5))
         sort.labelDescriptor = sortlabel
         
-        let backlabel = LabelDescriptor(for: "این گزینه دانلود در پس زمینه را برای اپلیکیشن شما فعال میکند اما ممکنه در روند دانلود اختلال ایجاد کند")
-        backlabel.position = .top
-        let back = HoleViewDescriptor(view: tableView.cellForRow(at: IndexPath(row: 0, section: 1))!, type: .rect(cornerRadius: 8, margin: 5))
-        back.labelDescriptor = backlabel
+    
         
         let queuelabel = LabelDescriptor(for: "در صورت فعال بودن این گزینه در صورت دانلود موفق دانلود بعدی به صورت خودکار اغاز میشود - بعد از فعال کردن نیاز به باز و بسته کردن برنامه دارید")
         queuelabel.position = .top
-        let queue = HoleViewDescriptor(view: tableView.cellForRow(at: IndexPath(row: 1, section: 1))!, type: .rect(cornerRadius: 8, margin: 5))
+        let queue = HoleViewDescriptor(view: tableView.cellForRow(at: IndexPath(row: 0, section: 1))!, type: .rect(cornerRadius: 8, margin: 5))
         queue.labelDescriptor = queuelabel
         
         let shortlabel = LabelDescriptor(for: " با اضافه کردن شورتکات زیر در مرورگر سافاری با زدن دکمه اشتراک گذاری و انتخاب کردن گزینه استخراج لینک با چیتا تمام لینک های قابل دانلود در اون صفحه به شما نمایش داده میشه و میتونید به لیست دانلود اضافه کنید")
@@ -284,10 +281,10 @@ extension MoreViewController {
         
         let task = PassthroughTask(with: [nav])
         let task3 = PassthroughTask(with: [sort])
-        let task4 = PassthroughTask(with: [back])
+       
         let task5 = PassthroughTask(with: [queue])
         let task2 = PassthroughTask(with: [short])
         let task6 = PassthroughTask(with: [lis])
-        PassthroughManager.shared.display(tasks: [task,task3,task4,task5,task6,task2])
+        PassthroughManager.shared.display(tasks: [task,task3,task5,task6,task2])
     }
 }
