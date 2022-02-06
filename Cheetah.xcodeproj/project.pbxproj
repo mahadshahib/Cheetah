@@ -63,6 +63,8 @@
 		0CE8BC4E27AFCD3B00569422 /* download.json in Resources */ = {isa = PBXBuildFile; fileRef = 0CE8BC4A27AFCD3B00569422 /* download.json */; };
 		0CE8BC5027AFCFAA00569422 /* OnBoardingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CE8BC4F27AFCFAA00569422 /* OnBoardingViewController.swift */; };
 		0CE8BC5227AFD4D800569422 /* SplashScreenViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CE8BC5127AFD4D700569422 /* SplashScreenViewController.swift */; };
+		0CE8BC5427AFDA8B00569422 /* OnboardingData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CE8BC5327AFDA8B00569422 /* OnboardingData.swift */; };
+		0CE8BC5627AFDD5300569422 /* instagram.json in Resources */ = {isa = PBXBuildFile; fileRef = 0CE8BC5527AFDD5300569422 /* instagram.json */; };
 		0CF6B7C2267379080053C725 /* GradientTabBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CF6B7C1267379080053C725 /* GradientTabBar.swift */; };
 		0CF6B7C426737AD20053C725 /* GradientNavigationBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CF6B7C326737AD20053C725 /* GradientNavigationBar.swift */; };
 		0CF6B7C6267514750053C725 /* FilesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CF6B7C5267514750053C725 /* FilesViewController.swift */; };
@@ -156,6 +158,8 @@
 		0CE8BC4A27AFCD3B00569422 /* download.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = download.json; sourceTree = "<group>"; };
 		0CE8BC4F27AFCFAA00569422 /* OnBoardingViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnBoardingViewController.swift; sourceTree = "<group>"; };
 		0CE8BC5127AFD4D700569422 /* SplashScreenViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashScreenViewController.swift; sourceTree = "<group>"; };
+		0CE8BC5327AFDA8B00569422 /* OnboardingData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingData.swift; sourceTree = "<group>"; };
+		0CE8BC5527AFDD5300569422 /* instagram.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = instagram.json; sourceTree = "<group>"; };
 		0CF6B7C1267379080053C725 /* GradientTabBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GradientTabBar.swift; sourceTree = "<group>"; };
 		0CF6B7C326737AD20053C725 /* GradientNavigationBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GradientNavigationBar.swift; sourceTree = "<group>"; };
 		0CF6B7C5267514750053C725 /* FilesViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilesViewController.swift; sourceTree = "<group>"; };
@@ -254,6 +258,7 @@
 				0C3DE5CA24B3ACFF00A2FEEC /* YoutubeJSONModel.swift */,
 				0CF6B7CF267668E90053C725 /* FileModel.swift */,
 				0CE7112D2677F0D600029EEF /* UTI.swift */,
+				0CE8BC5327AFDA8B00569422 /* OnboardingData.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -352,6 +357,7 @@
 				0CE8BC4727AFCD3A00569422 /* cheetah.json */,
 				0CE8BC4A27AFCD3B00569422 /* download.json */,
 				0CE8BC4927AFCD3B00569422 /* download2.json */,
+				0CE8BC5527AFDD5300569422 /* instagram.json */,
 				0CE8BC4827AFCD3A00569422 /* rocket.json */,
 			);
 			path = Lotties;
@@ -495,6 +501,7 @@
 				0CB0536925570C1100C9CB48 /* IRANSansMobile_Light.ttf in Resources */,
 				0CE8BC4B27AFCD3B00569422 /* cheetah.json in Resources */,
 				0CB0536C25570C1100C9CB48 /* Volte-Regular.otf in Resources */,
+				0CE8BC5627AFDD5300569422 /* instagram.json in Resources */,
 				0CB0536525570C1100C9CB48 /* IRANSansMobile_Medium.ttf in Resources */,
 				0CBBD0A1217CE6D500D969F7 /* Assets.xcassets in Resources */,
 				0CB0536725570C1100C9CB48 /* IRANSansMobile.ttf in Resources */,
@@ -569,6 +576,7 @@
 				0C3DE5CB24B3ACFF00A2FEEC /* YoutubeJSONModel.swift in Sources */,
 				0CAF73E3266B7BCB004EF4D9 /* Extensions.swift in Sources */,
 				0CD41E8124A2A5A70023F12B /* Helper.swift in Sources */,
+				0CE8BC5427AFDA8B00569422 /* OnboardingData.swift in Sources */,
 				0CB0536A25570C1100C9CB48 /* Fonts.swift in Sources */,
 				0C090521268396B7001985DC /* IntentHandler.swift in Sources */,
 				0C1E2ABA21110AD000A54CCA /* AppDelegate.swift in Sources */,
