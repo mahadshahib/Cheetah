@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="19529" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="Wuq-YD-QOF">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="19529" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="Zr5-e9-J6M">
     <device id="retina5_9" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
@@ -322,6 +322,89 @@
             </objects>
             <point key="canvasLocation" x="1037.5999999999999" y="1597.536945812808"/>
         </scene>
+        <!--Splash Screen View Controller-->
+        <scene sceneID="uvz-eC-ryy">
+            <objects>
+                <viewController id="Zr5-e9-J6M" customClass="SplashScreenViewController" customModule="Cheetah" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="OCd-nY-7w6">
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="X4G-Dl-YXL" customClass="AnimationView" customModule="Lottie">
+                                <rect key="frame" x="10" y="306" width="355" height="200"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="200" id="eag-uv-Uch"/>
+                                </constraints>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="string" keyPath="animationName" value="cheetah"/>
+                                </userDefinedRuntimeAttributes>
+                            </view>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="UQt-9Z-XbR"/>
+                        <color key="backgroundColor" red="0.99607843139999996" green="0.95686274510000002" blue="0.74901960779999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <constraints>
+                            <constraint firstItem="X4G-Dl-YXL" firstAttribute="leading" secondItem="UQt-9Z-XbR" secondAttribute="leading" constant="10" id="9nh-9G-kGN"/>
+                            <constraint firstItem="X4G-Dl-YXL" firstAttribute="centerX" secondItem="OCd-nY-7w6" secondAttribute="centerX" id="MrC-kH-RZG"/>
+                            <constraint firstItem="UQt-9Z-XbR" firstAttribute="trailing" secondItem="X4G-Dl-YXL" secondAttribute="trailing" constant="10" id="mol-zb-FH4"/>
+                            <constraint firstItem="X4G-Dl-YXL" firstAttribute="centerY" secondItem="OCd-nY-7w6" secondAttribute="centerY" id="sPb-eN-Qvt"/>
+                        </constraints>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="rvj-sr-17e" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1115" y="2296"/>
+        </scene>
+        <!--On Boarding View Controller-->
+        <scene sceneID="hSP-bk-Ymt">
+            <objects>
+                <viewController storyboardIdentifier="onboarding" useStoryboardIdentifierAsRestorationIdentifier="YES" id="ASd-5o-6l5" customClass="OnBoardingViewController" customModule="Cheetah" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="hXS-Lp-VHk">
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="149" translatesAutoresizingMaskIntoConstraints="NO" id="brv-Yp-AWf">
+                                <rect key="frame" x="10" y="144" width="355" height="524"/>
+                                <subviews>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Qco-SB-b1x" customClass="AnimationView" customModule="Lottie">
+                                        <rect key="frame" x="0.0" y="0.0" width="355" height="349.66666666666669"/>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <userDefinedRuntimeAttributes>
+                                            <userDefinedRuntimeAttribute type="string" keyPath="animationName" value="cheetah"/>
+                                        </userDefinedRuntimeAttributes>
+                                    </view>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="fillProportionally" spacing="53" translatesAutoresizingMaskIntoConstraints="NO" id="gLc-LD-jJ5">
+                                        <rect key="frame" x="0.0" y="498.66666666666663" width="355" height="25.333333333333371"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Wjk-ZS-ZIM">
+                                                <rect key="frame" x="0.0" y="0.0" width="355" height="25.333333333333332"/>
+                                                <fontDescription key="fontDescription" name="IRANSansMobile-Bold" family="IRANSansMobile" pointSize="20"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="lUV-Tx-xRb"/>
+                        <color key="backgroundColor" red="0.99607843137254903" green="0.95686274509803915" blue="0.74901960784313726" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <constraints>
+                            <constraint firstItem="brv-Yp-AWf" firstAttribute="centerY" secondItem="hXS-Lp-VHk" secondAttribute="centerY" id="0PZ-Re-lbU"/>
+                            <constraint firstItem="lUV-Tx-xRb" firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="brv-Yp-AWf" secondAttribute="bottom" constant="100" id="UTN-lr-frK"/>
+                            <constraint firstItem="brv-Yp-AWf" firstAttribute="top" relation="greaterThanOrEqual" secondItem="lUV-Tx-xRb" secondAttribute="top" constant="100" id="ZNK-8p-vy3"/>
+                            <constraint firstItem="brv-Yp-AWf" firstAttribute="centerX" secondItem="hXS-Lp-VHk" secondAttribute="centerX" id="siQ-Jt-yRb"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="animatedView" destination="Qco-SB-b1x" id="aQR-ix-eGU"/>
+                        <outlet property="titleLabel" destination="Wjk-ZS-ZIM" id="DxL-hN-g0t"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="HJz-D3-vot" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2008.8" y="2295.8128078817736"/>
+        </scene>
         <!--Downloads-->
         <scene sceneID="tne-QT-ifu">
             <objects>
@@ -615,7 +698,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="LTN-2y-0Ik" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="3311.1999999999998" y="87.931034482758619"/>
+            <point key="canvasLocation" x="2114" y="122"/>
         </scene>
         <!--Gradient Tab Bar Controller-->
         <scene sceneID="ixm-Cm-PGq">
@@ -757,6 +840,9 @@
             <point key="canvasLocation" x="238" y="1598"/>
         </scene>
     </scenes>
+    <designables>
+        <designable name="Qco-SB-b1x"/>
+    </designables>
     <resources>
         <image name="Copy" width="40" height="40"/>
         <image name="Group2" width="2219" height="741"/>

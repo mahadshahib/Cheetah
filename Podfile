@@ -11,7 +11,7 @@ pod 'ProgressHUD'
 pod 'SCLAlertView'
 pod 'FittedSheets'
 pod 'Parse'
-
+pod 'lottie-ios'
 
 end
 

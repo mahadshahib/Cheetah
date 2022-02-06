@@ -152,7 +152,6 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
          let cell =  downloadTableView.dequeueReusableCell(withIdentifier: "cell", for: indexPath) as! myTableViewCell
        
         cell.updateUI(for: task)
-       
         task.progress(onMainQueue: true) { (task) in
             cell.updateUI(for: task)
           
