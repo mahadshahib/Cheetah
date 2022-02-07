@@ -40,7 +40,8 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     override func viewDidAppear(_ animated: Bool) {
         downloadTableView.reloadData()
         downloadTableView.layoutIfNeeded()
-        isAppAlreadyLaunchedOnce()
+       _ = isAppAlreadyLaunchedOnce()
+       
        
     }
 
@@ -314,7 +315,8 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
                 print(KeyChain.save(key: "settings", data: encoded))
             }
            
-            
+            self.addLink(txt: "http://dl3.uploadbigs.ir/dl.php?filename=dl6/series/Raised.by.Wolves/s1/Raised.by.Wolves.S01E01.480p.WEB.TakMovie.mkv&code=2e6af00b84549313f5b55aa537e6c9c7")
+            session.totalSuspend()
             showInfo()
             return false
          
@@ -520,19 +522,9 @@ extension ViewController : AddLinkDelegate {
 
 extension ViewController {
     func showInfo()  {
-        let navlabel = LabelDescriptor(for: "دانلود های شما در لیست زیر نمایش داده میشوند با تپ کردن روی هر کدام میتوند دانلود را شروع متوقف کنید و با کشیدن انگشت به سمت چپ یا راست دانلود را حذف یا لینک را کپی کنید")
-        navlabel.position = .bottom
-        let nav = HoleViewDescriptor(view: navigationController!.navigationBar, type: .rect(cornerRadius: 8, margin: 5))
-        nav.labelDescriptor = navlabel
+          let vc = UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "onboardingHost") as! SplashScreenViewController
+        vc.modalPresentationStyle = .fullScreen
+        self.present(vc, animated: true, completion: nil)
         
-        let addlabel = LabelDescriptor(for: "از طریق این دکمه میتونید لینک های دانلود را بعد از انتخاب سرویس مورد نظر (اینستاگرام و یوتیوب رادیوجوان و لینک عادی) به لیست اضافه کنید ")
-        addlabel.position = .bottom
-        let add = HoleViewDescriptor(view: addButton, type: .circle)
-        add.labelDescriptor = addlabel
-        
-        
-        let task = PassthroughTask(with: [nav])
-        let task2 = PassthroughTask(with: [add])
-        PassthroughManager.shared.display(tasks: [task,task2])
     }
 }

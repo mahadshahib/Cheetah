@@ -22,14 +22,28 @@ class SplashScreenViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         // MARK: - animate CheetahLogo
-        animatedView.loopMode = .loop
-        animatedView.play(completion: nil)
-        // Do any additional setup after loading the view.
+      
         setupOnboardingPageViewController()
+        
     }
     
+    func isAppAlreadyLaunched()->Bool{
+        if let _ = UserDefaults.standard.string(forKey: "isAppAlreadyLaunched"){
+            print("App already launched")
+            return true
+        }else{
+            UserDefaults.standard.set(true, forKey: "isAppAlreadyLaunched")
+            print("App launched first time")
+           
+            return false
+         
+        }
+    }
+    
+
+    
     func setupOnboardingPageViewController() {
-        pageController = UIPageViewController(transitionStyle: .pageCurl, navigationOrientation: .horizontal, options: nil)
+        pageController = UIPageViewController(transitionStyle: .scroll , navigationOrientation: .horizontal, options: nil)
               pageController.dataSource = self
               pageController.delegate = self
 
@@ -45,6 +59,8 @@ class SplashScreenViewController: UIViewController {
              vc.animationName = data.data[i].animationName
              vc.titleText = data.data[i].title
              vc.backgroundColor = data.data[i].colorHex.toUIColor()
+             vc.textColor = data.data[i].textColor
+             vc.delegate = self
              controllers.append(vc)
          }
 
@@ -62,7 +78,7 @@ class SplashScreenViewController: UIViewController {
     */
 
 }
-extension SplashScreenViewController : UIPageViewControllerDelegate , UIPageViewControllerDataSource {
+extension SplashScreenViewController : UIPageViewControllerDelegate , UIPageViewControllerDataSource , OnBoardingDelegate {
     
     func pageViewController(_ pageViewController: UIPageViewController, viewControllerBefore viewController: UIViewController) -> UIViewController? {
             if let index = controllers.firstIndex(of: viewController) {
@@ -96,4 +112,19 @@ extension SplashScreenViewController : UIPageViewControllerDelegate , UIPageView
             return UIColor(red: randomCGFloat(), green: randomCGFloat(), blue: randomCGFloat(), alpha: 1)
         }
     
+    func didRequestPageChange() {
+         DispatchQueue.main.async {
+        self.pageController.goToNextPage(animated: true, completion: nil)
+         }
+    }
+    
+}
+extension UIPageViewController {
+    func goToNextPage(animated: Bool = true, completion: ((Bool) -> Void)? = nil) {
+        if let currentViewController = viewControllers?[0] {
+            if let nextPage = dataSource?.pageViewController(self, viewControllerAfter: currentViewController) {
+                setViewControllers([nextPage], direction: .forward, animated: animated, completion: completion)
+            }
+        }
+    }
 }

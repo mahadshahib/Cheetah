@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="19529" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="Zr5-e9-J6M">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="19529" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="Wuq-YD-QOF">
     <device id="retina5_9" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
@@ -325,7 +325,7 @@
         <!--Splash Screen View Controller-->
         <scene sceneID="uvz-eC-ryy">
             <objects>
-                <viewController id="Zr5-e9-J6M" customClass="SplashScreenViewController" customModule="Cheetah" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="onboardingHost" useStoryboardIdentifierAsRestorationIdentifier="YES" id="Zr5-e9-J6M" customClass="SplashScreenViewController" customModule="Cheetah" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="OCd-nY-7w6">
                         <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -366,34 +366,52 @@
                         <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" text="Label" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Wjk-ZS-ZIM">
-                                <rect key="frame" x="10" y="454" width="355" height="25.333333333333314"/>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" minimumScaleFactor="0.80000000000000004" translatesAutoresizingMaskIntoConstraints="NO" id="Wjk-ZS-ZIM">
+                                <rect key="frame" x="10" y="573" width="355" height="80"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="80" id="RX6-f0-Xty"/>
+                                </constraints>
                                 <fontDescription key="fontDescription" name="IRANSansMobile-Bold" family="IRANSansMobile" pointSize="20"/>
-                                <color key="textColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <color key="textColor" red="0.098039215686274508" green="0.15686274509803921" blue="0.18431372549019609" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <nil key="highlightedColor"/>
                             </label>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Qco-SB-b1x" customClass="AnimationView" customModule="Lottie">
-                                <rect key="frame" x="10" y="94" width="355" height="300"/>
+                                <rect key="frame" x="10" y="94" width="355" height="454"/>
                                 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                <constraints>
-                                    <constraint firstAttribute="height" constant="300" id="arM-22-jGj"/>
-                                </constraints>
-                                <userDefinedRuntimeAttributes>
-                                    <userDefinedRuntimeAttribute type="string" keyPath="animationName" value="cheetah"/>
-                                </userDefinedRuntimeAttributes>
                             </view>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="P9H-Bc-ji2">
+                                <rect key="frame" x="10" y="678" width="355" height="50"/>
+                                <color key="backgroundColor" red="0.098039215690000001" green="0.15686274510000001" blue="0.1843137255" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="50" id="0tW-IH-wOe"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" name="IRANSansMobile-Bold" family="IRANSansMobile" pointSize="19"/>
+                                <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                <state key="normal" title="بزن بریم!"/>
+                                <connections>
+                                    <action selector="dismissButtonTapped:" destination="ASd-5o-6l5" eventType="touchUpInside" id="Nkd-6U-qKg"/>
+                                </connections>
+                            </button>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="lUV-Tx-xRb"/>
                         <color key="backgroundColor" red="0.99607843137254903" green="0.95686274509803915" blue="0.74901960784313726" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <constraints>
                             <constraint firstItem="Qco-SB-b1x" firstAttribute="leading" secondItem="lUV-Tx-xRb" secondAttribute="leading" constant="10" id="1pW-ob-B2m"/>
+                            <constraint firstItem="lUV-Tx-xRb" firstAttribute="trailing" secondItem="P9H-Bc-ji2" secondAttribute="trailing" constant="10" id="2c4-tW-Vvg"/>
+                            <constraint firstItem="P9H-Bc-ji2" firstAttribute="top" secondItem="Wjk-ZS-ZIM" secondAttribute="bottom" constant="25" id="4AJ-zA-9MB"/>
                             <constraint firstItem="lUV-Tx-xRb" firstAttribute="trailing" secondItem="Qco-SB-b1x" secondAttribute="trailing" constant="10" id="7PP-1U-dsI"/>
-                            <constraint firstItem="Wjk-ZS-ZIM" firstAttribute="top" secondItem="Qco-SB-b1x" secondAttribute="bottom" constant="60" id="nkd-cd-v2Y"/>
+                            <constraint firstItem="P9H-Bc-ji2" firstAttribute="leading" secondItem="lUV-Tx-xRb" secondAttribute="leading" constant="10" id="Hrf-f9-FCh"/>
+                            <constraint firstItem="Wjk-ZS-ZIM" firstAttribute="leading" secondItem="lUV-Tx-xRb" secondAttribute="leading" constant="10" id="LA6-Es-bkj"/>
+                            <constraint firstItem="lUV-Tx-xRb" firstAttribute="bottom" secondItem="P9H-Bc-ji2" secondAttribute="bottom" constant="50" id="Vj1-Mx-1a9"/>
+                            <constraint firstItem="Wjk-ZS-ZIM" firstAttribute="top" secondItem="Qco-SB-b1x" secondAttribute="bottom" constant="25" id="agp-Es-OXO"/>
+                            <constraint firstItem="lUV-Tx-xRb" firstAttribute="trailing" secondItem="Wjk-ZS-ZIM" secondAttribute="trailing" constant="10" id="aia-kB-ZjF"/>
                             <constraint firstItem="Qco-SB-b1x" firstAttribute="top" secondItem="lUV-Tx-xRb" secondAttribute="top" constant="50" id="rGJ-WX-GH7"/>
                         </constraints>
                     </view>
                     <connections>
                         <outlet property="animatedView" destination="Qco-SB-b1x" id="aQR-ix-eGU"/>
+                        <outlet property="dismissButton" destination="P9H-Bc-ji2" id="dhY-SW-uaU"/>
                         <outlet property="titleLabel" destination="Wjk-ZS-ZIM" id="DxL-hN-g0t"/>
                     </connections>
                 </viewController>
@@ -838,6 +856,7 @@
     </scenes>
     <designables>
         <designable name="Qco-SB-b1x"/>
+        <designable name="X4G-Dl-YXL"/>
     </designables>
     <resources>
         <image name="Copy" width="40" height="40"/>
