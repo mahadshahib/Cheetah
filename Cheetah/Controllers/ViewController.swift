@@ -41,7 +41,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         downloadTableView.reloadData()
         downloadTableView.layoutIfNeeded()
        _ = isAppAlreadyLaunchedOnce()
-       
+       fetchSetting()
        
     }
 
@@ -89,7 +89,6 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
-        fetchSetting()
         
     }
     func setupUI() {
