@@ -14,33 +14,22 @@ import SystemConfiguration
 import FittedSheets
 import MobileCoreServices
 import CoreData
+import Tiercel
 
 
-class ViewController : UIViewController , UITableViewDelegate , UITableViewDataSource {
+class ViewController : UIViewController , UITableViewDelegate , UITableViewDataSource , DownloadCellDelegate , UITableViewDropDelegate ,UITableViewDragDelegate {
    
     
     // MARK: - Variables
-    let documentsURL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first
+   
     let defualts = UserDefaults.standard
     let center = UNUserNotificationCenter.current()
     let options: UNAuthorizationOptions = [.alert, .sound]
     let filemanager = FileManager.default
-    var downloadList: [NSManagedObject] = [] {
-        didSet {
-            DispatchQueue.main.async { [self] in
-                
-        
-            if downloadList.isEmpty == true {
-                downloadTableView.backgroundColor = .clear
-            } else {
-                if downloadTableView.backgroundColor != self.view.backgroundColor {
-                downloadTableView.backgroundColor = self.view.backgroundColor
-                }
-            }
-        }
-        }
-    }
-    let core = CoreDataStack.shared
+
+    // MARK: - Session and Setting
+    let session = appDelegate.session
+    var settings = Settings()
 
     // Outlets
     @IBOutlet weak var downloadTableView: UITableView!
@@ -51,7 +40,8 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     override func viewDidAppear(_ animated: Bool) {
         downloadTableView.reloadData()
         downloadTableView.layoutIfNeeded()
-        isAppAlreadyLaunchedOnce()
+       _ = isAppAlreadyLaunchedOnce()
+       fetchSetting()
        
     }
 
@@ -99,8 +89,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
-        coreDataNotificationSetup()
-        self.fetchData()
+        
     }
     func setupUI() {
         NotificationCenter.default.addObserver(self, selector: #selector(youtubeList), name: NSNotification.Name(rawValue: "youtube"), object: nil)
@@ -111,18 +100,27 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         
         downloadTableView.delegate = self
         downloadTableView.dataSource = self
+        downloadTableView.dragInteractionEnabled = true
+        downloadTableView.dragDelegate = self
+        downloadTableView.dropDelegate = self
         downloadTableView.register(UINib(nibName: "myTableViewCell", bundle: nil), forCellReuseIdentifier: "cell")
         let insets = UIEdgeInsets(top: 0, left: 0, bottom: 70, right: 0)
         self.downloadTableView.contentInset = insets
         
-// MARK: - Make AdDButton Circle
+         // MARK: - Make AdDButton Circle
     
         addButton.layer.cornerRadius = 0.5 * addButton.bounds.size.width
         addButton.clipsToBounds = true
         addButton.setRadiusWithShadow()
         addButton.backgroundColor = ColorCompatibility.gradMid
-        
-        
+
+    }
+    func fetchSetting() {
+        let data = KeyChain.load(key: "settings")
+        let decoder = JSONDecoder()
+        if let decoded = try? decoder.decode(Settings.self, from: data!) {
+           settings = decoded
+        }
     }
     
     @IBAction func addButtonTapped(_ sender: Any) {
@@ -138,185 +136,66 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         }
         
     }
-    
-
-// MARK: - CoreData
-    func fetchData() {
-     
-        
-        let managedContext =  core.objectContext
-          
-        
-        //2
-        let fetchRequest =
-          NSFetchRequest<NSManagedObject>(entityName: "DL")
-        
-        //3
-        do {
-          downloadList = try managedContext.fetch(fetchRequest)
-            DispatchQueue.main.async {
-                
-                UIView.transition(with: self.downloadTableView, duration: 0.1, options: .transitionCrossDissolve) {
-                    self.downloadTableView.reloadData()
-                } completion: { done in
-                    print(done)
-                }
-
-                
-            }
-        } catch let error as NSError {
-          print("Could not fetch. \(error), \(error.userInfo)")
-        }
-    }
-    func saveData(url:String) {
-       
-        
-        // 1
-        let managedContext = core.objectContext
-        
-        // 2
-        let entity =
-          NSEntityDescription.entity(forEntityName: "DL",
-                                     in: managedContext)!
-        
-        let sandboxDownload = NSManagedObject(entity: entity,
-                                     insertInto: managedContext)
-        
-        // 3
-        let remoteUrl = URL(string: url)!
-        let mimeType = remoteUrl.pathExtension
-        let resumeDataUrl = "\(remoteUrl.lastPathComponent).cheetah"
-        FileManager.default.createFile(atPath: FileManager.default.DownloadDir().appendingPathComponent(resumeDataUrl).path, contents: nil, attributes: nil)
-        sandboxDownload.setValue(remoteUrl.absoluteString, forKey: "remoteUrl")
-        sandboxDownload.setValue(resumeDataUrl, forKey: "resumeData")
-        sandboxDownload.setValue(mimeType, forKey: "mimeType")
-        sandboxDownload.setValue(remoteUrl.lastPathComponent, forKey: "name")
-
-        
-        // 4
-        do {
-            try managedContext.save()
-          downloadList.append(sandboxDownload)
-            ProgressHUD.dismiss()
-            fetchData()
-        } catch let error as NSError {
-          print("Could not save. \(error), \(error.userInfo)")
-        }
-    }
-   
- 
-    // MARK: - core Data Notifications
-    func coreDataNotificationSetup() {
-       // timer = Timer.scheduledTimer(timeInterval: 1, target: self, selector: #selector(timerUpdate), userInfo: nil, repeats: true)
-        let managedObjectContext = core.objectContext
-        let notificationCenter = NotificationCenter.default
-        notificationCenter.addObserver(self, selector: #selector(managedObjectContextObjectsDidChange), name: NSNotification.Name.NSManagedObjectContextObjectsDidChange, object: managedObjectContext)
-                 
-    }
-    
-    @objc func managedObjectContextObjectsDidChange(notification: NSNotification) {
-   
-            guard let userInfo = notification.userInfo else { return }
-
-            if let inserts = userInfo[NSInsertedObjectsKey] as? Set<NSManagedObject>, inserts.count > 0 {
-                self.fetchData()
-            }
-
-            if let updates = userInfo[NSUpdatedObjectsKey] as? Set<NSManagedObject>, updates.count > 0 {
-               
-                for download in updates {
-                    
-                    if let index = downloadList.firstIndex(of: download) {
-                        DispatchQueue.main.async {  [self] in
-                        if let cell = downloadTableView.cellForRow(at: IndexPath(row: index, section: 0)) as? myTableViewCell {
-                            cell.nameLabel.text = download.value(forKey: "name") as? String
-                            let size = Units(bytes: download.value(forKey: "size") as! Int64).getReadableUnit()
-                            let remainSize = Units(bytes: download.value(forKey: "resumeDataCount") as! Int64).getReadableUnit()
-                            let speed = Units(bytes: download.value(forKey: "speed") as! Int64).getReadableUnit()
-                            let progress = download.value(forKey: "progress") as! Double
-                            let remainTime = download.value(forKey: "time") as! String
-                            cell.sizeLabel.text = "\(remainSize) of \(size)"
-                            cell.progressLabel.text = speed
-                            cell.remainLabel.text = remainTime
-                            if download.value(forKey: "isDownloading") as! Bool {
-                                UIView.animate(withDuration:0.3) {
-                                    cell.mainView.addGradient(progress: Float(progress/100))
-                                }
-                            } else {
-                                UIView.animate(withDuration:0.3) {
-                                    cell.mainView.addGradient()
-                                }
-                            }
-                        }
-                    }
-                    }
-                  
-                }
-
-            }
-
-            if let deletes = userInfo[NSDeletedObjectsKey] as? Set<NSManagedObject>, deletes.count > 0 {
-                self.fetchData()
-            }
-        
-  
-    }
-    
 
     // MARK: -  TableView Stubs
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return downloadList.count
+        return session.tasks.count
           
     }
     
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let download = downloadList[indexPath.row]
-        let cell =  downloadTableView.dequeueReusableCell(withIdentifier: "cell", for: indexPath) as! myTableViewCell
-        cell.selectionStyle = .gray
+        if session.tasks.count > 0 { tableView.backgroundColor = self.view.backgroundColor } else { tableView.backgroundColor = .clear }
+        // MARK: - we hace a carsh here
+        
+         let task = session.tasks[indexPath.row]
+         let cell =  downloadTableView.dequeueReusableCell(withIdentifier: "cell", for: indexPath) as! myTableViewCell
        
-        cell.nameLabel.text = download.value(forKey: "name") as? String
-        let size = Units(bytes: download.value(forKey: "size") as! Int64).getReadableUnit()
-        let remainSize = Units(bytes: download.value(forKey: "resumeDataCount") as! Int64).getReadableUnit()
-        let speed = Units(bytes: download.value(forKey: "speed") as! Int64).getReadableUnit()
-        let progress = download.value(forKey: "progress") as! Double
-        let remainTime = download.value(forKey: "time") as! String
-        cell.sizeLabel.text = "\(remainSize) of \(size)"
-        cell.progressLabel.text = speed
-        cell.remainLabel.text = remainTime
-        if download.value(forKey: "isDownloading") as! Bool {
-                cell.mainView.addGradient(progress: Float(progress/100))
-        } else {
-                cell.mainView.addGradient()
+        cell.updateUI(for: task)
+        task.progress(onMainQueue: true) { (task) in
+            cell.updateUI(for: task)
+          
+        }.success { [self] ( finalTask ) in
+            do {
+                let fileName = finalTask.response?.suggestedFilename ?? finalTask.fileName
+                try self.filemanager.moveItem(atPath: finalTask.filePath , toPath: self.filemanager.DocumentDir().appendingPathComponent(fileName).path)
+               
+            } catch let err as NSError {
+                if err.code == 516 {
+                    let fileName = finalTask.response?.suggestedFilename ?? finalTask.fileName
+                    let randomFileName = "\(arc4random())\(fileName)"
+                    try? self.filemanager.moveItem(atPath: finalTask.filePath , toPath: self.filemanager.DocumentDir().appendingPathComponent(randomFileName).path)
+                }
+            }
+            cell.updateUI(for: finalTask)
+          
+        }.failure { (task) in
+            cell.updateUI(for: task)
         }
         
-        
-        switch download.value(forKey: "mimeType") as? String  {
-        case "mp3" , "ogg" , "m4a" , "wav":
-            cell.typeImage.image = #imageLiteral(resourceName: "sound")
-        case "mp4" , "mkv" , "avi" , "flv" , "mov" , "3gp" :
-            cell.typeImage.image = #imageLiteral(resourceName: "video")
-        case "rar" , "7z" :
-            cell.typeImage.image = #imageLiteral(resourceName: "rar")
-        case "zip" :
-            cell.typeImage.image = #imageLiteral(resourceName: "zip")
-        case "jpg" , "jpeg" , "gif"  , "psd" , "tiff" , "hevc" :
-            cell.typeImage.image = #imageLiteral(resourceName: "jpg")
-        case "pdf" :
-            cell.typeImage.image = #imageLiteral(resourceName: "pdf")
-        case "doc" :
-            cell.typeImage.image = #imageLiteral(resourceName: "doc")
-        case "png" :
-            cell.typeImage.image = #imageLiteral(resourceName: "png")
-        default:
-            cell.typeImage.image = #imageLiteral(resourceName: "file")
-        }
-        
-       // cell.delegate = self
+        cell.delegate = self
+        cell.indexPath = indexPath
         return cell
     }
+    
+    func didTapActionButton(_ index: IndexPath) {
+         let task = session.tasks[index.row]
+        guard let cell = downloadTableView.cellForRow(at: index) as? myTableViewCell else {return}
+        switch task.status {
+        case .running :
+            session.suspend(task)
+            cell.actionButton.changeImageTo(.pause)
+        case .suspended :
+            session.start(task)
+            cell.actionButton.changeImageTo(.play)
+        case .succeeded :
+            self.tabBarController?.selectedIndex = 1
+        default :
+            print(task.status.rawValue)
+        }
+    }
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
-        return 80
+        return 120
     }
     func tableView(_ tableView: UITableView, canEditRowAt indexPath: IndexPath) -> Bool {
         return true
@@ -327,108 +206,48 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         return .none
     }
     func tableView(_ tableView: UITableView, trailingSwipeActionsConfigurationForRowAt indexPath: IndexPath) -> UISwipeActionsConfiguration? {
-   
-        let delete = UIContextualAction(style: .normal, title: "Delete") { action, view, cl in
-            if let urlstring = self.downloadList[indexPath.row].value(forKey: "remoteUrl") as? String {
-            if let url = URL(string: urlstring) {
-                DownloadManager.shared.handleDelete(remoteURL: url)
-            }
-            }
-        }
-        
-        delete.backgroundColor = .systemRed
-        return UISwipeActionsConfiguration(actions: [delete])
-    }
-    func tableView(_ tableView: UITableView, leadingSwipeActionsConfigurationForRowAt indexPath: IndexPath) -> UISwipeActionsConfiguration? {
-        let copy = UIContextualAction(style: .normal, title: "Copy") { action, view, cl in
-            if let url = URL(string: self.downloadList[indexPath.row].value(forKey: "remoteUrl") as! String) {
-                UIPasteboard.general.string = url.absoluteString
-            }
-        
-        }
-        
-        copy.backgroundColor = .systemYellow
-        return UISwipeActionsConfiguration(actions: [copy])
-    }
-    
-    
-  
-    
-    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        if let url = URL(string: downloadList[indexPath.row].value(forKey: "remoteUrl") as! String) {
-            DownloadManager.shared.handleDownload(remoteURL: url)
- 
-        }
-
-        tableView.deselectRow(at: indexPath, animated: true)
-    
-    }
+     
+          let delete = UIContextualAction(style: .normal, title: "Delete") { action, view, cl in
+              self.session.remove(self.session.tasks[indexPath.row], completely: true, onMainQueue: true)
+              self.downloadTableView.reloadData()
+          }
+          
+          delete.backgroundColor = .systemRed
+          return UISwipeActionsConfiguration(actions: [delete])
+      }
+      func tableView(_ tableView: UITableView, leadingSwipeActionsConfigurationForRowAt indexPath: IndexPath) -> UISwipeActionsConfiguration? {
+          let copy = UIContextualAction(style: .normal, title: "Copy") { action, view, cl in
+                  UIPasteboard.general.string =  self.session.tasks[indexPath.row].url .absoluteString
+          }
+          
+          copy.backgroundColor = .systemYellow
+          return UISwipeActionsConfiguration(actions: [copy])
+      }
 
     
     func tableView(_ tableView: UITableView, canMoveRowAt indexPath: IndexPath) -> Bool {
         return true
     }
-
-
- 
-    @IBAction func extractButton(_ sender: Any) {
-        //TODO RJ And Instagram Link Adder(
-        let alert = SCLAlertView()
-        alert.addButton("Browser") {
-            self.dismiss(animated: true, completion: nil)
-            let vc = UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "rjw") as! RJWebKitViewController
-            let alert = SCLAlertView()
-            let txt = alert.addTextField("enter website name")
-            txt.autocapitalizationType = .none
-            txt.autocorrectionType = .no
-            txt.text = UIPasteboard.general.string
-            
-            alert.addButton("Go") {
-                if var text = txt.text {
-                    if text.contains("https://") || text.contains("http://")  {
-                        print("yes")
-                    }
-                    else {
-                        text = "https://\(text)"
-                        
-                    }
-                    if let urlString = text.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) {
-                        
-                        vc.browserLink = URL(string: urlString)
-                        self.present(vc, animated: true, completion: nil)
-                    }
-                    
-                }
-                
-            }
-            
-            
-            
-            
-            
-            DispatchQueue.main.async {
-                alert.showWait("Search", subTitle: "enter website url")
-            }
-        }
-        alert.addButton("RadioJavan") {
-            
-            self.addRJLink()
-        }
-        alert.addButton("Instagram") {
-            self.addInstaLink()
-        }
-        alert.addButton("Youtube") {
-            self.addYoutubeLink()
-        }
-        
-        alert.showInfo("Extract", subTitle: "Select your prefer Service")
-        //////////////////////
-        
+    func tableView(_ tableView: UITableView, moveRowAt sourceIndexPath: IndexPath, to destinationIndexPath: IndexPath) {
+        self.session.moveTask(at: sourceIndexPath.row, to: destinationIndexPath.row)
+        self.downloadTableView.reloadData()
     }
-    
-    // MARK: -  2 Functional Buttons Start and Pause
-    
+    func tableView(_ tableView: UITableView, dropSessionDidUpdate session: UIDropSession, withDestinationIndexPath destinationIndexPath: IndexPath?) -> UITableViewDropProposal {
 
+        if session.localDragSession != nil { // Drag originated from the same app.
+            return UITableViewDropProposal(operation: .move, intent: .insertAtDestinationIndexPath)
+        }
+
+        return UITableViewDropProposal(operation: .cancel, intent: .unspecified)
+    }
+
+    func tableView(_ tableView: UITableView, performDropWith coordinator: UITableViewDropCoordinator) {
+    }
+    func tableView(_ tableView: UITableView, itemsForBeginning session: UIDragSession, at indexPath: IndexPath) -> [UIDragItem] {
+            return [UIDragItem(itemProvider: NSItemProvider())]
+        }
+
+ // MARK: - End ofTableView Stubs
     
     //Local Notifications
     func sendNotif(state : Bool) {
@@ -479,27 +298,6 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     }
     
 
-  
-    
-    func isNetworkReachable() -> Bool {
-        var zeroAddress = sockaddr_in()
-        zeroAddress.sin_len = UInt8(MemoryLayout.size(ofValue: zeroAddress))
-        zeroAddress.sin_family = sa_family_t(AF_INET)
-        
-        let defaultRouteReachability = withUnsafePointer(to: &zeroAddress) {
-            $0.withMemoryRebound(to: sockaddr.self, capacity: 1) {zeroSockAddress in
-                SCNetworkReachabilityCreateWithAddress(nil, zeroSockAddress)
-            }
-        }
-        
-        var flags = SCNetworkReachabilityFlags()
-        if !SCNetworkReachabilityGetFlags(defaultRouteReachability!, &flags) {
-            return false
-        }
-        let isReachable = flags.contains(.reachable)
-        let needsConnection = flags.contains(.connectionRequired)
-        return (isReachable && !needsConnection)
-    }
     
     func isAppAlreadyLaunchedOnce()->Bool{
         if let _ = defualts.string(forKey: "isAppAlreadyLaunchedOnce"){
@@ -516,10 +314,9 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
                 print(KeyChain.save(key: "settings", data: encoded))
             }
            
-            addLink(txt: "https://file-examples-com.github.io/uploads/2017/04/file_example_MP4_480_1_5MG.mp4")
-            addLink(txt: "https://file-examples-com.github.io/uploads/2017/11/file_example_MP3_1MG.mp3")
-            addLink(txt: "https://file-examples-com.github.io/uploads/2017/10/file-example_PDF_500_kB.pdf")
-         showInfo()
+            self.addLink(txt: "http://dl3.uploadbigs.ir/dl.php?filename=dl6/series/Raised.by.Wolves/s1/Raised.by.Wolves.S01E01.480p.WEB.TakMovie.mkv&code=2e6af00b84549313f5b55aa537e6c9c7")
+            session.totalSuspend()
+            showInfo()
             return false
          
         }
@@ -527,12 +324,14 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     
     
     func addLink(txt : String) {
+        self.view.isUserInteractionEnabled = true
+        ProgressHUD.dismiss()
         if verifyUrl(urlString: txt) == true {
-            ProgressHUD.show()
-            saveData(url: txt)
+            session.download(URL(string: txt)!)
+            self.downloadTableView.reloadData()
         } else {
             SCLAlertView().showError("Error", subTitle:  "please use a valid download url")
-            ProgressHUD.dismiss()
+        
             
         }
         
@@ -557,24 +356,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         
     }
     
-    func addInstaLink() {
-        let alert = SCLAlertView()
-        
-        let txt = alert.addTextField("URL")
-        if UIPasteboard.general.string != nil {
-            txt.insertText(UIPasteboard.general.string!)
-        }
-        alert.addButton("Add Instagram Link") {
-            ProgressHUD.show()
-            self.view.isUserInteractionEnabled = false
-            self.checkLink(txt.text!)
-            
-            
-        }
-        
-        alert.showEdit("Add Instagram Link", subTitle: "Copy and paste link and press Add Link", closeButtonTitle: "Dismiss", colorStyle: 0xcd486b)
-        
-    }
+ 
     
     
     private func checkLink(_ link: String) {
@@ -592,7 +374,6 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
                 self.addLink(txt: url.absoluteString)
             }
         }
-        self.view.isUserInteractionEnabled = true
     }
     
     
@@ -726,7 +507,7 @@ extension ViewController : AddLinkDelegate {
             
         case .instagram:
             ProgressHUD.show()
-            self.view.isUserInteractionEnabled = false
+           
             self.checkLink(url)
         case .radiojavan:
             self.addRJLink()
@@ -740,19 +521,9 @@ extension ViewController : AddLinkDelegate {
 
 extension ViewController {
     func showInfo()  {
-        let navlabel = LabelDescriptor(for: "دانلود های شما در لیست زیر نمایش داده میشوند با تپ کردن روی هر کدام میتوند دانلود را شروع متوقف کنید و با کشیدن انگشت به سمت چپ یا راست دانلود را حذف یا لینک را کپی کنید")
-        navlabel.position = .bottom
-        let nav = HoleViewDescriptor(view: navigationController!.navigationBar, type: .rect(cornerRadius: 8, margin: 5))
-        nav.labelDescriptor = navlabel
+          let vc = UIStoryboard(name: "Main", bundle: nil).instantiateViewController(withIdentifier: "onboardingHost") as! SplashScreenViewController
+        vc.modalPresentationStyle = .fullScreen
+        self.present(vc, animated: true, completion: nil)
         
-        let addlabel = LabelDescriptor(for: "از طریق این دکمه میتونید لینک های دانلود را بعد از انتخاب سرویس مورد نظر (اینستاگرام و یوتیوب رادیوجوان و لینک عادی) به لیست اضافه کنید ")
-        addlabel.position = .bottom
-        let add = HoleViewDescriptor(view: addButton, type: .circle)
-        add.labelDescriptor = addlabel
-        
-        
-        let task = PassthroughTask(with: [nav])
-        let task2 = PassthroughTask(with: [add])
-        PassthroughManager.shared.display(tasks: [task,task2])
     }
 }

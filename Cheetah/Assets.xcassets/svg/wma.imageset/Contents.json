@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "wma.svg",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}
