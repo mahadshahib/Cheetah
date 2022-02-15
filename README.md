@@ -1,4 +1,4 @@
-![Screenshot](Cheetah/Assets.xcassets/AppIcon.appiconset/Icon.png)
+![Screenshot](Cheetah/Assets.xcassets/AppIcon.appiconset/icon_40pt.png)
 
 
 # Cheetah Download Manager
