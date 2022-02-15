@@ -1,4 +1,4 @@
-
+![alt text](https://github.com/mahadshahib/Cheetah/raw/Master/Cheetah/Assets.xcassets/AppIcon.appiconset/Icon.png)
 ![Logo](https://github.com/mahadshahib/Cheetah/raw/Master/Cheetah/Assets.xcassets/AppIcon.appiconset/Icon.png)
 
 
