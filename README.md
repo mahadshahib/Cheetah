@@ -1,4 +1,4 @@
-![Screenshot](Cheetah/Assets.xcassets/AppIcon.appiconset/icon_40pt.png)
+![alt text](https://fs.sibapp.net/file/image/application/9ffe36e8450049918705ddda108864f1.png)
 
 
 # Cheetah Download Manager
