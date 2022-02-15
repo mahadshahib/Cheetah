@@ -161,6 +161,12 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
                 let fileName = finalTask.response?.suggestedFilename ?? finalTask.fileName
                 try self.filemanager.moveItem(atPath: finalTask.filePath , toPath: self.filemanager.DocumentDir().appendingPathComponent(fileName).path)
                 sendNotif(state: true)
+                if settings.queueDownloads == true {
+                    if let task = session.tasks.first(where: {[Status.suspended , Status.willSuspend , Status.failed].contains($0.status)} ) {
+                        session.start(task)
+                        cell.updateUI(for: task)
+                    }
+                }
                
             } catch let err as NSError {
                 if err.code == 516 {
@@ -171,7 +177,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
             }
             cell.updateUI(for: finalTask)
           
-        }.failure { [self] (task) in
+        }.failure { (task) in
             cell.updateUI(for: task)
         }
         
@@ -313,7 +319,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         }else{
             defualts.set(true, forKey: "isAppAlreadyLaunchedOnce")
             print("App launched first time")
-            let status = KeyChain.save(key: "paid", data: Foundation.Data(from: false))
+            _ = KeyChain.save(key: "paid", data: Foundation.Data(from: false))
             let settings = Settings()
             let encoder = JSONEncoder()
             if let encoded = try? encoder.encode(settings) {
