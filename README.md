@@ -1,9 +1,17 @@
-![alt text](https://fs.sibapp.net/file/image/application/18a112b7f816456ba25d41ddf28796f4.png)
+![Screenshot](Cheetah/Assets.xcassets/AppIcon.appiconset/icon_40pt.png)
 
 
-# Muvi | مووی
+# Cheetah Download Manager
 
-Muvi is a Persian Netflix written in pure Swift, Muvi  has a huge database of movies and series and supports live stream and offline playback with an in-built subtitle search system based on OpenSubtitle public API
+Cheetah is an iOS Download Manager written in pure Swift and UIKit, main features of Cheetah are listed below
+## Features
+- Downloads using URLSessionDownloadTask
+- Concurrent Downloads
+- Pause, Resume Downloads
+- Supports Youtube and Instagram link parser
+- Supports background Downloads
+- ThreadSafe
+
 
 
 
@@ -12,4 +20,3 @@ TelegramChannel : [CheetahTeam](https://t.me/cheetateam/)
 [![MIT License](https://img.shields.io/apm/l/atomic-design-ui.svg?)](https://github.com/tterb/atomic-design-ui/blob/master/LICENSEs)
 [![GPLv3 License](https://img.shields.io/badge/License-GPL%20v3-yellow.svg)](https://opensource.org/licenses/)
 [![AGPL License](https://img.shields.io/badge/license-AGPL-blue.svg)](http://www.gnu.org/licenses/agpl-3.0)
-
