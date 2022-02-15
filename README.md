@@ -1,17 +1,9 @@
-![Screenshot](Cheetah/Assets.xcassets/AppIcon.appiconset/icon_40pt.png)
+![alt text](https://fs.sibapp.net/file/image/application/18a112b7f816456ba25d41ddf28796f4.png)
 
 
-# Cheetah Download Manager
+# Muvi | مووی
 
-Cheetah is an iOS Download Manager written in pure Swift and UIKit, main features of Cheetah are listed below
-## Features
-- Downloads using URLSessionDownloadTask
-- Concurrent Downloads
-- Pause, Resume Downloads
-- Supports Youtube and Instagram link parser
-- Supports background Downloads
-- ThreadSafe
-
+Muvi is a Persian Netflix written in pure Swift, Muvi  has a huge database of movies and series and supports live stream and offline playback with an in-built subtitle search system based on OpenSubtitle public API
 
 
 
