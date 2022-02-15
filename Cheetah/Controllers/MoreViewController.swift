@@ -15,6 +15,7 @@ enum Sort : String {
     case name = "name"
 }
 struct Settings : Codable {
+    var backgroundDownloads : Bool = true
     var SortBy : String = Sort.date.rawValue
     var queueDownloads : Bool = false
 }
@@ -29,8 +30,11 @@ class MoreViewController: UIViewController {
         didSet {
             saveData()
             checkedIndexPathes.removeAll()
-            if settings?.queueDownloads == true {
+            if settings?.backgroundDownloads == true {
                 checkedIndexPathes.append(IndexPath(row: 0, section: 1))
+            }
+            if settings?.queueDownloads == true {
+                checkedIndexPathes.append(IndexPath(row: 1, section: 1))
             }
             switch settings?.SortBy {
             case Sort.name.rawValue:
@@ -43,7 +47,7 @@ class MoreViewController: UIViewController {
                 print("")
             }
             tableView.reloadData()
-            _ = isAlreadyLaunchedOnce()
+           _ = isAlreadyLaunchedOnce()
         }
     }
     override func viewDidLoad() {
@@ -83,7 +87,7 @@ extension MoreViewController : UITableViewDelegate, UITableViewDataSource {
         case 0:
             return 3
         case 1:
-            return 1
+            return 2
         case 2:
             return 1
         case 3:
@@ -114,11 +118,6 @@ extension MoreViewController : UITableViewDelegate, UITableViewDataSource {
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         
         let cell = tableView.dequeueReusableCell(withIdentifier: "moreCell", for: indexPath)
-        if #available(iOS 13.0, *) {
-            cell.textLabel?.textColor = .label
-        } else {
-            cell.textLabel?.textColor = .black
-        }
         if checkedIndexPathes.contains(indexPath) {
             cell.accessoryType = .checkmark
         } else {
@@ -126,7 +125,6 @@ extension MoreViewController : UITableViewDelegate, UITableViewDataSource {
         }
         switch indexPath.section {
         case 0:
-           
             switch indexPath.row{
             case 0:
                 cell.textLabel?.text = "Name"
@@ -139,12 +137,13 @@ extension MoreViewController : UITableViewDelegate, UITableViewDataSource {
             }
         case 1:
             switch indexPath.row{
-        
             case 0:
+                cell.textLabel?.text = "Background Downloads"
+            case 1:
                 cell.textLabel?.text = "Queue Downloads"
             default:
                 cell.textLabel?.text = ""
-            } 
+            }
         case 2:
             switch indexPath.row{
             case 0:
@@ -193,6 +192,14 @@ extension MoreViewController : UITableViewDelegate, UITableViewDataSource {
         case 1 :
             switch indexPath.row {
             case 0:
+                let a  = settings?.backgroundDownloads
+                settings?.backgroundDownloads = !a!
+                if !a! == true {
+                    SoundPlayer.sharedInstance.playSound()
+                } else {
+                    SoundPlayer.sharedInstance.stop()
+                }
+            case 1:
                 let a  = settings?.queueDownloads
                 settings?.queueDownloads = !a!
             default:
@@ -256,7 +263,6 @@ extension MoreViewController {
     }
     
     
-    /// <#Description#>
     func showInfo()  {
         let navlabel = LabelDescriptor(for: "تنظیمات اپلیکیشن و قسمت خرید اشتراک و ارتباط با ما در این قسمت قرار دارد")
         navlabel.position = .bottom
@@ -268,11 +274,14 @@ extension MoreViewController {
         let sort = HoleViewDescriptor(view: tableView.cellForRow(at: IndexPath(row: 0, section: 0))!, type: .rect(cornerRadius: 8, margin: 5))
         sort.labelDescriptor = sortlabel
         
-    
+        let backlabel = LabelDescriptor(for: "این گزینه دانلود در پس زمینه را برای اپلیکیشن شما فعال میکند اما ممکنه در روند دانلود اختلال ایجاد کند")
+        backlabel.position = .top
+        let back = HoleViewDescriptor(view: tableView.cellForRow(at: IndexPath(row: 0, section: 1))!, type: .rect(cornerRadius: 8, margin: 5))
+        back.labelDescriptor = backlabel
         
         let queuelabel = LabelDescriptor(for: "در صورت فعال بودن این گزینه در صورت دانلود موفق دانلود بعدی به صورت خودکار اغاز میشود - بعد از فعال کردن نیاز به باز و بسته کردن برنامه دارید")
         queuelabel.position = .top
-        let queue = HoleViewDescriptor(view: tableView.cellForRow(at: IndexPath(row: 0, section: 1))!, type: .rect(cornerRadius: 8, margin: 5))
+        let queue = HoleViewDescriptor(view: tableView.cellForRow(at: IndexPath(row: 1, section: 1))!, type: .rect(cornerRadius: 8, margin: 5))
         queue.labelDescriptor = queuelabel
         
         let shortlabel = LabelDescriptor(for: " با اضافه کردن شورتکات زیر در مرورگر سافاری با زدن دکمه اشتراک گذاری و انتخاب کردن گزینه استخراج لینک با چیتا تمام لینک های قابل دانلود در اون صفحه به شما نمایش داده میشه و میتونید به لیست دانلود اضافه کنید")
@@ -288,10 +297,10 @@ extension MoreViewController {
         
         let task = PassthroughTask(with: [nav])
         let task3 = PassthroughTask(with: [sort])
-       
+        let task4 = PassthroughTask(with: [back])
         let task5 = PassthroughTask(with: [queue])
         let task2 = PassthroughTask(with: [short])
         let task6 = PassthroughTask(with: [lis])
-        PassthroughManager.shared.display(tasks: [task,task3,task5,task6,task2])
+        PassthroughManager.shared.display(tasks: [task,task3,task4,task5,task6,task2])
     }
 }

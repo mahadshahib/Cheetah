@@ -55,7 +55,7 @@ class myTableViewCell: UITableViewCell {
             self.logoImageView.image = UIImage(named: "unknown")
         }
         switch task.status {
-        case .running :
+        case .running , .waiting :
             self.actionButton.tintColor = ColorCompatibility.gradMid
             self.actionButton.changeImageTo(.pause)
             self.progressBar.progressTintColor = ColorCompatibility.gradMid
