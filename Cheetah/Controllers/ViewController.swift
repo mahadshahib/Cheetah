@@ -89,6 +89,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
+        session.totalSuspend()
         
     }
     func setupUI() {
@@ -185,7 +186,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         case .running :
             session.suspend(task)
             cell.actionButton.changeImageTo(.pause)
-        case .suspended :
+        case .suspended , .willSuspend , .willCancel , .failed :
             session.start(task)
             cell.actionButton.changeImageTo(.play)
         case .succeeded :
