@@ -50,6 +50,8 @@
 		0C3C150827BB691F00FA279E /* OperationQueue+DispatchQueue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C3C14EE27BB691F00FA279E /* OperationQueue+DispatchQueue.swift */; };
 		0C3C150927BB691F00FA279E /* ResumeDataHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C3C14F127BB691F00FA279E /* ResumeDataHelper.swift */; };
 		0C3C150A27BB691F00FA279E /* FileChecksumHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C3C14F227BB691F00FA279E /* FileChecksumHelper.swift */; };
+		0C3C150C27BB7F7700FA279E /* SoundPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C3C150B27BB7F7700FA279E /* SoundPlayer.swift */; };
+		0C3C150E27BB7FBB00FA279E /* 1.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 0C3C150D27BB7FBB00FA279E /* 1.mp3 */; };
 		0C3DE5CB24B3ACFF00A2FEEC /* YoutubeJSONModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C3DE5CA24B3ACFF00A2FEEC /* YoutubeJSONModel.swift */; };
 		0C54462027AFA7BF0004B237 /* RoundLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C54461F27AFA7BF0004B237 /* RoundLabel.swift */; };
 		0C9E47532111ED9F002CECF8 /* myTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C9E47512111ED9F002CECF8 /* myTableViewCell.swift */; };
@@ -170,6 +172,8 @@
 		0C3C14EF27BB691F00FA279E /* Tiercel.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Tiercel.h; sourceTree = "<group>"; };
 		0C3C14F127BB691F00FA279E /* ResumeDataHelper.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ResumeDataHelper.swift; sourceTree = "<group>"; };
 		0C3C14F227BB691F00FA279E /* FileChecksumHelper.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FileChecksumHelper.swift; sourceTree = "<group>"; };
+		0C3C150B27BB7F7700FA279E /* SoundPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundPlayer.swift; sourceTree = "<group>"; };
+		0C3C150D27BB7FBB00FA279E /* 1.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = 1.mp3; sourceTree = "<group>"; };
 		0C3DE5CA24B3ACFF00A2FEEC /* YoutubeJSONModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YoutubeJSONModel.swift; sourceTree = "<group>"; };
 		0C54461F27AFA7BF0004B237 /* RoundLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoundLabel.swift; sourceTree = "<group>"; };
 		0C9E47512111ED9F002CECF8 /* myTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = myTableViewCell.swift; sourceTree = "<group>"; };
@@ -410,12 +414,14 @@
 		0CA75FD826610D0600A721DB /* Helpers */ = {
 			isa = PBXGroup;
 			children = (
+				0C3C150D27BB7FBB00FA279E /* 1.mp3 */,
 				0C0904CC26831417001985DC /* WalkThrou */,
 				0CE6A0202592451300212077 /* KeychainAccess.swift */,
 				0CFEB56F264187F300E8A973 /* CookieManager.swift */,
 				0CD41E8024A2A5A70023F12B /* Helper.swift */,
 				0CD41E7A24A2A10A0023F12B /* InstaService.swift */,
 				0CAF73E2266B7BCB004EF4D9 /* Extensions.swift */,
+				0C3C150B27BB7F7700FA279E /* SoundPlayer.swift */,
 			);
 			path = Helpers;
 			sourceTree = "<group>";
@@ -589,6 +595,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				0C3C150E27BB7FBB00FA279E /* 1.mp3 in Resources */,
 				0C1E2AC421110AD200A54CCA /* LaunchScreen.storyboard in Resources */,
 				0CB0536F25570C1200C9CB48 /* Volte-Regular4.otf in Resources */,
 				0CB0536D25570C1200C9CB48 /* Volte-Regular3.otf in Resources */,
@@ -702,6 +709,7 @@
 				0CB0537A2557D7FD00C9CB48 /* Colors.swift in Sources */,
 				0CAF73EB266D4FCA004EF4D9 /* ServiceCollectionViewCell.swift in Sources */,
 				0C154D7D236EFF2A0027E623 /* RJWebKitViewController.swift in Sources */,
+				0C3C150C27BB7F7700FA279E /* SoundPlayer.swift in Sources */,
 				0CF6B7CD267516950053C725 /* FileTableViewCell.swift in Sources */,
 				0C9E47532111ED9F002CECF8 /* myTableViewCell.swift in Sources */,
 				0CF6B7C6267514750053C725 /* FilesViewController.swift in Sources */,

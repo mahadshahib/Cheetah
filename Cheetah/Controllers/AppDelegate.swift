@@ -74,7 +74,13 @@ let defualts = UserDefaults.standard
     }
 
     func applicationDidEnterBackground(_ application: UIApplication) {
-
+        let data = KeyChain.load(key: "settings")
+                  let decoder = JSONDecoder()
+                  if let decoded = try? decoder.decode(Settings.self, from: data!) {
+                      if decoded.backgroundDownloads == true {
+                          SoundPlayer.sharedInstance.playSound()
+                      }
+                  }
     }
 
     func applicationWillEnterForeground(_ application: UIApplication) {
