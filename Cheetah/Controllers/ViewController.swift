@@ -13,8 +13,6 @@ import UserNotifications
 import SystemConfiguration
 import FittedSheets
 import MobileCoreServices
-import CoreData
-import Tiercel
 
 
 class ViewController : UIViewController , UITableViewDelegate , UITableViewDataSource , DownloadCellDelegate , UITableViewDropDelegate ,UITableViewDragDelegate {
@@ -89,7 +87,8 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
-        session.totalSuspend()
+      //  session.totalSuspend()
+        AuthorizeNotification()
         
     }
     func setupUI() {
@@ -138,6 +137,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         
     }
 
+
     // MARK: -  TableView Stubs
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         return session.tasks.count
@@ -160,6 +160,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
             do {
                 let fileName = finalTask.response?.suggestedFilename ?? finalTask.fileName
                 try self.filemanager.moveItem(atPath: finalTask.filePath , toPath: self.filemanager.DocumentDir().appendingPathComponent(fileName).path)
+                sendNotif(state: true)
                
             } catch let err as NSError {
                 if err.code == 516 {
@@ -170,7 +171,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
             }
             cell.updateUI(for: finalTask)
           
-        }.failure { (task) in
+        }.failure { [self] (task) in
             cell.updateUI(for: task)
         }
         
@@ -250,9 +251,17 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
 
  // MARK: - End ofTableView Stubs
     
-    //Local Notifications
+   // MARK: - Local Notifications
+    func AuthorizeNotification() {
+    UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) { granted, error in
+                    if let _ = error {
+                       print("Notification authorization error")
+                    }
+                    print("Notification Authorization Done")
+                    // Enable or disable features based on the authorization.
+                }
+    }
     func sendNotif(state : Bool) {
-        if defualts.bool(forKey: "notifState") == true {
             center.getNotificationSettings { (settings) in
                 if settings.authorizationStatus != .authorized {
                     return
@@ -261,7 +270,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
                     switch state {
                     case true :
                         let content = UNMutableNotificationContent()
-                        content.title = "Downloads Finished"
+                        content.title = "Download Finished"
                         content.body = "Cheetah successfully completed tasks"
                         content.sound = UNNotificationSound.default
                         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: 3, repeats: false)
@@ -278,10 +287,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
                     }
                 }
             }
-        }
-        else {
-            return
-        }
+       
     }
     
     

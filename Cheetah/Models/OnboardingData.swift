@@ -15,7 +15,7 @@ struct Onboarding {
         let data1  =  OnboardingData(title: "چیتا قوی ترین دانلود منیجر موبایل", animationName: "cheetah", colorHex: "#FEF4BF", textColor: UIColor(r: 25/255, g: 40/255, b: 47/255))
         let data2  =  OnboardingData(title: "سریع تر از همیشه", animationName: "rocket", colorHex: "#A68EF0", textColor: .white)
         let data3  =  OnboardingData(title: "سرویس های جذاب", animationName: "instagram", colorHex: "#F35A55", textColor: .white)
-        let data4  =  OnboardingData(title: "دانلود در پس زمینه بسیار قدرتمند", animationName: "download", colorHex: "#F5F2E7", textColor: UIColor(r: 25/255, g: 40/255, b: 47/255))
+        let data4  =  OnboardingData(title: "دانلود در پس زمینه قدرتمند", animationName: "download", colorHex: "#F5F2E7", textColor: UIColor(r: 25/255, g: 40/255, b: 47/255))
         self.data = [data1,data2,data3,data4]
     }
     

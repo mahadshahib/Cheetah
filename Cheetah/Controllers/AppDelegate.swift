@@ -8,10 +8,8 @@
 
 import UIKit
 import AVFoundation
-import CoreData
 import SibcheStoreKit
 import Parse
-import Tiercel
 
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate  {
@@ -93,9 +91,7 @@ let defualts = UserDefaults.standard
     }
     func applicationWillTerminate(_ application: UIApplication) {
         // Called when the application is about to terminate. Save data if appropriate. See also applicationDidEnterBackground:.
-
-            NotificationCenter.default.post(name: NSNotification.Name(rawValue: "resumeData"), object: nil)
-      
+        session.totalSuspend()
     }
     func application(_ app: UIApplication, open url: URL, options: [UIApplication.OpenURLOptionsKey : Any] = [:]) -> Bool {
         SibcheStoreKit.open(url, options: options)

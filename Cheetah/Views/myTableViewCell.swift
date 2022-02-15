@@ -7,7 +7,7 @@
 //
 
 import UIKit
-import Tiercel
+
 
 protocol DownloadCellDelegate {
     func didTapActionButton(_ index:IndexPath)

@@ -118,6 +118,11 @@ extension MoreViewController : UITableViewDelegate, UITableViewDataSource {
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         
         let cell = tableView.dequeueReusableCell(withIdentifier: "moreCell", for: indexPath)
+        if #available(iOS 13.0, *) {
+            cell.textLabel?.textColor = .label
+        } else {
+            cell.textLabel?.textColor = .black
+        }
         if checkedIndexPathes.contains(indexPath) {
             cell.accessoryType = .checkmark
         } else {
