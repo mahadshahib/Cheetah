@@ -25,75 +25,65 @@ final class InstaService {
     }
     
     static func getMediaPost(with link: String, completion: @escaping ([URL]?) -> ()) {
-        getJson(link) { json in
-            guard let json = json else {
-                return DispatchQueue.main.async {
-                    completion(nil)
-                }
-            }
-            parseJson(json) { (urls) in
-                DispatchQueue.main.async {
-                    completion(urls)
-                }
-            }
-            
-            
-        }
-    }
-    
-    private static func getJson(_ link: String, completion: @escaping (InstagramResponse?) -> ()) {
-        if let cookie = UserDefaults.standard.string(forKey: "cookie") {
-            let url0 = URL(string: "\(link)?__a=1")!
-            var request = URLRequest(url: url0 ,timeoutInterval: Double.infinity)
-            request.addValue(cookie, forHTTPHeaderField: "Cookie")
-            
-            request.httpMethod = "GET"
-            
-            URLSession.shared.dataTask(with: request) { data, response, error in
-                
-                guard let data = data, error == nil else {
-                    
-                    return completion(nil)
-                }
-                
-                if let InstagramResponse = try? JSONDecoder().decode(InstagramResponse.self, from: data) {
-                    completion(InstagramResponse)
-                    
-                } else {
-                    print("here")
-                    let privateUrl = link.replacingOccurrences(of: "https://www.", with: "https://i.")
-                    let url = URL(string: "\(privateUrl)?__a=1")
-                    let semaphore = DispatchSemaphore (value: 0)
-                    
-                    var request = URLRequest(url: url! ,timeoutInterval: Double.infinity)
-                    request.addValue(cookie, forHTTPHeaderField: "Cookie")
-                    
-                    request.httpMethod = "GET"
-                    
-                    let task = URLSession.shared.dataTask(with: request) { data, response, error in
-                        guard let data2 = data else {
-                            print(String(describing: error))
-                            return
-                        }
-                        let InstagramResponse = try! JSONDecoder().decode(InstagramResponse.self, from: data2)
-                        
-                        completion(InstagramResponse)
-                        
-                        
+        getJson(link) { oldApi,newApi  in
+            if let newApi = newApi {
+                     parseNewJson(newApi) { urls in
+                         DispatchQueue.main.async { [self] in
+                             completion(urls)
+                         }
+                     }
+            } else  if let oldApi = oldApi {
+                parseOldJson(oldApi) { urls in
+                    DispatchQueue.main.async { [self] in
+                        completion(urls)
                     }
-                    semaphore.signal()
-                    task.resume()
-                    semaphore.wait()
                 }
-            }.resume()
-            
-            
-            
+            }
             
         }
     }
+    //instagramModel is the old api
+    private static func getJson(_ link: String, completion: @escaping (InstagramModel?,InstagramResponse?) -> ()) {
+        if let cookie = UserDefaults.standard.string(forKey: "cookie") {
+        let url0 = URL(string: "\(link)?__a=1")!
+        var request = URLRequest(url: url0 ,timeoutInterval: Double.infinity)
+        request.addValue(cookie, forHTTPHeaderField: "Cookie")
+
+        request.httpMethod = "GET"
+
+        URLSession.shared.dataTask(with: request) { data, response, error in
+         
+            guard let data = data, error == nil else {
+                return completion(nil, nil)
+            }
+            print(String(data: data, encoding: .utf8))
+            do {
+                let graphqlJson = try JSONDecoder().decode(InstagramModel.self, from: data)
+                completion(graphqlJson,nil)
+                print("Json Decoded from graphql api succesfully")
+            } catch {
+                print("there is no graphql avalible trying items api \(error.localizedDescription) ")
+                do {
+                    let itemsJson = try JSONDecoder().decode(InstagramResponse.self, from: data)
+                    completion(nil,itemsJson)
+                    print("Json Decoded from items api succesfully")
+                } catch  {
+                    print("both apis not avaliable \(error.localizedDescription) ")
+                    completion(nil,nil)
+                }
+            }
+        
+           
+        }.resume()
+        
+        
+
+        
+    }
+    }
     
-    private static func parseJson(_ json: InstagramResponse, completion: @escaping ([URL]) -> ()) {
+    // MARK: - parse new items json model
+    private static func parseNewJson(_ json: InstagramResponse, completion: @escaping ([URL]) -> ()) {
        
         var urls = [URL]()
         if let item = json.items?.first {
@@ -128,7 +118,30 @@ final class InstaService {
         
         completion(urls)
     }
-}
+    
+    // MARK: - parse old graphql json model
+    private static func parseOldJson(_ json: InstagramModel, completion: @escaping ([URL]) -> ()) {
+        
+        var urls = [URL]()
 
+        let count = json.graphql?.shortcodeMedia?.edgeSidecarToChildren?.edges
+        let videoUrl = json.graphql?.shortcodeMedia?.videoURL
+
+        if count == nil && videoUrl != nil {
+            urls.append((json.graphql?.shortcodeMedia?.videoURL?.url)!)
+        } else if count == nil && videoUrl == nil {
+            urls.append((json.graphql?.shortcodeMedia?.displayURL?.url)!)
+        } else if count != nil {
+            count?.forEach({ (post) in
+                if post.node?.videoURL != nil {
+                    urls.append((post.node?.videoURL?.url!)!)
+                } else {
+                    urls.append((post.node?.displayURL?.url)!)
+                }
+            })
+        }
+        completion(urls)
+    }
+}
 
 
