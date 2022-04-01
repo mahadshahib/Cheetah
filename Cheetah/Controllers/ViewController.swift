@@ -380,7 +380,7 @@ class ViewController : UIViewController , UITableViewDelegate , UITableViewDataS
         
         InstaService.getMediaPost(with: activeLink) { post in
             guard let post = post else {
-                SCLAlertView().showError("Connection Error", subTitle: "please check your connection")
+                SCLAlertView().showError("Error", subTitle: "Instagram is not available right now")
                 return
             }
             post.forEach { (url) in

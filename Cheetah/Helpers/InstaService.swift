@@ -28,16 +28,21 @@ final class InstaService {
         getJson(link) { oldApi,newApi  in
             if let newApi = newApi {
                      parseNewJson(newApi) { urls in
-                         DispatchQueue.main.async { [self] in
+                         DispatchQueue.main.async {
                              completion(urls)
                          }
                      }
             } else  if let oldApi = oldApi {
                 parseOldJson(oldApi) { urls in
-                    DispatchQueue.main.async { [self] in
+                    DispatchQueue.main.async {
                         completion(urls)
                     }
                 }
+            } else {
+                DispatchQueue.main.async {
+                    completion(nil)
+                }
+              
             }
             
         }
