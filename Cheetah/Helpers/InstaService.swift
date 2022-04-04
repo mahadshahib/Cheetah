@@ -91,7 +91,7 @@ final class InstaService {
     private static func parseNewJson(_ json: InstagramResponse, completion: @escaping ([URL]) -> ()) {
        
         var urls = [URL]()
-        if let item = json.items?.first {
+        if let item = json.items.first {
             if let count = item.carouselMediaCount {
                 if let medias = item.carouselMedia {
                     medias.forEach({ media in
@@ -129,13 +129,13 @@ final class InstaService {
         
         var urls = [URL]()
 
-        let count = json.graphql?.shortcodeMedia?.edgeSidecarToChildren?.edges
-        let videoUrl = json.graphql?.shortcodeMedia?.videoURL
+        let count = json.graphql.shortcodeMedia?.edgeSidecarToChildren?.edges
+        let videoUrl = json.graphql.shortcodeMedia?.videoURL
 
         if count == nil && videoUrl != nil {
-            urls.append((json.graphql?.shortcodeMedia?.videoURL?.url)!)
+            urls.append((json.graphql.shortcodeMedia?.videoURL?.url)!)
         } else if count == nil && videoUrl == nil {
-            urls.append((json.graphql?.shortcodeMedia?.displayURL?.url)!)
+            urls.append((json.graphql.shortcodeMedia?.displayURL?.url)!)
         } else if count != nil {
             count?.forEach({ (post) in
                 if post.node?.videoURL != nil {

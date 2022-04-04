@@ -7,17 +7,12 @@ import Foundation
 
 // MARK: - InstagramResponse
 class InstagramResponse: Codable {
-    var items: [Item]?
-  
-
+    var items: [Item]
     enum CodingKeys: String, CodingKey {
         case items
-       
     }
-
-    init(items: [Item]?) {
+    init(items: [Item]) {
         self.items = items
-        
     }
 }
 
@@ -114,9 +109,9 @@ class VideoVersion: Codable {
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // MARK: - InstagramModel For diffrent jsonModel
 class InstagramModel: Codable {
-    var graphql: Graphql?
+    var graphql: Graphql
 
-    init(graphql: Graphql?) {
+    init(graphql: Graphql) {
         self.graphql = graphql
     }
 }
