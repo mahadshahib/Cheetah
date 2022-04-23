@@ -947,6 +947,7 @@
 				CURRENT_PROJECT_VERSION = sibche;
 				DEVELOPMENT_TEAM = 7NP3Y7VEZ3;
 				ENABLE_BITCODE = YES;
+				EXCLUDED_ARCHS = arm64;
 				INFOPLIST_FILE = Cheetah/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 12.1;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -954,6 +955,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 6.4;
+				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = com.mamadshahib.Cheetah;
 				PRODUCT_NAME = Cheetah;
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -974,6 +976,7 @@
 				CURRENT_PROJECT_VERSION = sibche;
 				DEVELOPMENT_TEAM = 7NP3Y7VEZ3;
 				ENABLE_BITCODE = YES;
+				EXCLUDED_ARCHS = arm64;
 				INFOPLIST_FILE = Cheetah/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 12.1;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -981,6 +984,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 6.4;
+				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = com.mamadshahib.Cheetah;
 				PRODUCT_NAME = Cheetah;
 				PROVISIONING_PROFILE_SPECIFIER = "";

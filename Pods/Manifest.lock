@@ -19,14 +19,13 @@ DEPENDENCIES:
   - SibcheStoreKit (~> 4.1)
 
 SPEC REPOS:
-  https://github.com/CocoaPods/Specs.git:
-    - FittedSheets
-    - ProgressHUD
-    - SCLAlertView
   trunk:
     - Bolts
+    - FittedSheets
     - lottie-ios
     - Parse
+    - ProgressHUD
+    - SCLAlertView
     - SibcheStoreKit
 
 SPEC CHECKSUMS:
@@ -40,4 +39,4 @@ SPEC CHECKSUMS:
 
 PODFILE CHECKSUM: 2dbc600b054053e4dfb6fcea3373e69da95b75e5
 
-COCOAPODS: 1.11.2
+COCOAPODS: 1.11.3
