@@ -1,42 +1,28 @@
 PODS:
-  - Bolts/Tasks (1.9.1)
   - FittedSheets (1.0.0)
   - lottie-ios (3.2.3)
-  - Parse (1.19.1):
-    - Parse/Core (= 1.19.1)
-  - Parse/Core (1.19.1):
-    - Bolts/Tasks (= 1.9.1)
   - ProgressHUD (2.60)
   - SCLAlertView (0.8)
-  - SibcheStoreKit (4.1.2)
 
 DEPENDENCIES:
   - FittedSheets
   - lottie-ios
-  - Parse
   - ProgressHUD
   - SCLAlertView
-  - SibcheStoreKit (~> 4.1)
 
 SPEC REPOS:
   trunk:
-    - Bolts
     - FittedSheets
     - lottie-ios
-    - Parse
     - ProgressHUD
     - SCLAlertView
-    - SibcheStoreKit
 
 SPEC CHECKSUMS:
-  Bolts: 8c1e8aab2f603387b8b9924f57d1d64f43d3ffdc
   FittedSheets: 15ee09759706a1539b08c4ae9752b035d67d3c0e
   lottie-ios: c058aeafa76daa4cf64d773554bccc8385d0150e
-  Parse: e40fdb9c7d665823b7fe9865949cac9a53eb2ce7
   ProgressHUD: 4e4efbaf4f5de8bd32e0c4c3b6644a90ea1a8c3e
   SCLAlertView: 6a77bb2edfc65e04dbe57725546cb4107a506b85
-  SibcheStoreKit: d9c77132326bbc8fe6e2f621344a94969d6fe552
 
-PODFILE CHECKSUM: 2dbc600b054053e4dfb6fcea3373e69da95b75e5
+PODFILE CHECKSUM: 221acf366f42a6aa84a7ec0da1160f7a584afb05
 
-COCOAPODS: 1.11.3
+COCOAPODS: 1.16.2

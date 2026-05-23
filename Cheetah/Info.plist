@@ -34,11 +34,7 @@
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>LSApplicationCategoryType</key>
-	<false/>
-	<key>LSApplicationQueriesSchemes</key>
-	<array>
-		<string>tg</string>
-	</array>
+	<string>public.app-category.utilities</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>LSSupportsOpeningDocumentsInPlace</key>
@@ -47,9 +43,11 @@
 	<dict>
 		<key>NSAllowsArbitraryLoads</key>
 		<true/>
+		<key>NSAllowsArbitraryLoadsInWebContent</key>
+		<false/>
 	</dict>
 	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>Cheetah needs permission to Access Photos...</string>
+	<string>Cheetah needs access to Photos to save downloaded media files.</string>
 	<key>NSUserActivityTypes</key>
 	<array>
 		<string>SendLinksToCheetahIntent</string>
@@ -58,7 +56,6 @@
 	<array>
 		<string>IRANSansMobile_Bold.ttf</string>
 		<string>IRANSansMobile_UltraLight.ttf</string>
-		<string>IRANSansMobile_Light.ttf</string>
 		<string>IRANSansMobile_Light.ttf</string>
 		<string>IRANSansMobile.ttf</string>
 		<string>IRANSansMobile_Black.ttf</string>
@@ -72,7 +69,6 @@
 		<string>audio</string>
 		<string>fetch</string>
 		<string>processing</string>
-		<string>remote-notification</string>
 	</array>
 	<key>UIFileSharingEnabled</key>
 	<true/>
@@ -82,7 +78,7 @@
 	<string>Main</string>
 	<key>UIRequiredDeviceCapabilities</key>
 	<array>
-		<string>armv7</string>
+		<string>arm64</string>
 	</array>
 	<key>UISupportedInterfaceOrientations</key>
 	<array>

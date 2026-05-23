@@ -1,42 +1,29 @@
+//
+//  SoundPlayer.swift
+//  Cheetah
+//
 
-
-
-
-
-import Foundation
 import AVFoundation
 
-class SoundPlayer {
+final class SoundPlayer {
 
-   // Singleton in order to access the player from 'everywhere'
-   class var sharedInstance : SoundPlayer {
-       struct Static {
-           static let instance : SoundPlayer = SoundPlayer()
-       }
-       return Static.instance
-   }
+    static let sharedInstance = SoundPlayer()
 
-   // Properties
-   var error:NSError?
-   var audioPlayer = AVAudioPlayer()
-   let soundURL = Bundle.main.path(forResource: "1", ofType: "mp3")
-   //let soundURL = NSURL(string:"/System/Library/Audio/UISounds/sms-received1.caf") // Working too
+    private var audioPlayer: AVAudioPlayer?
 
-   init() {
-       
-       try! AVAudioSession.sharedInstance().setCategory(.playback, mode: .default, options: .mixWithOthers)
-       try! AVAudioSession.sharedInstance().setActive(true)
+    private init() {}
 
-       audioPlayer = try! AVAudioPlayer(contentsOf: URL(fileURLWithPath: soundURL!))
-       audioPlayer.numberOfLoops = -1
-    //   audioPlayer.volume = 0.0
-       audioPlayer.play()
-   }
+    func playSound() {
+        guard let path = Bundle.main.path(forResource: "1", ofType: "mp3") else { return }
+        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default, options: .mixWithOthers)
+        try? AVAudioSession.sharedInstance().setActive(true)
+        audioPlayer = try? AVAudioPlayer(contentsOf: URL(fileURLWithPath: path))
+        audioPlayer?.numberOfLoops = -1
+        audioPlayer?.play()
+    }
 
-   func playSound() {
-       audioPlayer.play()
-   }
-   func stop() {
-      
-   }
+    func stop() {
+        audioPlayer?.stop()
+        audioPlayer = nil
+    }
 }
